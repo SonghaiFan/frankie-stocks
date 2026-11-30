@@ -35,6 +35,10 @@ npm start
 
 [Project guide](docs/guide.md) · [Artwork](docs/readme/README.md)
 
+## License
+
+Original code is available under the [MIT license](LICENSE). Some assets keep their own licences; see [third-party notices](THIRD_PARTY_NOTICES.md).
+
 ---
 
 <!-- series-footer:start -->
