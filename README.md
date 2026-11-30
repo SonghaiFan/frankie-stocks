@@ -2,17 +2,19 @@
 
 <p align="center"><b>Keep a thematic watchlist and compare how its stocks move across time.</b></p>
 
-<p align="center"><a href="https://songhaifan.github.io/frankie-stocks/">Introduction</a> · <a href="https://frank-stocks.vercel.app">Open app</a> · <a href="docs/guide.md">Guide</a> · <a href="README.zh-CN.md">中文</a></p>
+<p align="center">按主题整理自选股，比较它们在不同时段的变化。</p>
+
+<p align="center"><a href="https://songhaifan.github.io/frankie-stocks/">Introduction / 项目介绍</a> · <a href="https://frank-stocks.vercel.app">Open app / 打开应用</a> · <a href="docs/guide.md">Guide / 使用指南</a></p>
 
 <p align="center"><img src="docs/readme/assets/current-mobile.png" width="320" alt="Frankie Stocks — actual application interface"></p>
 
-## What it does
+## What it does / 可以做什么
 
-- Group stock symbols by the themes you follow.
-- Compare price history and return horizons with SVG charts.
-- Change periods, scales and benchmark comparisons.
+- Group stock symbols by the themes you follow.<br>根据关注的主题整理股票代码。
+- Compare price history and return horizons with SVG charts.<br>使用 SVG 图表比较历史价格与不同周期的收益。
+- Change periods, scales and benchmark comparisons.<br>切换时段、刻度与基准比较。
 
-## Run locally
+## Run locally / 本地运行
 
 ```sh
 npm ci
@@ -21,11 +23,15 @@ npm run dev
 
 Open the local URL printed by Vite.
 
-## Before you start
+打开 Vite 输出的本地地址。
+
+## Before you start / 开始之前
 
 The local watchlist lives in `watchlist.json`. Market data comes through server routes, and `price_cache.json` is a generated cache. Available charts depend on the data returned by the feed.
 
-## For developers
+本地自选列表位于 `watchlist.json`。行情数据通过服务端路由获取，`price_cache.json` 为生成的缓存。可显示的图表取决于数据源返回的内容。
+
+## For developers / 开发说明
 
 ```sh
 npm run build
@@ -33,11 +39,13 @@ npm run preview
 npm start
 ```
 
-[Project guide](docs/guide.md) · [Artwork](docs/readme/README.md)
+[Project guide / 项目指南](docs/guide.md) · [Artwork / 视觉素材](docs/readme/README.md)
 
-## License
+## License / 许可
 
 Original code is available under the [MIT license](LICENSE). Some assets keep their own licences; see [third-party notices](THIRD_PARTY_NOTICES.md).
+
+原创代码采用 [MIT 许可](LICENSE)。部分素材保留各自的许可，见[第三方声明](THIRD_PARTY_NOTICES.md)。
 
 ---
 
