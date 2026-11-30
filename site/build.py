@@ -27,7 +27,7 @@ def build(repo,out):
 <section class="section"><h2>{H(c['features_title'])}</h2><div class="features">{rows(c['features'])}</div></section>
 <section class="section" id="use"><h2>{H(c['workflow_title'])}</h2><ol class="steps">{''.join('<li><h3>'+H(a)+'</h3><p>'+H(b)+'</p></li>' for a,b in c['steps'])}</ol></section>
 <section class="section" id="screens"><h2>{H(c['screens_title'])}</h2><div class="gallery">{gallery}</div></section>
-<section class="section" id="start"><h2>{H(c['data_title'])}</h2><div class="data">{rows(c['data'])}</div><div class="run"><h3>{H(c['run'])}</h3><pre><code>npm ci\nnpm run dev</code></pre><p>{H(c['run_note'])}</p><a href="https://github.com/{cfg['repository']}/blob/main/site/GUIDE.md">{H(c['guide'])} ↗</a></div></section></main>
+<section class="section" id="start"><h2>{H(c['data_title'])}</h2><div class="data">{rows(c['data'])}</div></section></main>
 <footer class="shell"><a href="https://github.com/SonghaiFan"><img src="{pre}media/signature.svg" width="92" height="34" alt="Frankie"></a><span>{H(c['footer'])}</span><a href="https://github.com/{cfg['repository']}">{H(c['source'])} ↗</a></footer><script id="demo-data" type="application/json">{serialized}</script><script src="{pre}demo.js" defer></script></body></html>'''
   (dest/'index.html').write_text(page)
  print(out)

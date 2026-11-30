@@ -4,48 +4,59 @@
 
 <p align="center">按主题整理自选股，比较它们在不同时段的变化。</p>
 
-<p align="center"><a href="https://songhaifan.github.io/frankie-stocks/">Introduction / 项目介绍</a> · <a href="https://frank-stocks.vercel.app">Open app / 打开应用</a> · <a href="docs/guide.md">Guide / 使用指南</a></p>
+<p align="center"><a href="https://songhaifan.github.io/frankie-stocks/">Introduction / 项目介绍</a> · <a href="https://frank-stocks.vercel.app">Open app / 打开应用</a> · <a href="https://github.com/SonghaiFan/frankie-stocks/issues">Issues</a></p>
 
 <p align="center"><img src="docs/readme/assets/current-mobile.png" width="320" alt="Frankie Stocks — actual application interface"></p>
 
-## What it does / 可以做什么
+## Quick Start / 本地运行
 
-- Group stock symbols by the themes you follow.<br>根据关注的主题整理股票代码。
-- Compare price history and return horizons with SVG charts.<br>使用 SVG 图表比较历史价格与不同周期的收益。
-- Change periods, scales and benchmark comparisons.<br>切换时段、刻度与基准比较。
+Requires Node.js 22.x (`engines.node: "22.x"`). No API key is required; server routes fetch market data over the network and cache prices locally.
 
-## Run locally / 本地运行
+需要 Node.js 22.x（见 `package.json` 中的 `engines.node`）。无需 API key；服务端路由通过网络获取行情并在本地缓存。
 
 ```sh
+git clone https://github.com/SonghaiFan/frankie-stocks.git
+cd frankie-stocks
 npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite.
+Open the local URL printed by Vite. The local thematic watchlist is stored in `watchlist.json`, and `price_cache.json` is generated at runtime.
 
-打开 Vite 输出的本地地址。
+打开 Vite 输出的本地地址。本地主题自选列表位于 `watchlist.json`，运行期间会生成 `price_cache.json` 缓存文件。
 
-## Before you start / 开始之前
+## Architecture & Structure / 技术栈与目录结构
 
-The local watchlist lives in `watchlist.json`. Market data comes through server routes, and `price_cache.json` is a generated cache. Available charts depend on the data returned by the feed.
+Built with TanStack Start, TanStack Router, TanStack Query, React, TypeScript, Vite, Nitro, Tailwind CSS, D3, and Zod.
 
-本地自选列表位于 `watchlist.json`。行情数据通过服务端路由获取，`price_cache.json` 为生成的缓存。可显示的图表取决于数据源返回的内容。
+采用 TanStack Start、TanStack Router、TanStack Query、React、TypeScript、Vite、Nitro、Tailwind CSS、D3 与 Zod 构建。
 
-## For developers / 开发说明
+- `src/routes/` — App entry route (`index.tsx`, `__root.tsx`) and server API routes under `api/` (`watchlist.ts`, `watchlist.$symbol.ts`, `prices.ts`, `market_status.ts`).<br>`src/routes/` — 页面入口路由与 `api/` 下的服务端路由（自选管理、行情查询、市场状态）。
+- `src/components/` — `HorizonRow.tsx` (D3-backed SVG horizon charts), `AnimatedNumber.tsx`, and error/not-found boundaries.<br>`src/components/` — `HorizonRow.tsx`（基于 D3 的 SVG 地平线图）、数字动画与异常边界组件。
+- `src/lib/` — Stock feed fetching, resampling, horizon calculations, and cache utilities (`stocks.ts`).<br>`src/lib/` — 行情拉取、重采样、周期收益计算与缓存工具（`stocks.ts`）。
+- `src/styles/` & `watchlist.json` — Theme tokens and global styles (`app.css`), plus the default thematic watchlist.<br>`src/styles/` 与 `watchlist.json` — 主题样式变量与默认主题自选股配置。
+- `docs/` & `site/` — [Project guide](docs/guide.md), README assets, and the standalone GitHub Pages generator.<br>`docs/` 与 `site/` — [项目指南](docs/guide.md)、README 素材以及独立的 GitHub Pages 生成脚本。
 
-```sh
-npm run build
-npm run preview
-npm start
-```
+## Development & Testing / 开发与测试
 
-[Project guide / 项目指南](docs/guide.md) · [Artwork / 视觉素材](docs/readme/README.md)
+| Command / 命令 | Script / 实际脚本 | Description / 说明 |
+| --- | --- | --- |
+| `npm run dev` | `vite dev` | Start TanStack Start / Vite development server / 启动本地开发服务器 |
+| `npm run build` | `vite build && tsc --noEmit` | Build client/server bundles and run TypeScript check / 构建生产产物并执行类型检查 |
+| `npm run preview` | `vite preview` | Preview the built bundle via Vite / 通过 Vite 预览构建结果 |
+| `npm start` | `node .output/server/index.mjs` | Run the compiled Nitro production server / 启动编译后的 Nitro 生产服务 |
 
-## License / 许可
+## Contributing / 参与贡献
 
-Original code is available under the [MIT license](LICENSE). Some assets keep their own licences; see [third-party notices](THIRD_PARTY_NOTICES.md).
+1. Fork this repository and create a branch from `main`.<br>Fork 本仓库并从 `main` 创建开发分支。
+2. Verify both the production build and TypeScript types with `npm run build`.<br>提交前运行 `npm run build`，确认构建与类型检查全部通过。
+3. Open a pull request explaining the change and any API or chart behavior updates.<br>发起 Pull Request，说明改动内容以及对接口或图表行为的影响。
 
-原创代码采用 [MIT 许可](LICENSE)。部分素材保留各自的许可，见[第三方声明](THIRD_PARTY_NOTICES.md)。
+## License / 许可证
+
+Original code is licensed under the [MIT License](LICENSE). Third-party assets retain their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+原创代码采用 [MIT 许可证](LICENSE)。第三方素材保留各自许可，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 ---
 
