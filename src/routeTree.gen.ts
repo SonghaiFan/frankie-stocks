@@ -10,9 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ApiWatchlistRouteImport } from './routes/api/watchlist'
-import { Route as ApiPricesRouteImport } from './routes/api/prices'
 import { Route as ApiMarket_statusRouteImport } from './routes/api/market_status'
+import { Route as ApiPricesRouteImport } from './routes/api/prices'
+import { Route as ApiWatchlistRouteImport } from './routes/api/watchlist'
 import { Route as ApiWatchlistSymbolRouteImport } from './routes/api/watchlist.$symbol'
 
 const IndexRoute = IndexRouteImport.update({
@@ -20,9 +20,9 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiWatchlistRoute = ApiWatchlistRouteImport.update({
-  id: '/api/watchlist',
-  path: '/api/watchlist',
+const ApiMarket_statusRoute = ApiMarket_statusRouteImport.update({
+  id: '/api/market_status',
+  path: '/api/market_status',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPricesRoute = ApiPricesRouteImport.update({
@@ -30,9 +30,9 @@ const ApiPricesRoute = ApiPricesRouteImport.update({
   path: '/api/prices',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiMarket_statusRoute = ApiMarket_statusRouteImport.update({
-  id: '/api/market_status',
-  path: '/api/market_status',
+const ApiWatchlistRoute = ApiWatchlistRouteImport.update({
+  id: '/api/watchlist',
+  path: '/api/watchlist',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiWatchlistSymbolRoute = ApiWatchlistSymbolRouteImport.update({
@@ -103,11 +103,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/watchlist': {
-      id: '/api/watchlist'
-      path: '/api/watchlist'
-      fullPath: '/api/watchlist'
-      preLoaderRoute: typeof ApiWatchlistRouteImport
+    '/api/market_status': {
+      id: '/api/market_status'
+      path: '/api/market_status'
+      fullPath: '/api/market_status'
+      preLoaderRoute: typeof ApiMarket_statusRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/prices': {
@@ -117,11 +117,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPricesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/market_status': {
-      id: '/api/market_status'
-      path: '/api/market_status'
-      fullPath: '/api/market_status'
-      preLoaderRoute: typeof ApiMarket_statusRouteImport
+    '/api/watchlist': {
+      id: '/api/watchlist'
+      path: '/api/watchlist'
+      fullPath: '/api/watchlist'
+      preLoaderRoute: typeof ApiWatchlistRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/watchlist/$symbol': {
