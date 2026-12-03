@@ -563,7 +563,7 @@ function Showcase() {
         Source: SEC EDGAR schedules of investments for a subset of Roundhill ETFs; report dates differ by fund. Ticker symbols are mapped by this
         project and are not part of the filings. Prices are from Yahoo Finance’s unofficial chart data. Sector is the heading printed in each filing; where a filing uses GICS, GICS is a service mark of MSCI
         and S&P Global. Historical holdings only: not current, not a quote, not investment advice. Not affiliated with
-        Roundhill Investments or the SEC.
+        Roundhill Investments or the SEC. <a href="https://github.com/SonghaiFan/frankie-stocks">Project on GitHub</a>.
       </footer>
     </div>
   )

@@ -68,7 +68,7 @@ button {
 .app {
   max-width: 760px;
   margin: 0 auto;
-  padding: 0 12px calc(28px + env(safe-area-inset-bottom));
+  padding: 0 12px 20px;
 }
 
 @media (min-width: 768px) {
@@ -265,6 +265,46 @@ pre { overflow-x: auto; border: 1px solid var(--hairline); padding: 10px 12px; m
   font-size: 11px;
   line-height: 1.6;
   color: var(--muted);
+}
+
+/* ── Sign-off: the handwritten mark and the author’s name are one link ── */
+
+.sign-off {
+  display: flex;
+  justify-content: flex-end;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 12px calc(24px + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 768px) {
+  .sign-off {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+.sign-off a {
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.sign-off a:hover,
+.sign-off a:focus-visible {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sign-off-mark {
+  width: 96px;
+  height: 33px;
+  background: var(--ink);
+  mask: url(/frankie-signature.svg) right / contain no-repeat;
 }
 
 /* ── Error screens (router boundaries) ── */
