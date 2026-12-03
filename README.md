@@ -6,24 +6,115 @@
   Frankie Stocks
 </h1>
 
-<p align="center"><b>Keep a thematic watchlist and compare how its stocks move across time.</b></p>
+<p align="center"><b>Thematic ETF holdings as a read-only API, SVG charts and a dashboard built on them.</b></p>
 
-<p align="center">按主题整理自选股，比较它们在不同时段的变化。</p>
+<p align="center">主题 ETF 持仓的只读 API、SVG 图表，以及直接调用它们的看板。</p>
 
 <p align="center">
-  <a href="https://frank-stocks.vercel.app">Open app / 打开应用</a> ·
+  <a href="https://frank-stocks.vercel.app">Open dashboard / 打开看板</a> ·
+  <a href="https://frank-stocks.vercel.app/?tab=api">Try the API / 试用接口</a> ·
   <a href="docs/guide.md">Guide / 指南</a> ·
-  <a href="#api--接口">API</a> ·
   <a href="https://github.com/SonghaiFan/frankie-stocks/issues">Issues</a>
 </p>
 
-<p align="center"><img src="docs/readme/assets/live-month.png" width="600" alt="Month view of the thematic watchlist as horizon charts, captured from the live app on 2026-12-03 / 月度自选地平线图，2026-12-03 采集自线上应用"></p>
+<p align="center"><img src="docs/readme/assets/showcase-etf.png" width="600" alt="Dashboard showing the MAGS holdings as reported on 2026-09-30 / 看板：MAGS 在 2026-09-30 报告日的持仓"></p>
 
-## Quick Start / 本地运行
+## First request / 第一个请求
 
-Requires Node.js 22.x (`engines.node: "22.x"`). No API key is required; server routes fetch market data over the network and cache prices locally.
+No key. `GET` only, `Access-Control-Allow-Origin: *`.
 
-需要 Node.js 22.x（见 `package.json` 中的 `engines.node`）。无需 API key；服务端路由通过网络获取行情并在本地缓存。
+无需密钥，只接受 `GET`，允许跨域。
+
+```sh
+curl https://frank-stocks.vercel.app/api/v1/stocks/NVDA
+curl https://frank-stocks.vercel.app/api/v1/etfs/MAGS
+```
+
+```html
+<img src="https://frank-stocks.vercel.app/api/v1/etfs/MAGS/chart.svg" alt="MAGS holdings">
+```
+
+> [!IMPORTANT]
+> Holdings are historical, as of each fund's report date. They are not current holdings, not market prices and not investment advice.<br>持仓是各基金报告日的历史数据，不是当前持仓，不是市场价格，也不构成投资建议。
+
+## Coverage / 覆盖范围
+
+Six Roundhill thematic ETFs, transcribed from SEC EDGAR schedules of investments. Roundhill lists more funds than these; the others are not covered.
+
+首版覆盖六只 Roundhill 主题 ETF，数据转录自 SEC EDGAR 上的投资明细表。Roundhill 的其他基金未覆盖。
+
+| ETF | Theme / 主题 | Report date / 报告日 | Source / 来源 |
+| --- | --- | --- | --- |
+| [MAGS](https://www.roundhillinvestments.com/etf/mags/) | Magnificent Seven | 2026-09-30 | [N-PORT exhibit](https://www.sec.gov/Archives/edgar/data/1683471/000119312526476323/magnificent-seven.htm) |
+| [METV](https://www.roundhillinvestments.com/etf/metv/) | Metaverse | 2026-09-30 | [N-PORT exhibit](https://www.sec.gov/Archives/edgar/data/1683471/000119312526476321/metaverse.htm) |
+| [BETZ](https://www.roundhillinvestments.com/etf/betz/) | Sports Betting & iGaming | 2026-09-30 | [N-PORT exhibit](https://www.sec.gov/Archives/edgar/data/1683471/000119312526476334/sport-betting.htm) |
+| [NERD](https://www.roundhillinvestments.com/etf/nerd/) | Video Games | 2026-09-30 | [N-PORT exhibit](https://www.sec.gov/Archives/edgar/data/1683471/000119312526476333/video-game.htm) |
+| [HUMN](https://www.roundhillinvestments.com/etf/humn/) | Humanoid Robotics | 2026-09-30 | [N-PORT exhibit](https://www.sec.gov/Archives/edgar/data/1976517/000089418926031413/humanoidrobo.htm) |
+| [CHAT](https://www.roundhillinvestments.com/etf/chat/) | Generative AI & Technology | **2026-04-30** | [N-CSR annual report](https://www.sec.gov/Archives/edgar/data/1924868/000199937126014632/chat-ncsr_043026.htm) |
+
+## API / 接口
+
+| Route / 路由 | Returns / 返回 |
+| --- | --- |
+| [`/api/v1`](https://frank-stocks.vercel.app/api/v1) | Coverage, report dates, quote status / 覆盖、报告日、行情状态 |
+| [`/api/v1/etfs`](https://frank-stocks.vercel.app/api/v1/etfs) | Funds with composition and headings / 基金、资产构成与行业标题 |
+| [`/api/v1/etfs/{ticker}?sector=`](https://frank-stocks.vercel.app/api/v1/etfs/MAGS) | Securities, swaps, other assets / 证券、掉期、其他资产 |
+| [`/api/v1/etfs/{ticker}/chart.svg?limit=&theme=`](https://frank-stocks.vercel.app/api/v1/etfs/MAGS/chart.svg) | ETF bar chart / 基金条形图 |
+| [`/api/v1/sectors`](https://frank-stocks.vercel.app/api/v1/sectors) | Headings as filed / 披露原文行业标题 |
+| [`/api/v1/stocks?q=&etf=&sector=`](https://frank-stocks.vercel.app/api/v1/stocks?q=tencent) | Search across funds / 跨基金检索 |
+| [`/api/v1/stocks/{id}`](https://frank-stocks.vercel.app/api/v1/stocks/NVDA) | One security in every fund / 单只证券在各基金的持仓 |
+| [`/api/v1/stocks/{id}/chart.svg`](https://frank-stocks.vercel.app/api/v1/stocks/NVDA/chart.svg) | Security bar chart / 个股条形图 |
+| `/api/v1/stocks/{id}/prices?period=` | Price history, only if configured / 价格序列，需配置 |
+| [`/openapi.json`](https://frank-stocks.vercel.app/openapi.json) | OpenAPI 3.1 |
+
+Earlier routes remain: `/api/watchlist` now returns ETF ticker → security ids (read-only), `/api/market_status` is unchanged (clock-based, holidays not modelled), and `/api/prices` keeps its response shape when quotes are configured. The anonymous add and remove routes are gone.
+
+原有入口保留：`/api/watchlist` 现在返回“ETF 代码 → 证券 id”（只读），`/api/market_status` 不变（按时钟判断，未考虑休市日），`/api/prices` 在配置行情后沿用原返回格式。匿名增删接口已移除。
+
+Errors are `{"error":{"code","message"}}` with `Cache-Control: no-store`. Successful data responses carry an `ETag`, cached five minutes in browsers and an hour at the edge.
+
+错误返回 `{"error":{"code","message"}}` 且不缓存；成功响应带 `ETag`，浏览器缓存五分钟，边缘缓存一小时。
+
+## What the numbers mean / 数值含义
+
+- `shares` and `valueUsd` are what the fund reported holding. `reportedValuePerShareUsd` is value ÷ shares: a filing-date valuation in USD, not a quote.<br>`shares`、`valueUsd` 为基金申报的持股数与市值；`reportedValuePerShareUsd` 是两者相除得到的申报日每股美元估值，不是行情。
+- Weights are percentages of net assets. `directWeightPct` is held shares; `swapNotionalPct` is total return swap notional, which is off balance sheet; `exposurePct` adds them.<br>权重为占净资产百分比：`directWeightPct` 是直接持股，`swapNotionalPct` 是总收益掉期名义金额（表外），`exposurePct` 为两者之和。
+- A non-USD swap notional is reported in its own currency and never converted, so that exposure is `null`.<br>非美元掉期名义金额按原币种列示、不做换算，对应敞口为 `null`。
+- Treasury bills, money market funds, lending collateral, other ETFs and net other assets are listed apart and never counted as stocks.<br>国库券、货币基金、证券借贷抵押品、其他 ETF 与其他净资产单独列示，不计入股票。
+- The same security can appear in several funds, each with its own report date. Do not add weights across funds.<br>同一证券可属于多只基金，各自有报告日，权重不可跨基金相加。
+- `sector` is the heading printed in that filing, kept verbatim. CHAT uses a different set of headings from the others; they are not mapped. It is `null` where none is printed (swap-only names, SPACs). Where a filing states it uses GICS, GICS® is a service mark of MSCI and S&P Global.<br>`sector` 为该份披露印出的行业标题原文；CHAT 与其他基金的分类体系不同，不做映射；未印出时为 `null`（仅掉期持仓、SPAC）。披露注明采用 GICS 的，GICS® 为 MSCI 与 S&P Global 的服务标志。
+- Filings give company names only. `symbol` is added by this project and is `null` where unmapped.<br>披露只给公司名称，`symbol` 由本项目补充，未映射时为 `null`。
+
+## Market quotes / 行情
+
+The public deployment serves **no market prices**: there is no licensed provider configured. `/api/prices` and the per-stock price route answer `503 quotes_unavailable`, nothing is estimated, and each stock page links to its Yahoo Finance quote page.
+
+线上部署**不提供行情**：尚未配置获得授权的供应商。价格接口返回 `503 quotes_unavailable`，不做任何估算；个股页提供指向 Yahoo Finance 报价页的链接。
+
+To enable them, set both variables on the server. The second is your confirmation that your [Twelve Data](https://twelvedata.com/terms) subscription permits public display; a key alone is not enough.
+
+启用需在服务端同时设置两个变量；第二个表示你确认自己的 Twelve Data 订阅允许公开展示，只有密钥不会生效。
+
+```sh
+TWELVE_DATA_API_KEY=your-key
+TWELVE_DATA_DISPLAY_LICENSED=true
+```
+
+Only covered US listings are supported, at most eight symbols per request. With quotes on, the dashboard shows horizon-chart price history for a stock and for a fund's first eight US listings.
+
+仅支持覆盖范围内的美股代码，每次最多八个。启用后看板会为个股及基金前八只美股显示地平线价格走势图。
+
+## Verification / 验证程度
+
+- **Holdings:** every section subtotal, total investments, net assets, swap totals and printed heading percentage was checked against the filing (one CHAT heading differs by 0.06 points through the filing's own rounding). The text was transcribed from the linked SEC pages as of 2026-12-03; the repository has no automatic refresh.<br>**持仓：**各分类小计、投资总额、净资产、掉期合计和行业标题百分比均与披露核对（CHAT 有一个标题因披露自身取整相差 0.06 个百分点）。文本于 2026-12-03 前取自所链 SEC 页面；仓库不会自动更新。
+- **Symbols:** the 135 mapped symbols each resolved to a matching company name on Yahoo Finance on 2026-12-03.<br>**代码：**135 个映射代码于 2026-12-03 在 Yahoo Finance 上均对应同名公司。
+- **Quotes:** the adapter is covered by tests with synthetic responses and was tried locally with Twelve Data's public `demo` key (AAPL only). It has not been run with a paid or licensed key.<br>**行情：**适配器有合成数据测试，并在本地用 Twelve Data 公开的 `demo` 密钥试过（仅 AAPL）；未用付费或授权密钥运行过。
+
+## Run locally / 本地运行
+
+Requires Node.js 22.x. Holdings are committed, so no key or network access is needed for them.
+
+需要 Node.js 22.x。持仓数据随仓库提供，无需密钥或联网。
 
 ```sh
 git clone https://github.com/SonghaiFan/frankie-stocks.git
@@ -32,83 +123,37 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. The local thematic watchlist is stored in `watchlist.json`, and `price_cache.json` is generated at runtime.
-
-打开 Vite 输出的本地地址。本地主题自选列表位于 `watchlist.json`，运行期间会生成 `price_cache.json` 缓存文件。
-
-## What it does / 可以做什么
-
-Scan a themed watchlist as compact horizon charts, switch between D, W, M, 6M, Y, 5Y and MAX, scrub all rows together, subtract an index (S&P 500, Nasdaq or Dow), and rank every symbol in one list. Screenshots are dated captures, not current prices.
-
-用紧凑的地平线图浏览主题自选股，在 D、W、M、6M、Y、5Y、MAX 之间切换，跨行同步查看读数，减去指数涨幅（S&P 500、Nasdaq 或 Dow），并将全部代码合并排名。截图为特定日期的记录，并非当前行情。
-
-<table>
-  <tr>
-    <td width="50%"><img src="docs/readme/assets/live-ranked.png" alt="Ranked against the S&amp;P 500 / 按标普 500 超额变化排名"></td>
-    <td width="50%"><img src="docs/readme/assets/dashboard-current.png" alt="Earlier capture of the ranked and themed horizon strips / 较早版本的地平线图记录"></td>
-  </tr>
-</table>
-
-### Reading the chart / 读图方法
-
-Each 38 px row folds a series into four bands: gains rise from the bottom, drops hang from the top, and stronger color marks a higher band. Default band edges are 0, 0.236, 0.382, 0.618 and 1 of the magnitude domain; equal bands are optional. The domain is the 98th percentile of absolute changes, shared across rows or per row, and larger values saturate. The technique was studied by Heer, Kong and Agrawala in [*Sizing the Horizon* (CHI 2009)](https://idl.uw.edu/papers/horizon), which measured value comparison, not financial judgment.
-
-每行 38 像素，把一条序列折叠为四层色带：涨幅自下向上，跌幅自上向下，颜色越深层级越高。默认分带边界为幅度域的 0、0.236、0.382、0.618、1，也可改为等分。幅度域取变化绝对值的第 98 百分位，可全表共享或逐行计算，超出部分饱和。该技法见 Heer、Kong 与 Agrawala 的研究（上方链接），它测量的是数值比较，而非金融判断。
-
-### What the numbers mean / 数值含义与限制
-
-- Each series is `(close − first close) / first close`, from its own first returned close. It is a price change, not a dividend-reinvested total return.<br>每条序列以自身返回的首个收盘价为起点；是价格变化，不是股息再投资总回报。
-- A benchmark is subtracted on exactly matching dates and treated as zero where its date is missing.<br>基准按日期精确匹配相减；缺失日期按零处理。
-- The shared time axis spaces available dates evenly, not by elapsed time.<br>共享横轴按样本日期等距排列，不代表真实时间比例。
-- Data comes from Yahoo's chart endpoint, then isolated spikes are removed, intraday bars are limited to US session hours and long series are averaged into buckets. It can be missing or wrong, and is not investment advice.<br>数据来自 Yahoo 图表端点，经剔除孤立突跳、按美股交易时段筛选日内数据、对长序列分桶取均值。数据可能缺失或有误，不构成投资建议。
-- On Vercel, watchlist edits are written to one server instance's `/tmp`: there are no accounts, edits are not private to you and they are not durable.<br>线上版本的自选修改写入单个服务实例的 `/tmp`：没有账户，修改并非个人私有，也不会长期保存。
-
-## API / 接口
-
-Read-only server routes on the live deployment, used by the app itself. They carry no stability guarantee.
-
-线上部署的只读路由，供应用自身使用，不承诺接口稳定。
-
-| Route / 路由 | Returns / 返回 |
-| --- | --- |
-| [`GET /api/watchlist`](https://frank-stocks.vercel.app/api/watchlist) | Symbols grouped by theme / 按主题分组的代码 |
-| [`GET /api/market_status`](https://frank-stocks.vercel.app/api/market_status) | US market clock / 美股市场状态 |
-| [`GET /api/prices?symbols=MSFT,NVDA&period=1mo`](https://frank-stocks.vercel.app/api/prices?symbols=MSFT,NVDA&period=1mo) | Price series per symbol / 各代码的价格序列 |
-
-`period`: `1d`, `5d`, `1mo`, `3mo` (default / 默认), `6mo`, `1y`, `2y`, `5y`, `10y`, `ytd`, `max`.
-
 ## Architecture & Structure / 技术栈与目录结构
 
-Built with TanStack Start, TanStack Router, TanStack Query, React, TypeScript, Vite, Nitro, Tailwind CSS, D3, and Zod.
+TanStack Start and Router, React, TanStack Query, TypeScript, Vite and Nitro on Vercel; D3 for the price horizon charts.
 
-采用 TanStack Start、TanStack Router、TanStack Query、React、TypeScript、Vite、Nitro、Tailwind CSS、D3 与 Zod 构建。
+TanStack Start / Router、React、TanStack Query、TypeScript、Vite、Nitro（部署于 Vercel），价格地平线图使用 D3。
 
-- `src/routes/` — App entry route (`index.tsx`, `__root.tsx`) and server API routes under `api/` (`watchlist.ts`, `watchlist.$symbol.ts`, `prices.ts`, `market_status.ts`).<br>`src/routes/` — 页面入口路由与 `api/` 下的服务端路由（自选管理、行情查询、市场状态）。
-- `src/components/` — `HorizonRow.tsx` (D3-backed SVG horizon charts), `AnimatedNumber.tsx`, and error/not-found boundaries.<br>`src/components/` — `HorizonRow.tsx`（基于 D3 的 SVG 地平线图）、数字动画与异常边界组件。
-- `src/lib/` — Stock feed fetching, resampling, horizon calculations, and cache utilities (`stocks.ts`).<br>`src/lib/` — 行情拉取、重采样、周期收益计算与缓存工具（`stocks.ts`）。
-- `src/styles/` & `watchlist.json` — Theme tokens and global styles (`app.css`), plus the default thematic watchlist.<br>`src/styles/` 与 `watchlist.json` — 主题样式变量与默认主题自选股配置。
-- `docs/` — [Project guide](docs/guide.md) and README assets.<br>`docs/` — [项目指南](docs/guide.md)与 README 素材。
+- `src/data/` — Holdings snapshot (`holdings.json`) and symbol map (`symbols.json`).<br>持仓快照与代码映射。
+- `src/lib/` — Read model (`holdings.ts`), HTTP surface (`api.ts`), SVG charts, OpenAPI and quote adapter.<br>数据模型、接口、SVG 图表、OpenAPI 与行情适配。
+- `src/routes/` — Dashboard (`index.tsx`) and the API forwarding routes.<br>看板页面与接口转发路由。
+- `tests/` — Reconciliation, API and adapter tests.<br>对账、接口与适配器测试。
 
 ## Development & Testing / 开发与测试
 
-| Command / 命令 | Script / 实际脚本 | Description / 说明 |
-| --- | --- | --- |
-| `npm run dev` | `vite dev` | Start TanStack Start / Vite development server / 启动本地开发服务器 |
-| `npm run build` | `vite build && tsc --noEmit` | Build client/server bundles and run TypeScript check / 构建生产产物并执行类型检查 |
-| `npm run preview` | `vite preview` | Preview the built bundle via Vite / 通过 Vite 预览构建结果 |
-| `npm start` | `node .output/server/index.mjs` | Run the compiled Nitro production server / 启动编译后的 Nitro 生产服务 |
+| Command / 命令 | Description / 说明 |
+| --- | --- |
+| `npm run dev` | Development server / 开发服务器 |
+| `npm test` | Data, API and quote adapter tests / 数据、接口与行情适配测试 |
+| `npm run build` | Production build and type check / 生产构建与类型检查 |
+| `npm run preview` | Preview the build / 预览构建结果 |
 
 ## Contributing / 参与贡献
 
-1. Fork this repository and create a branch from `main`.<br>Fork 本仓库并从 `main` 创建开发分支。
-2. Verify both the production build and TypeScript types with `npm run build`.<br>提交前运行 `npm run build`，确认构建与类型检查全部通过。
-3. Open a pull request explaining the change and any API or chart behavior updates.<br>发起 Pull Request，说明改动内容以及对接口或图表行为的影响。
+1. Fork this repository and create a branch from `main`.<br>Fork 本仓库并从 `main` 创建分支。
+2. Run `npm test` and `npm run build`.<br>运行 `npm test` 与 `npm run build`。
+3. Open a pull request. When changing data, link the filing it comes from.<br>提交 Pull Request；改动数据时请附来源披露链接。
 
 ## License / 许可证
 
-Original code is licensed under the [MIT License](LICENSE). Third-party assets retain their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Original code is licensed under the [MIT License](LICENSE). The licence does not cover filing data, classification marks or market data; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Frankie Stocks is not affiliated with Roundhill Investments or the SEC.
 
-原创代码采用 [MIT 许可证](LICENSE)。第三方素材保留各自许可，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+原创代码采用 [MIT 许可证](LICENSE)，许可不涵盖披露数据、分类商标与行情数据，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。本项目与 Roundhill Investments 及 SEC 无隶属关系。
 
 ---
 

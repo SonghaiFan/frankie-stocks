@@ -1,38 +1,37 @@
-# Frank Stocks / Project guide
+# Frankie Stocks / Project guide
 
 [← README](../README.md)
 
-Complete setup, behavior and technical notes. Unless stated otherwise, run commands from the repository root.
+Run commands from the repository root.
 
-A stock watchlist and return dashboard built with TanStack Start, React and D3.
+## Shape of the project
 
-## Features
+One read model (`src/lib/holdings.ts`) feeds the JSON API, the SVG charts and the tests. The dashboard reads only the public HTTP routes, so anything on screen can be requested by anyone. Nothing writes data.
 
-- Organize stock symbols into thematic watchlist groups.
-- Compare price history and return horizons with SVG charts.
-- Change periods, scales and optional benchmark comparisons.
+## Updating holdings
 
-## Getting started
+`src/data/holdings.json` is a hand-controlled snapshot. For each fund it stores the report date, form, filing URL, net assets, total investments, other assets, every position with the industry heading printed above it, and each total return swap.
 
-```sh
-npm ci
-npm run dev
-```
+1. Take the schedule of investments from a newer SEC filing for the fund.
+2. Replace that fund's record: whole-dollar values and share counts as filed, `sector` verbatim or `null`.
+3. Update `snapshotDate`, and add any new company to `src/data/symbols.json` only if the symbol is certain.
+4. Run `npm test`. It fails unless positions add up to total investments, and total investments plus other assets equal net assets.
+5. Update the coverage table and verification notes in the README.
 
-Open the local URL printed by Vite.
+SEC automated-access rules require a declared contact in the User-Agent; supply your own if you script the download.
 
-## Project notes
+## Quote configuration
 
-The watchlist is stored in `watchlist.json`; the app uses local server routes for market data. Chart periods and benchmark choices are exposed in the UI.
+See [Market quotes](../README.md#market-quotes--行情). On Vercel set the variables in the project's environment and redeploy. Responses are cached in memory and at the edge according to the period; failures are not cached.
 
 ## Development
 
 ```sh
+npm ci
+npm run dev
+npm test
 npm run build
 npm run preview
-npm start
 ```
 
-`price_cache.json` is generated at runtime and ignored by Git.
-
-Banner sources and update instructions: [README artwork](readme/README.md).
+Banner sources: [README artwork](readme/README.md). The banner still shows the earlier watchlist interface and is not used by the README.

@@ -1,577 +1,550 @@
-import { createFileRoute } from '@tanstack/react-router'
-import {
-  QueryClient,
-  QueryClientProvider,
-  keepPreviousData,
-  useMutation,
-  useQuery,
-  useQueryClient,
-} from '@tanstack/react-query'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { AnimatedNumber } from '~/components/AnimatedNumber'
-import { HorizonRow } from '~/components/HorizonRow'
-import type { RowPoint, ScaleMode, XDomainMode } from '~/components/HorizonRow'
+// Showcase dashboard. Everything on screen comes from the public /api/v1
+// endpoints, and each view shows the exact requests it made.
+import { Link, createFileRoute } from '@tanstack/react-router'
+import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query'
+import { useState } from 'react'
+import { PriceStrips } from '~/components/PriceStrips'
+import type { Fund, Stock } from '~/lib/holdings.ts'
+
+type Tab = 'etf' | 'stocks' | 'api'
+type Search = { tab?: Tab; etf?: string; stock?: string; q?: string; sector?: string }
+
+const text = (value: unknown) =>
+  typeof value === 'string' || typeof value === 'number' ? String(value) : undefined
 
 export const Route = createFileRoute('/')({
-  component: StockApp,
+  validateSearch: (search: Record<string, unknown>): Search => ({
+    tab: search.tab === 'stocks' || search.tab === 'api' ? search.tab : undefined,
+    etf: text(search.etf),
+    stock: text(search.stock),
+    q: text(search.q),
+    sector: text(search.sector),
+  }),
+  component: App,
 })
 
-type Watchlist = Record<string, string[]>
-type PriceBar = { date: string; close: number; ts?: number }
-type PriceSeries = { symbol: string; prices?: PriceBar[]; error?: string }
-type MarketStatus = { open: boolean; time_et: string; weekday: string }
+type StockPayload = Stock & {
+  quotePage: { site: string; url: string }
+  quotes: { available: boolean; provider: { name: string; url: string } | null; reason: string | null }
+}
+type Quotes = { available: boolean; provider: { name: string; url: string } | null; reason: string | null }
 
-const PERIODS = [
-  { key: '1d', label: 'D' },
-  { key: '5d', label: 'W' },
-  { key: '1mo', label: 'M' },
-  { key: '6mo', label: '6M' },
-  { key: '1y', label: 'Y' },
-  { key: '5y', label: '5Y' },
-  { key: 'max', label: 'MAX' },
-] as const
-
-type Period = (typeof PERIODS)[number]['key']
-type DomainMode = XDomainMode
-
-const BENCHMARKS = [
-  { key: 'none', label: 'No benchmark' },
-  { key: '^GSPC', label: 'vs S&P 500' },
-  { key: '^IXIC', label: 'vs Nasdaq' },
-  { key: '^DJI', label: 'vs Dow' },
-] as const
-
-const SECTOR_LABELS: Record<string, string> = {
-  'AI Models': 'AI Models',
-  'AI Apps': 'AI Apps',
-  'Chips Compute': 'Chips · Compute',
-  'Chips Memory': 'Chips · Memory',
-  'Chips Equipment': 'Chips · Equipment',
-  'DC Infra': 'DC Infrastructure',
-  Cloud: 'Cloud & CDN',
-  Nuclear: 'Nuclear Power',
-  'Grid & Renewables': 'Grid & Renewables',
-  'Oil & Gas': 'Oil & Gas',
-  Autonomy: 'Autonomy & Robotics',
-  Defense: 'Defense & Space',
-  BioHealth: 'Biotech & Health AI',
-  Fintech: 'Fintech & Payments',
-  Consumer: 'Consumer & Media',
+type FundSummary = Omit<Fund, 'positions' | 'other'> & {
+  topPositions: { id: string; name: string; exposurePct: number | null }[]
+}
+type StockSummary = {
+  id: string
+  symbol: string | null
+  name: string
+  etfs: { etf: string; reportDate: string; sector: string | null; exposurePct: number | null }[]
 }
 
-const DEFAULT_SECTORS = Object.keys(SECTOR_LABELS)
-
-// Row grid chrome: symbol + value + gaps (keep in sync with app.css .row).
-const NON_CHART_WIDTH_MOBILE = 46 + 64 + 12
-const NON_CHART_WIDTH_DESKTOP = 54 + 74 + 20
-
-async function getJson<T>(url: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(url, init)
+async function getJson<T>(url: string, signal?: AbortSignal): Promise<T> {
+  const response = await fetch(url, { signal })
   const body = await response.json().catch(() => null)
-  if (!response.ok) throw new Error(body?.error || response.statusText)
+  if (!response.ok) {
+    throw Object.assign(new Error(body?.error?.message || `Request failed (${response.status})`), {
+      status: response.status,
+    })
+  }
   return body as T
 }
 
-function priceStaleTime(period: Period) {
-  if (period === '1d') return 20_000
-  if (period === '5d') return 90_000
-  if (period === '1mo') return 10 * 60_000
-  return 6 * 60 * 60_000
-}
-
-const etTime = new Intl.DateTimeFormat('en-US', {
-  timeZone: 'America/New_York',
-  hour: '2-digit',
-  minute: '2-digit',
-  hour12: false,
-})
-
-const etDayTime = new Intl.DateTimeFormat('en-US', {
-  timeZone: 'America/New_York',
-  weekday: 'short',
-  hour: '2-digit',
-  minute: '2-digit',
-  hour12: false,
-})
-
-const etDay = new Intl.DateTimeFormat('en-US', {
-  timeZone: 'America/New_York',
-  month: 'short',
-  day: 'numeric',
-})
-
-const utcDay = new Intl.DateTimeFormat('en-US', {
-  timeZone: 'UTC',
-  month: 'short',
-  day: 'numeric',
-})
-
-const utcDayYear = new Intl.DateTimeFormat('en-US', {
-  timeZone: 'UTC',
-  month: 'short',
-  day: 'numeric',
-  year: 'numeric',
-})
-
-const utcMonthYear = new Intl.DateTimeFormat('en-US', {
-  timeZone: 'UTC',
-  month: 'short',
-  year: 'numeric',
-})
-
-function fmtDate(date: string, period: Period) {
-  const intraday = date.includes('T')
-  const d = intraday ? new Date(date) : new Date(`${date}T12:00:00Z`)
-  if (Number.isNaN(d.getTime())) return date
-  if (period === '1d') return intraday ? `${etTime.format(d)} ET` : etDay.format(d)
-  if (period === '5d') return intraday ? etDayTime.format(d) : etDay.format(d)
-  if (period === '5y' || period === 'max') return utcMonthYear.format(d)
-  if (intraday) return etDay.format(d)
-  if (period === '6mo' || period === '1y') return utcDayYear.format(d)
-  return utcDay.format(d)
-}
-
-function fmtCompactPct(value: number, digits: number) {
-  const sign = value >= 0 ? '+' : '−'
-  const abs = Math.abs(value)
-  if (abs >= 1_000_000) return `${sign}${(abs / 1_000_000).toFixed(1)}M%`
-  if (abs >= 10_000) return `${sign}${(abs / 1000).toFixed(0)}k%`
-  if (abs >= 1000) return `${sign}${(abs / 1000).toFixed(1)}k%`
-  return `${sign}${abs.toFixed(digits)}%`
-}
-
-/** Measures the list width so every row shares one chart width. */
-function useContainerWidth() {
-  const ref = useRef<HTMLDivElement>(null)
-  const [width, setWidth] = useState(0)
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const observer = new ResizeObserver((entries) => {
-      const next = Math.round(entries[0].contentRect.width)
-      setWidth((prev) => (Math.abs(prev - next) > 4 ? next : prev))
-    })
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [])
-
-  return { ref, width }
-}
-
-type SectionRow = { symbol: string; pts: RowPoint[]; localMax: number }
-type Section = { sector: string; rows: SectionRow[] }
-
-function buildModel(watchlist: Watchlist | undefined, series: PriceSeries[] | undefined, benchmark: string) {
-  const bySymbol = new Map((series ?? []).map((s) => [s.symbol, s]))
-
-  const benchPct = new Map<string, number>()
-  if (benchmark !== 'none') {
-    const bench = bySymbol.get(benchmark)
-    if (bench?.prices && bench.prices.length > 1) {
-      const base = bench.prices[0].close
-      for (const bar of bench.prices) {
-        benchPct.set(bar.date, ((bar.close - base) / base) * 100)
-      }
-    }
-  }
-
-  // Shared time axis: the union of every bar date, so the scrub crosshair is
-  // temporal and stocks with shorter histories start partway into the strip.
-  const watchSymbols = new Set(Object.values(watchlist ?? {}).flat())
-  const dateSet = new Set<string>()
-  for (const s of series ?? []) {
-    if (!watchSymbols.has(s.symbol)) continue
-    for (const bar of s.prices ?? []) dateSet.add(bar.date)
-  }
-  const dates = Array.from(dateSet).sort()
-  const dateFrac = new Map(dates.map((date, i) => [date, dates.length > 1 ? i / (dates.length - 1) : 0]))
-
-  const magnitudes: number[] = []
-  const sections: Section[] = Object.entries(watchlist ?? {})
-    .map(([sector, symbols]) => {
-      const rows = symbols.map((symbol): SectionRow => {
-        const entry = bySymbol.get(symbol)
-        if (!entry?.prices || entry.prices.length < 2) return { symbol, pts: [], localMax: 1 }
-        const base = entry.prices[0].close
-        const rowMagnitudes: number[] = []
-        const lastPriceIndex = entry.prices.length - 1
-        const pts = entry.prices.map((bar, index) => {
-          const v = ((bar.close - base) / base) * 100 - (benchPct.get(bar.date) ?? 0)
-          const magnitude = Math.abs(v)
-          rowMagnitudes.push(magnitude)
-          magnitudes.push(magnitude)
-          return {
-            xf: dateFrac.get(bar.date) ?? 0,
-            localXf: lastPriceIndex > 0 ? index / lastPriceIndex : 0,
-            close: bar.close,
-            v,
-          }
-        })
-        rowMagnitudes.sort((a, b) => a - b)
-        const localMax =
-          rowMagnitudes.length > 0 ? rowMagnitudes[Math.floor(0.98 * (rowMagnitudes.length - 1))] : 1
-        return { symbol, pts, localMax: localMax || 1 }
-      })
-      rows.sort((a, b) => (b.pts.at(-1)?.v ?? -Infinity) - (a.pts.at(-1)?.v ?? -Infinity))
-      return { sector, rows }
-    })
-    .filter((section) => section.rows.length > 0)
-
-  // Shared y-domain at the 98th percentile of all |returns|: comparable across
-  // rows, but a single outlier can't flatten everyone else's bands.
-  magnitudes.sort((a, b) => a - b)
-  const globalMax = magnitudes.length > 0 ? magnitudes[Math.floor(0.98 * (magnitudes.length - 1))] : 0
-
-  const returns = sections
-    .flatMap((section) => section.rows)
-    .filter((row) => row.pts.length >= 2)
-    .map((row) => ({ symbol: row.symbol, v: row.pts[row.pts.length - 1].v }))
-
-  const stats =
-    returns.length === 0
-      ? null
-      : {
-          avg: returns.reduce((sum, r) => sum + r.v, 0) / returns.length,
-          best: returns.reduce((a, b) => (b.v > a.v ? b : a)),
-          worst: returns.reduce((a, b) => (b.v < a.v ? b : a)),
-        }
-
-  const range = dates.length > 1 ? { start: dates[0], end: dates[dates.length - 1] } : null
-
-  return { sections, dates, globalMax: globalMax || 1, stats, range }
-}
-
-function StockApp() {
-  const [client] = useState(
-    () =>
-      new QueryClient({
-        defaultOptions: {
-          queries: { retry: 1, gcTime: 15 * 60_000 },
-        },
-      }),
-  )
-  return (
-    <QueryClientProvider client={client}>
-      <Dashboard />
-    </QueryClientProvider>
-  )
-}
-
-function Dashboard() {
-  const queryClient = useQueryClient()
-  const [period, setPeriod] = useState<Period>('1d')
-  const [benchmark, setBenchmark] = useState<string>('none')
-  const [editing, setEditing] = useState(false)
-  const [ranked, setRanked] = useState(false)
-  const [scaleMode, setScaleMode] = useState<ScaleMode>('fibonacci')
-  const [domainMode, setDomainMode] = useState<DomainMode>('global')
-  const [scrubIndex, setScrubIndex] = useState<number | null>(null)
-  const [addError, setAddError] = useState('')
-  const { ref: listRef, width: listWidth } = useContainerWidth()
-
-  const watchlist = useQuery({
-    queryKey: ['watchlist'],
-    queryFn: () => getJson<Watchlist>('/api/watchlist'),
+function useApi<T>(url: string) {
+  return useQuery({
+    queryKey: [url],
+    queryFn: ({ signal }) => getJson<T>(url, signal),
     staleTime: 5 * 60_000,
+    retry: (count, error) => count < 2 && !((error as { status?: number }).status! < 500),
   })
+}
 
-  const market = useQuery({
-    queryKey: ['market'],
-    queryFn: () => getJson<MarketStatus>('/api/market_status'),
-    refetchInterval: 60_000,
-  })
+const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 1 })
+const usdExact = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
+const whole = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 })
+const percent = (value: number | null) => (value == null ? 'n/a' : `${value.toFixed(2)}%`)
+const day = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', year: 'numeric', month: 'short', day: 'numeric' })
+const reportDay = (date: string) => day.format(new Date(`${date}T00:00:00Z`))
 
-  const symbols = useMemo(
-    () => Array.from(new Set(Object.values(watchlist.data ?? {}).flat())),
-    [watchlist.data],
-  )
-  const fetchSymbols = useMemo(
-    () => (benchmark === 'none' || symbols.includes(benchmark) ? symbols : [...symbols, benchmark]),
-    [symbols, benchmark],
-  )
+// The router marks partial matches as current; these links need exact ones.
+const EXACT = { exact: true, includeSearch: true }
 
-  const rowChromeWidth =
-    typeof window !== 'undefined' && window.innerWidth >= 520
-      ? NON_CHART_WIDTH_DESKTOP
-      : NON_CHART_WIDTH_MOBILE
-  const chartWidth = Math.max(0, listWidth - rowChromeWidth)
-  const points =
-    period === 'max'
-      ? 100
-      : chartWidth > 0
-        ? Math.min(800, Math.max(160, Math.round(chartWidth / 20) * 20))
-        : 0
-
-  const prices = useQuery({
-    queryKey: ['prices', period, points, fetchSymbols.join(',')],
-    enabled: fetchSymbols.length > 0 && points > 0,
-    queryFn: ({ signal }) =>
-      getJson<PriceSeries[]>(
-        `/api/prices?symbols=${encodeURIComponent(fetchSymbols.join(','))}&period=${period}&points=${points}`,
-        { signal },
-      ),
-    staleTime: priceStaleTime(period),
-    refetchInterval: period === '1d' ? 60_000 : false,
-    placeholderData: keepPreviousData,
-  })
-
-  const addStock = useMutation({
-    mutationFn: ({ symbol, sector }: { symbol: string; sector: string }) =>
-      getJson<Watchlist>('/api/watchlist', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ symbol, sector }),
-      }),
-    onSuccess: (data) => {
-      setAddError('')
-      queryClient.setQueryData(['watchlist'], data)
-    },
-    onError: (error) => setAddError(error.message),
-  })
-
-  const removeStock = useMutation({
-    mutationFn: (symbol: string) =>
-      getJson<Watchlist>(`/api/watchlist/${encodeURIComponent(symbol)}`, { method: 'DELETE' }),
-    onSuccess: (data) => queryClient.setQueryData(['watchlist'], data),
-  })
-
-  const { sections, dates, globalMax, stats, range } = useMemo(
-    () => buildModel(watchlist.data, prices.data, benchmark),
-    [watchlist.data, prices.data, benchmark],
-  )
-  const displaySections = useMemo(() => {
-    if (!ranked) return sections
-    return [
-      {
-        sector: '__ranked__',
-        rows: sections
-          .flatMap((section) => section.rows)
-          .sort((a, b) => (b.pts.at(-1)?.v ?? -Infinity) - (a.pts.at(-1)?.v ?? -Infinity)),
-      },
-    ]
-  }, [ranked, sections])
-
-  const scrubRaf = useRef(0)
-  const handleScrub = useCallback(
-    (frac: number | null) => {
-      cancelAnimationFrame(scrubRaf.current)
-      if (frac == null || dates.length === 0) {
-        setScrubIndex(null)
-        return
-      }
-      const nextIndex = Math.max(0, Math.min(dates.length - 1, Math.round(frac * (dates.length - 1))))
-      scrubRaf.current = requestAnimationFrame(() => setScrubIndex(nextIndex))
-    },
-    [dates.length],
-  )
-
-  useEffect(() => {
-    setScrubIndex(null)
-  }, [period, benchmark, dates.length])
-
-  useEffect(() => () => cancelAnimationFrame(scrubRaf.current), [])
-
-  const scrubFrac =
-    scrubIndex != null && dates.length > 1 ? scrubIndex / (dates.length - 1) : null
-  const scrubDate = domainMode === 'global' && scrubIndex != null ? (dates[scrubIndex] ?? null) : null
-  const scrubProgress =
-    domainMode === 'local' && scrubFrac != null ? `${Math.round(scrubFrac * 100)}%` : ''
-
-  const fmtPct = useCallback(
-    (v: number) => fmtCompactPct(v, period === '1d' ? 2 : 1),
-    [period],
-  )
-
-  const handleAdd = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    const form = event.currentTarget
-    const data = new FormData(form)
-    const symbol = String(data.get('symbol') ?? '').trim().toUpperCase()
-    const sector = String(data.get('sector') ?? DEFAULT_SECTORS[0])
-    if (!symbol) return
-    addStock.mutate(
-      { symbol, sector },
-      { onSuccess: () => form.reset() },
+function State({ query }: { query: { isPending: boolean; error: Error | null; refetch: () => unknown } }) {
+  if (query.error) {
+    return (
+      <div className="notice" role="alert">
+        <span>Couldn’t load this from the API: {query.error.message}</span>
+        <button type="button" onClick={() => query.refetch()}>
+          Retry
+        </button>
+      </div>
     )
   }
+  return query.isPending ? <div className="notice">Loading from the API…</div> : null
+}
 
-  const sectors = watchlist.data ? Object.keys(watchlist.data) : DEFAULT_SECTORS
-  const benchmarkActive = benchmark !== 'none'
+function Requests({ json, chart }: { json: string; chart?: string }) {
+  const [copied, setCopied] = useState('')
+  const [chartFailed, setChartFailed] = useState('')
+  const copy = async (path: string) => {
+    try {
+      await navigator.clipboard.writeText(new URL(path, window.location.origin).href)
+      setCopied(path)
+    } catch {
+      setCopied('')
+    }
+  }
+  return (
+    <section className="requests" aria-label="API requests for this view">
+      <h3>Use this from the API</h3>
+      {[json, chart].filter((path): path is string => Boolean(path)).map((path) => (
+        <div className="request" key={path}>
+          <code>GET {path}</code>
+          <button type="button" onClick={() => copy(path)}>
+            {copied === path ? 'Copied' : 'Copy URL'}
+          </button>
+          <a href={path} target="_blank" rel="noreferrer">
+            Open
+          </a>
+        </div>
+      ))}
+      {chart &&
+        (chartFailed === chart ? (
+          <div className="notice" role="alert">
+            The chart request failed. The table above is unaffected.
+          </div>
+        ) : (
+          <img className="chart" src={chart} alt="Chart returned by the API for this view" onError={() => setChartFailed(chart)} />
+        ))}
+    </section>
+  )
+}
 
+function Bar({ direct, swap, max }: { direct: number; swap: number; max: number }) {
+  return (
+    <span className="bar" aria-hidden>
+      <i style={{ width: `${(Math.max(0, direct) / max) * 100}%` }} />
+      <i className="swap" style={{ width: `${(Math.max(0, swap) / max) * 100}%` }} />
+    </span>
+  )
+}
+
+const COMPOSITION: [keyof Fund['composition'], string][] = [
+  ['equity', 'Shares'],
+  ['spac', 'SPACs'],
+  ['fund', 'Other ETFs'],
+  ['treasury', 'Treasury bills'],
+  ['moneyMarket', 'Money market'],
+  ['securitiesLendingCollateral', 'Lending collateral'],
+  ['otherAssetsNet', 'Other assets, net'],
+]
+
+const sectorKey = (sector: string | null) => sector ?? 'unclassified'
+const sectorLabel = (sector: string | null) => (sector && sector !== 'unclassified' ? sector : 'No heading in filing')
+
+function EtfView({ selected, sector }: { selected?: string; sector?: string }) {
+  const list = useApi<{ etfs: FundSummary[] }>('/api/v1/etfs')
+  const ticker = (selected ?? 'MAGS').toUpperCase()
+  const base = `/api/v1/etfs/${encodeURIComponent(ticker)}`
+  const path = sector ? `${base}?sector=${encodeURIComponent(sector)}` : base
+  const detail = useApi<{ etf: Fund }>(path)
+  const fund = detail.data?.etf
+  const newest = list.data?.etfs.reduce((latest, f) => (f.reportDate > latest ? f.reportDate : latest), '')
+  const max = Math.max(1, ...(fund?.positions.map((p) => p.exposurePct ?? 0) ?? []))
+  const quotes = useApi<{ quotes: Quotes }>('/api/v1').data?.quotes
+  const priced = (fund?.positions ?? []).flatMap((p) => (p.symbol && !p.symbol.includes('.') ? [p.symbol] : [])).slice(0, 8)
+
+  return (
+    <>
+      <State query={list} />
+      <nav className="chips" aria-label="Covered ETFs">
+        {list.data?.etfs.map((f) => (
+          <Link key={f.ticker} to="/" search={{ etf: f.ticker }} activeOptions={EXACT} className="chip" aria-current={f.ticker === ticker ? 'true' : undefined}>
+            <strong>{f.ticker}</strong>
+            <small>{reportDay(f.reportDate)}</small>
+          </Link>
+        ))}
+      </nav>
+
+      <State query={detail} />
+      {fund && (
+        <>
+          <section className="fund-head">
+            <h2>{fund.name}</h2>
+            <p>
+              Holdings as reported <strong>{reportDay(fund.reportDate)}</strong> · net assets {usd.format(fund.netAssetsUsd)} ·{' '}
+              <a href={fund.filing.url} target="_blank" rel="noreferrer">
+                SEC filing
+              </a>{' '}
+              ·{' '}
+              <a href={fund.issuerUrl} target="_blank" rel="noreferrer">
+                Fund page
+              </a>
+            </p>
+            {newest && fund.reportDate < newest && (
+              <p className="warning">Older report period than the other funds ({fund.filing.form}). Don’t compare weights across dates as if they were simultaneous.</p>
+            )}
+            <dl className="composition">
+              {COMPOSITION.filter(([key]) => fund.composition[key] !== 0).map(([key, label]) => (
+                <div key={key}>
+                  <dt>{label}</dt>
+                  <dd>{percent(fund.composition[key])}</dd>
+                </div>
+              ))}
+              {fund.swapNotional.usdPct > 0 && (
+                <div className="off-balance">
+                  <dt>Swap notional (off balance sheet)</dt>
+                  <dd>{percent(fund.swapNotional.usdPct)}</dd>
+                </div>
+              )}
+              {fund.swapNotional.unconverted.map((swap) => (
+                <div className="off-balance" key={swap.name}>
+                  <dt>{swap.name} swap notional</dt>
+                  <dd>
+                    {swap.currency} {whole.format(swap.notional)}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+
+          <nav className="filters" aria-label="Industry heading in this filing">
+            <Link to="/" search={{ etf: fund.ticker }} activeOptions={EXACT} resetScroll={false} aria-current={!sector ? 'true' : undefined}>
+              All
+            </Link>
+            {fund.sectors.map((s) => (
+              <Link
+                key={sectorKey(s.sector)}
+                to="/"
+                search={{ etf: fund.ticker, sector: sectorKey(s.sector) }}
+                activeOptions={EXACT}
+                resetScroll={false}
+                aria-current={sector === sectorKey(s.sector) ? 'true' : undefined}
+              >
+                {sectorLabel(s.sector)} <small>{s.securities}</small>
+              </Link>
+            ))}
+          </nav>
+
+          <div className="legend">
+            <span>
+              <i /> Held directly
+            </span>
+            <span>
+              <i className="swap" /> Swap notional
+            </span>
+            <span className="legend-end">% of net assets</span>
+          </div>
+          <ol className="rows">
+            {fund.positions.map((p) => (
+              <li key={p.id}>
+                <Link to="/" search={{ tab: 'stocks', stock: p.id }}>
+                  <span className="row-name">
+                    <strong>{p.symbol ?? '—'}</strong> {p.name}
+                  </span>
+                  <Bar direct={p.directWeightPct} swap={p.swapNotionalPct ?? 0} max={max} />
+                  <span className="row-value">{percent(p.exposurePct)}</span>
+                  <small>
+                    {p.shares
+                      ? `${sectorLabel(p.sector)} · ${whole.format(p.shares)} shares · ${usd.format(p.valueUsd)} · ${usdExact.format(p.reportedValuePerShareUsd!)} per share at report`
+                      : 'Swap only · no shares held'}
+                  </small>
+                </Link>
+              </li>
+            ))}
+          </ol>
+
+          {fund.other.length > 0 && (
+            <details>
+              <summary>Other assets: not individual stocks ({fund.other.length})</summary>
+              <ul className="plain">
+                {fund.other.map((h) => (
+                  <li key={h.name}>
+                    <span>{h.name}</span>
+                    <span>{percent(h.weightPct)}</span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+
+          {quotes?.available && quotes.provider && priced.length > 0 && <PriceStrips symbols={priced} provider={quotes.provider} />}
+          {quotes && !quotes.available && (
+            <p className="source">Price trends are off on this deployment. Open a stock for a link to its market quote page.</p>
+          )}
+
+          <Requests json={path} chart={`${base}/chart.svg`} />
+        </>
+      )}
+    </>
+  )
+}
+
+function StockDetail({ id }: { id: string }) {
+  const path = `/api/v1/stocks/${encodeURIComponent(id)}`
+  const detail = useApi<{ stock: StockPayload }>(path)
+  const stock = detail.data?.stock
+  return (
+    <>
+      <p className="back">
+        <Link to="/" search={{ tab: 'stocks' }}>
+          ← All stocks
+        </Link>
+      </p>
+      <State query={detail} />
+      {stock && (
+        <>
+          <section className="fund-head">
+            <h2>
+              {stock.symbol && <span className="symbol">{stock.symbol}</span>} {stock.name}
+            </h2>
+            <p>
+              In {stock.etfs.length} covered {stock.etfs.length === 1 ? 'ETF' : 'ETFs'}. Each figure belongs to that fund’s report date.
+            </p>
+          </section>
+          <p className="quote-link">
+            <a href={stock.quotePage.url} target="_blank" rel="noreferrer">
+              Market price for {stock.symbol ?? stock.name} on {stock.quotePage.site} ↗
+            </a>
+          </p>
+          {stock.quotes.available && stock.quotes.provider && stock.symbol ? (
+            <PriceStrips symbols={[stock.symbol]} provider={stock.quotes.provider} />
+          ) : (
+            <p className="source">{stock.quotes.reason} The holdings below are from filings, not live prices.</p>
+          )}
+          {stock.etfs.map((h) => (
+            <article className="holding" key={h.etf}>
+              <header>
+                <Link to="/" search={{ etf: h.etf }}>
+                  <strong>{h.etf}</strong> {h.etfName}
+                </Link>
+                <span>{percent(h.exposurePct)}</span>
+              </header>
+              <dl className="composition">
+                <div>
+                  <dt>Report date</dt>
+                  <dd>{reportDay(h.reportDate)}</dd>
+                </div>
+                <div>
+                  <dt>Filed sector</dt>
+                  <dd>{sectorLabel(h.sector)}</dd>
+                </div>
+                <div>
+                  <dt>Shares held</dt>
+                  <dd>{h.shares ? whole.format(h.shares) : 'None'}</dd>
+                </div>
+                <div>
+                  <dt>Reported value</dt>
+                  <dd>{h.shares ? usd.format(h.valueUsd) : '—'}</dd>
+                </div>
+                <div>
+                  <dt>Value per share at report</dt>
+                  <dd>{h.reportedValuePerShareUsd == null ? '—' : usdExact.format(h.reportedValuePerShareUsd)}</dd>
+                </div>
+                <div>
+                  <dt>Direct weight</dt>
+                  <dd>{percent(h.directWeightPct)}</dd>
+                </div>
+                <div>
+                  <dt>Swap notional</dt>
+                  <dd>{h.swaps.length ? percent(h.swapNotionalPct) : 'None'}</dd>
+                </div>
+              </dl>
+              {h.swaps.length > 0 && (
+                <details>
+                  <summary>Swap contracts ({h.swaps.length})</summary>
+                  <ul className="plain">
+                    {h.swaps.map((s) => (
+                      <li key={`${s.counterparty}-${s.maturity}`}>
+                        <span>
+                          {s.counterparty} · matures {reportDay(s.maturity)}
+                        </span>
+                        <span>
+                          {s.notionalCurrency} {whole.format(s.notional)}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+              <p className="source">
+                <a href={h.filingUrl} target="_blank" rel="noreferrer">
+                  SEC filing
+                </a>
+              </p>
+            </article>
+          ))}
+          <Requests json={path} chart={`${path}/chart.svg`} />
+        </>
+      )}
+    </>
+  )
+}
+
+function StockList({ initial, sector }: { initial: string; sector?: string }) {
+  const navigate = Route.useNavigate()
+  const [query, setQuery] = useState(initial)
+  const sectors = useApi<{ sectors: { sector: string; securities: number }[] }>('/api/v1/sectors')
+  const params = new URLSearchParams()
+  if (query.trim()) params.set('q', query.trim())
+  if (sector) params.set('sector', sector)
+  const path = params.size ? `/api/v1/stocks?${params}` : '/api/v1/stocks'
+  const list = useApi<{ count: number; total: number; stocks: StockSummary[] }>(path)
+  return (
+    <>
+      <input
+        className="search"
+        type="search"
+        value={query}
+        placeholder="Search name or symbol, e.g. NVDA"
+        aria-label="Search stocks"
+        onChange={(event) => {
+          setQuery(event.target.value)
+          void navigate({ search: { tab: 'stocks', sector, q: event.target.value || undefined }, replace: true, resetScroll: false })
+        }}
+      />
+      <select
+        className="search"
+        value={sector ?? ''}
+        aria-label="Filed sector"
+        onChange={(event) =>
+          void navigate({ search: { tab: 'stocks', q: query || undefined, sector: event.target.value || undefined }, replace: true, resetScroll: false })
+        }
+      >
+        <option value="">Any filed sector</option>
+        {sectors.data?.sectors.map((s) => (
+          <option key={s.sector} value={s.sector}>
+            {sectorLabel(s.sector)} ({s.securities})
+          </option>
+        ))}
+      </select>
+      <State query={list} />
+      {list.data && (
+        <>
+          <p className="count">
+            {list.data.count} of {list.data.total} securities. Most widely held first.
+          </p>
+          {list.data.count === 0 && <div className="notice">Nothing in the covered filings matches this search.</div>}
+          <ul className="stock-list">
+            {list.data.stocks.map((s) => (
+              <li key={s.id}>
+                <Link to="/" search={{ tab: 'stocks', stock: s.id }}>
+                  <span className="row-name">
+                    <strong>{s.symbol ?? '—'}</strong> {s.name}
+                  </span>
+                  <span className="in-etfs">
+                    {s.etfs.map((h) => (
+                      <em key={h.etf} title={sectorLabel(h.sector)}>
+                        {h.etf} {percent(h.exposurePct)}
+                      </em>
+                    ))}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Requests json={path} />
+        </>
+      )}
+    </>
+  )
+}
+
+const ENDPOINTS: [string, string][] = [
+  ['/api/v1', 'Coverage and report dates'],
+  ['/api/v1/etfs', 'All covered ETFs'],
+  ['/api/v1/etfs/MAGS', 'One ETF’s securities, swaps and other assets'],
+  ['/api/v1/etfs/MAGS/chart.svg?limit=10', 'ETF chart (limit, theme=auto|light|dark)'],
+  ['/api/v1/sectors', 'Industry headings as filed'],
+  ['/api/v1/stocks?q=tencent', 'Search securities (q, etf, sector)'],
+  ['/api/v1/etfs/CHAT?sector=Media', 'One ETF filtered by filed heading'],
+  ['/api/v1/stocks/NVDA', 'One security across ETFs'],
+  ['/api/v1/stocks/NVDA/chart.svg', 'Security chart across ETFs'],
+  ['/openapi.json', 'OpenAPI description'],
+  ['/api/watchlist', 'ETF ticker to security ids'],
+  ['/api/market_status', 'Clock-based US market status'],
+  ['/api/v1/stocks/NVDA/prices?period=1mo', 'Price history, when a licensed provider is configured'],
+  ['/api/prices?symbols=NVDA,AAPL', 'Compatibility price series, same condition'],
+]
+
+function ApiView() {
+  const origin = typeof window === 'undefined' ? '' : window.location.origin
+  return (
+    <section className="docs">
+      <h2>Try the API</h2>
+      <p>Anonymous, read-only, CORS enabled. No key.</p>
+      <pre>
+        <code>curl {origin}/api/v1/stocks/NVDA</code>
+      </pre>
+      <ul className="endpoints">
+        {ENDPOINTS.map(([path, label]) => (
+          <li key={path}>
+            <a href={path} target="_blank" rel="noreferrer">
+              <code>{path}</code>
+            </a>
+            <span>{label}</span>
+          </li>
+        ))}
+      </ul>
+      <h3>Embed a chart</h3>
+      <pre>
+        <code>{`<img src="${origin}/api/v1/etfs/MAGS/chart.svg" alt="MAGS holdings">`}</code>
+      </pre>
+      <h3>Responses</h3>
+      <p>
+        Successful responses carry an ETag and are cached for five minutes in browsers and an hour at the edge. Errors are{' '}
+        <code>{'{ "error": { "code", "message" } }'}</code> and are not cached.
+      </p>
+    </section>
+  )
+}
+
+function Showcase() {
+  const { tab = 'etf', etf, stock, q, sector } = Route.useSearch()
   return (
     <div className="app">
       <header className="masthead">
-        <h1>Frankie Stocks</h1>
-        <div className={market.data?.open ? 'market live' : 'market'}>
-          <span className="dot" />
-          {market.data ? (market.data.open ? `${market.data.time_et.slice(0, 5)} ET` : 'Closed') : '—'}
-        </div>
+        <h1>
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcSet="/frankie-stocks-lockup-dark.svg" />
+            <img src="/frankie-stocks-lockup.svg" alt="Frankie Stocks" height={34} />
+          </picture>
+        </h1>
+        <p>
+          Thematic ETF holdings as an API. Holdings are historical SEC filings, <strong>not live prices</strong>.
+        </p>
       </header>
-
-      <nav className="controls">
-        <div className="periods">
-          {PERIODS.map((p) => (
-            <button
-              key={p.key}
-              type="button"
-              aria-pressed={period === p.key}
-              onClick={() => setPeriod(p.key)}
-            >
-              {p.label}
-            </button>
-          ))}
-        </div>
-        <select
-          className="bench"
-          value={benchmark}
-          onChange={(event) => setBenchmark(event.target.value)}
-          aria-label="Benchmark"
-        >
-          {BENCHMARKS.map((b) => (
-            <option key={b.key} value={b.key}>
-              {b.label}
-            </option>
-          ))}
-        </select>
+      <nav className="tabs" aria-label="Views">
+        <Link to="/" search={{}} activeOptions={EXACT} aria-current={tab === 'etf' ? 'page' : undefined}>
+          By ETF
+        </Link>
+        <Link to="/" search={{ tab: 'stocks' }} activeOptions={EXACT} aria-current={tab === 'stocks' ? 'page' : undefined}>
+          By stock
+        </Link>
+        <Link to="/" search={{ tab: 'api' }} activeOptions={EXACT} aria-current={tab === 'api' ? 'page' : undefined}>
+          API
+        </Link>
       </nav>
-
-      <section className="summary">
-        {stats ? (
-          <>
-            <div className="summary-item">
-              <span>{benchmarkActive ? 'Avg excess' : 'Avg'}</span>
-              <strong className={stats.avg >= 0 ? 'pos' : 'neg'}>
-                <AnimatedNumber value={stats.avg} formatter={fmtPct} />
-              </strong>
-            </div>
-            <div className="summary-item">
-              <span>Best</span>
-              <strong className="pos">
-                {stats.best.symbol} <AnimatedNumber value={stats.best.v} formatter={fmtPct} />
-              </strong>
-            </div>
-            <div className="summary-item">
-              <span>Worst</span>
-              <strong className="neg">
-                {stats.worst.symbol} <AnimatedNumber value={stats.worst.v} formatter={fmtPct} />
-              </strong>
-            </div>
-          </>
-        ) : (
-          <div className="muted">{prices.isPending && fetchSymbols.length > 0 ? 'Loading prices…' : 'No data yet'}</div>
-        )}
-        <button
-          type="button"
-          className="rank-toggle"
-          aria-pressed={ranked}
-          onClick={() => setRanked((value) => !value)}
-        >
-          Rank
-        </button>
-        <button
-          type="button"
-          className="edit-toggle"
-          aria-pressed={editing}
-          onClick={() => setEditing((value) => !value)}
-        >
-          {editing ? 'Done' : 'Edit'}
-        </button>
-      </section>
-
-      {range && (
-        <div className="ruler">
-          <span>{domainMode === 'local' ? 'Row start' : fmtDate(range.start, period)}</span>
-          <span className="ruler-scrub">
-            {domainMode === 'local' ? scrubProgress : scrubDate ? fmtDate(scrubDate, period) : ''}
-          </span>
-          <span>{domainMode === 'local' ? 'Latest' : fmtDate(range.end, period)}</span>
-        </div>
-      )}
-
-      <main ref={listRef}>
-        {displaySections.map((section) => (
-          <section key={section.sector} className="sector">
-            {!ranked && <h2>{SECTOR_LABELS[section.sector] ?? section.sector}</h2>}
-            {section.rows.map((row) => (
-              <HorizonRow
-                key={row.symbol}
-                symbol={row.symbol}
-                pts={row.pts}
-                width={chartWidth}
-                max={domainMode === 'global' ? globalMax : row.localMax}
-                scaleMode={scaleMode}
-                xDomainMode={domainMode}
-                scrubFrac={scrubFrac}
-                onScrub={handleScrub}
-                editing={editing}
-                onRemove={() => removeStock.mutate(row.symbol)}
-                fmtPct={fmtPct}
-              />
-            ))}
-          </section>
-        ))}
-
-        {prices.isError && (
-          <div className="notice">
-            Couldn’t load prices.
-            <button type="button" onClick={() => prices.refetch()}>
-              Retry
-            </button>
-          </div>
-        )}
+      <main>
+        {tab === 'etf' && <EtfView selected={etf} sector={sector} />}
+        {tab === 'stocks' && (stock ? <StockDetail id={stock} /> : <StockList initial={q ?? ''} sector={sector} />)}
+        {tab === 'api' && <ApiView />}
       </main>
-
-      <section className="advanced" aria-label="Chart settings">
-        <label>
-          <span>Scale</span>
-          <select
-            value={scaleMode}
-            onChange={(event) => setScaleMode(event.target.value as ScaleMode)}
-          >
-            <option value="fibonacci">Fibonacci bands</option>
-            <option value="normal">Normal</option>
-          </select>
-        </label>
-        <label>
-          <span>Domain</span>
-          <select
-            value={domainMode}
-            onChange={(event) => setDomainMode(event.target.value as DomainMode)}
-          >
-            <option value="global">Global</option>
-            <option value="local">Local per stock</option>
-          </select>
-        </label>
-      </section>
-
-      <form className="add" onSubmit={handleAdd}>
-        <input
-          name="symbol"
-          placeholder="Add ticker"
-          maxLength={10}
-          autoComplete="off"
-          autoCapitalize="characters"
-          spellCheck={false}
-        />
-        <select name="sector" aria-label="Sector" defaultValue={DEFAULT_SECTORS[0]}>
-          {sectors.map((sector) => (
-            <option key={sector} value={sector}>
-              {SECTOR_LABELS[sector] ?? sector}
-            </option>
-          ))}
-        </select>
-        <button type="submit" disabled={addStock.isPending}>
-          Add
-        </button>
-      </form>
-      {addError && <p className="form-error">{addError}</p>}
-
       <footer className="colophon">
-        Horizon chart — each strip is % return vs the period start. Darker bands mean a larger
-        move; green is up, red is down. Touch or hover a strip to read values across all stocks.
-        Data: Yahoo Finance.
+        Source: SEC EDGAR schedules of investments for a subset of Roundhill ETFs; report dates differ by fund. Ticker symbols are mapped by this
+        project and are not part of the filings. Sector is the heading printed in each filing; where a filing uses GICS, GICS is a service mark of MSCI
+        and S&P Global. Historical holdings only: not current, not a quote, not investment advice. Not affiliated with
+        Roundhill Investments or the SEC.
       </footer>
     </div>
+  )
+}
+
+function App() {
+  const [client] = useState(() => new QueryClient({ defaultOptions: { queries: { gcTime: 15 * 60_000 } } }))
+  return (
+    <QueryClientProvider client={client}>
+      <Showcase />
+    </QueryClientProvider>
   )
 }
