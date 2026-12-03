@@ -2,7 +2,7 @@
 // endpoints, and each view shows the exact requests it made.
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { PriceStrips } from '~/components/PriceStrips'
 import type { Fund, Stock } from '~/lib/holdings.ts'
 
@@ -468,7 +468,9 @@ const ENDPOINTS: [string, string][] = [
 ]
 
 function ApiView() {
-  const origin = typeof window === 'undefined' ? '' : window.location.origin
+  // Filled in after mount so the server and first client render match.
+  const [origin, setOrigin] = useState('')
+  useEffect(() => setOrigin(window.location.origin), [])
   return (
     <section className="docs">
       <h2>Try the API</h2>
