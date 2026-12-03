@@ -40,7 +40,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         {children}
-        <footer style={{ textAlign: "center", padding: 16, color: "#61746e" }}><a href="https://github.com/SonghaiFan/frankie-stocks" aria-label="About Frankie stocks" style={{ display: "inline-flex", alignItems: "center", padding: "6px", color: "inherit",  }}><span aria-hidden="true" style={{ display: "block", width: 76, height: 26, backgroundColor: "currentColor", mask: "url(/frankie-signature.svg) center / contain no-repeat", WebkitMask: "url(/frankie-signature.svg) center / contain no-repeat" }} /></a></footer>
+        <footer style={{ textAlign: "center", padding: 16, color: "#61746e" }}><a href="https://github.com/SonghaiFan/frankie-stocks" aria-label="About Frankie stocks" style={{ display: "inline-flex", alignItems: "center", padding: "6px", color: "inherit",  }}><span aria-hidden="true" style={{ display: "block", width: 76, height: 26, backgroundColor: "currentColor", mask: "url(/frankie-signature.svg) center / contain no-repeat", WebkitMask: "url(/frankie-signature.svg) center / contain no-repeat" }} /></a><div><a href="https://github.com/SonghaiFan" style={{ display: "inline-block", padding: "4px 6px", color: "inherit", fontSize: 13, textDecoration: "underline", textUnderlineOffset: 3 }}>songhai fan/范松海</a></div></footer>
         <Scripts />
       </body>
     </html>
