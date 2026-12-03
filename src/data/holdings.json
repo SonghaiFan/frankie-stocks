@@ -1,0 +1,1590 @@
+{
+ "snapshotDate": "2026-12-03",
+ "note": "Transcribed from SEC EDGAR schedules of investments. Every section subtotal, total investments and net assets reconcile. Industry headings are copied as printed in each filing; their taxonomies differ and they are null where a filing gives none.",
+ "funds": [
+  {
+   "ticker": "MAGS",
+   "name": "Roundhill Magnificent Seven ETF",
+   "reportDate": "2026-09-30",
+   "filing": {
+    "form": "N-PORT exhibit (NPORT-EX)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1683471/000119312526476323/magnificent-seven.htm"
+   },
+   "issuerUrl": "https://www.roundhillinvestments.com/etf/mags/",
+   "netAssetsUsd": 5561031779,
+   "totalInvestmentsUsd": 5025973580,
+   "otherAssetsNetUsd": 535058199,
+   "holdings": [
+    {
+     "name": "Alphabet, Inc. - Class A",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 920040,
+     "valueUsd": 316567363
+    },
+    {
+     "name": "Meta Platforms, Inc. - Class A",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 427489,
+     "valueUsd": 310006473
+    },
+    {
+     "name": "Amazon.com, Inc.",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 1263496,
+     "valueUsd": 314800029
+    },
+    {
+     "name": "Tesla, Inc.",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 897709,
+     "valueUsd": 318516130
+    },
+    {
+     "name": "Apple, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 939991,
+     "valueUsd": 313035803
+    },
+    {
+     "name": "Microsoft Corp.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 428323,
+     "valueUsd": 219686867
+    },
+    {
+     "name": "NVIDIA Corp.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 1371796,
+     "valueUsd": 313290770
+    },
+    {
+     "name": "Roundhill Box Spread ETF",
+     "type": "fund",
+     "sector": null,
+     "quantity": 3411220,
+     "valueUsd": 344908454
+    },
+    {
+     "name": "U.S. Treasury Bill 3.76% 10/08/2026",
+     "type": "treasury",
+     "sector": null,
+     "quantity": 2100000000,
+     "valueUsd": 2098476917
+    },
+    {
+     "name": "First American Government Obligations Fund - Class X, 3.76%",
+     "type": "money_market",
+     "sector": null,
+     "quantity": 475714224,
+     "valueUsd": 475714224
+    },
+    {
+     "name": "Mount Vernon Liquid Assets Portfolio, LLC, 4.01%",
+     "type": "securities_lending",
+     "sector": null,
+     "quantity": 970550,
+     "valueUsd": 970550
+    }
+   ],
+   "swaps": [
+    {
+     "name": "Alphabet, Inc.",
+     "counterparty": "Goldman Sachs",
+     "maturity": "2027-01-29",
+     "financingRate": "0.00%",
+     "notional": 245633207,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": 84130560
+    },
+    {
+     "name": "Alphabet, Inc.",
+     "counterparty": "Merrill Lynch",
+     "maturity": "2028-08-21",
+     "financingRate": "OBFR + 3.50%",
+     "notional": 4147884,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": -48099
+    },
+    {
+     "name": "Alphabet, Inc.",
+     "counterparty": "Nomura Securities International, Inc.",
+     "maturity": "2027-08-13",
+     "financingRate": "0.00%",
+     "notional": 222721608,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": 59665782
+    },
+    {
+     "name": "Amazon.com, Inc.",
+     "counterparty": "Goldman Sachs",
+     "maturity": "2027-01-29",
+     "financingRate": "0.00%",
+     "notional": 176546693,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": 8934055
+    },
+    {
+     "name": "Amazon.com, Inc.",
+     "counterparty": "Merrill Lynch",
+     "maturity": "2028-08-21",
+     "financingRate": "OBFR + 3.50%",
+     "notional": 62469878,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": -112415
+    },
+    {
+     "name": "Amazon.com, Inc.",
+     "counterparty": "Nomura Securities International, Inc.",
+     "maturity": "2027-08-13",
+     "financingRate": "0.00%",
+     "notional": 242655158,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": 2951181
+    },
+    {
+     "name": "Apple, Inc.",
+     "counterparty": "Goldman Sachs",
+     "maturity": "2027-01-29",
+     "financingRate": "0.00%",
+     "notional": 228518324,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": 63230094
+    },
+    {
+     "name": "Apple, Inc.",
+     "counterparty": "Merrill Lynch",
+     "maturity": "2028-08-21",
+     "financingRate": "OBFR + 3.50%",
+     "notional": 18771005,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": -8715
+    },
+    {
+     "name": "Apple, Inc.",
+     "counterparty": "Nomura Securities International, Inc.",
+     "maturity": "2027-08-13",
+     "financingRate": "0.00%",
+     "notional": 232748011,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": 35530215
+    },
+    {
+     "name": "Meta Platforms, Inc.",
+     "counterparty": "Goldman Sachs",
+     "maturity": "2027-01-29",
+     "financingRate": "0.00%",
+     "notional": 145943200,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": 10978710
+    },
+    {
+     "name": "Meta Platforms, Inc.",
+     "counterparty": "Merrill Lynch",
+     "maturity": "2028-08-21",
+     "financingRate": "OBFR + 3.50%",
+     "notional": 84458814,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": 384748
+    },
+    {
+     "name": "Meta Platforms, Inc.",
+     "counterparty": "Nomura Securities International, Inc.",
+     "maturity": "2027-08-13",
+     "financingRate": "0.00%",
+     "notional": 251066018,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": 17022885
+    },
+    {
+     "name": "Microsoft Corp.",
+     "counterparty": "Goldman Sachs",
+     "maturity": "2027-01-29",
+     "financingRate": "0.00%",
+     "notional": 251668233,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": 22684563
+    },
+    {
+     "name": "Microsoft Corp.",
+     "counterparty": "Merrill Lynch",
+     "maturity": "2028-08-21",
+     "financingRate": "OBFR + 3.50%",
+     "notional": 97323288,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": 2221706
+    },
+    {
+     "name": "Microsoft Corp.",
+     "counterparty": "Nomura Securities International, Inc.",
+     "maturity": "2027-08-13",
+     "financingRate": "0.00%",
+     "notional": 224091652,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": 1217684
+    },
+    {
+     "name": "NVIDIA Corp.",
+     "counterparty": "Goldman Sachs",
+     "maturity": "2027-01-29",
+     "financingRate": "0.00%",
+     "notional": 223209705,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": 49993976
+    },
+    {
+     "name": "NVIDIA Corp.",
+     "counterparty": "Merrill Lynch",
+     "maturity": "2028-08-21",
+     "financingRate": "OBFR + 3.50%",
+     "notional": 18736067,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": 213273
+    },
+    {
+     "name": "NVIDIA Corp.",
+     "counterparty": "Nomura Securities International, Inc.",
+     "maturity": "2027-08-13",
+     "financingRate": "0.00%",
+     "notional": 238368199,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": 77993202
+    },
+    {
+     "name": "Tesla, Inc.",
+     "counterparty": "Goldman Sachs",
+     "maturity": "2027-01-29",
+     "financingRate": "0.00%",
+     "notional": 187971597,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": -14733928
+    },
+    {
+     "name": "Tesla, Inc.",
+     "counterparty": "Merrill Lynch",
+     "maturity": "2028-08-21",
+     "financingRate": "OBFR + 3.50%",
+     "notional": 150396863,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": -966834
+    },
+    {
+     "name": "Tesla, Inc.",
+     "counterparty": "Nomura Securities International, Inc.",
+     "maturity": "2027-08-13",
+     "financingRate": "0.00%",
+     "notional": 146992816,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": -16647777
+    }
+   ]
+  },
+  {
+   "ticker": "METV",
+   "name": "Roundhill Metaverse ETF",
+   "reportDate": "2026-09-30",
+   "filing": {
+    "form": "N-PORT exhibit (NPORT-EX)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1683471/000119312526476321/metaverse.htm"
+   },
+   "issuerUrl": "https://www.roundhillinvestments.com/etf/metv/",
+   "netAssetsUsd": 226351253,
+   "totalInvestmentsUsd": 235934810,
+   "otherAssetsNetUsd": -9583557,
+   "holdings": [
+    {
+     "name": "AppLovin Corp. - Class A",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 6047,
+     "valueUsd": 1756230
+    },
+    {
+     "name": "Krafton, Inc.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 69681,
+     "valueUsd": 10033858
+    },
+    {
+     "name": "Meta Platforms, Inc. - Class A",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 19283,
+     "valueUsd": 13983646
+    },
+    {
+     "name": "NAVER Corp.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 47593,
+     "valueUsd": 6811056
+    },
+    {
+     "name": "NC Corp.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 32810,
+     "valueUsd": 5066339
+    },
+    {
+     "name": "NetEase, Inc. - ADR",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 84746,
+     "valueUsd": 10267825
+    },
+    {
+     "name": "Netmarble Corp.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 48150,
+     "valueUsd": 1223761
+    },
+    {
+     "name": "Nexon Co. Ltd.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 511900,
+     "valueUsd": 8577546
+    },
+    {
+     "name": "Nintendo Co. Ltd.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 171600,
+     "valueUsd": 8675282
+    },
+    {
+     "name": "Pearl Abyss Corp.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 141043,
+     "valueUsd": 3449223
+    },
+    {
+     "name": "ROBLOX Corp. - Class A",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 373859,
+     "valueUsd": 15840406
+    },
+    {
+     "name": "Snap, Inc. - Class A",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 1279011,
+     "valueUsd": 6906659
+    },
+    {
+     "name": "Square Enix Holdings Co. Ltd.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 185000,
+     "valueUsd": 3414850
+    },
+    {
+     "name": "Take-Two Interactive Software, Inc.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 75922,
+     "valueUsd": 15753815
+    },
+    {
+     "name": "Tencent Holdings Ltd.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 165800,
+     "valueUsd": 9106930
+    },
+    {
+     "name": "XD, Inc.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 687000,
+     "valueUsd": 3472319
+    },
+    {
+     "name": "Sea Ltd. - ADR",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 87311,
+     "valueUsd": 8500599
+    },
+    {
+     "name": "Sony Group Corp.",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 294600,
+     "valueUsd": 7047452
+    },
+    {
+     "name": "Coinbase Global, Inc. - Class A",
+     "type": "equity",
+     "sector": "Financials",
+     "quantity": 54211,
+     "valueUsd": 10105472
+    },
+    {
+     "name": "EssilorLuxottica SA",
+     "type": "equity",
+     "sector": "Health Care",
+     "quantity": 11000,
+     "valueUsd": 1819173
+    },
+    {
+     "name": "Advanced Micro Devices, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 10462,
+     "valueUsd": 6400233
+    },
+    {
+     "name": "Apple, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 39142,
+     "valueUsd": 13035069
+    },
+    {
+     "name": "Autodesk, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 33837,
+     "valueUsd": 7071933
+    },
+    {
+     "name": "Circle Internet Group, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 122535,
+     "valueUsd": 10068701
+    },
+    {
+     "name": "Genius Electronic Optical Co. Ltd.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 61969,
+     "valueUsd": 1732745
+    },
+    {
+     "name": "Microsoft Corp.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 22366,
+     "valueUsd": 11471522
+    },
+    {
+     "name": "NVIDIA Corp.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 52084,
+     "valueUsd": 11894944
+    },
+    {
+     "name": "Unity Software, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 215081,
+     "valueUsd": 8803265
+    },
+    {
+     "name": "Mount Vernon Liquid Assets Portfolio, LLC, 4.01%",
+     "type": "securities_lending",
+     "sector": null,
+     "quantity": 11345264,
+     "valueUsd": 11345264
+    },
+    {
+     "name": "First American Government Obligations Fund - Class X, 3.76%",
+     "type": "money_market",
+     "sector": null,
+     "quantity": 2298693,
+     "valueUsd": 2298693
+    }
+   ],
+   "swaps": []
+  },
+  {
+   "ticker": "BETZ",
+   "name": "Roundhill Sports Betting & iGaming ETF",
+   "reportDate": "2026-09-30",
+   "filing": {
+    "form": "N-PORT exhibit (NPORT-EX)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1683471/000119312526476334/sport-betting.htm"
+   },
+   "issuerUrl": "https://www.roundhillinvestments.com/etf/betz/",
+   "netAssetsUsd": 40847808,
+   "totalInvestmentsUsd": 47958305,
+   "otherAssetsNetUsd": -7110497,
+   "holdings": [
+    {
+     "name": "Allwyn AG",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 377926,
+     "valueUsd": 4893635
+    },
+    {
+     "name": "Betsson AB",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 62448,
+     "valueUsd": 596719
+    },
+    {
+     "name": "Entain PLC",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 295966,
+     "valueUsd": 1639930
+    },
+    {
+     "name": "Genius Sports, Ltd.",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 128596,
+     "valueUsd": 736855
+    },
+    {
+     "name": "Light & Wonder, Inc.",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 38415,
+     "valueUsd": 2934175
+    },
+    {
+     "name": "Lottomatica Group SpA",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 114515,
+     "valueUsd": 3320727
+    },
+    {
+     "name": "Playtech PLC",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 133868,
+     "valueUsd": 664752
+    },
+    {
+     "name": "Rush Street Interactive, Inc.",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 110379,
+     "valueUsd": 2244005
+    },
+    {
+     "name": "Sportradar Group AG - Class A",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 152359,
+     "valueUsd": 1761270
+    },
+    {
+     "name": "Super Group SGHC Ltd.",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 252683,
+     "valueUsd": 2867952
+    },
+    {
+     "name": "Tabcorp Holdings Ltd.",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 1054859,
+     "valueUsd": 656810
+    },
+    {
+     "name": "First American Government Obligations Fund - Class X, 3.76%",
+     "type": "money_market",
+     "sector": null,
+     "quantity": 11814343,
+     "valueUsd": 11814343
+    },
+    {
+     "name": "U.S. Treasury Bill 3.79% 10/08/2026",
+     "type": "treasury",
+     "sector": null,
+     "quantity": 11500000,
+     "valueUsd": 11491545
+    },
+    {
+     "name": "Mount Vernon Liquid Assets Portfolio, LLC, 4.01%",
+     "type": "securities_lending",
+     "sector": null,
+     "quantity": 2335587,
+     "valueUsd": 2335587
+    }
+   ],
+   "swaps": [
+    {
+     "name": "DraftKings, Inc.",
+     "counterparty": "Nomura Securities International, Inc.",
+     "maturity": "2027-10-25",
+     "financingRate": "OBFR + 3.50%",
+     "notional": 4776752,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": -702988
+    },
+    {
+     "name": "Evolution AB",
+     "counterparty": "Nomura Securities International, Inc.",
+     "maturity": "2027-10-26",
+     "financingRate": "OBFR + 3.50%",
+     "notional": 71319437,
+     "notionalCurrency": "SEK",
+     "unrealizedUsd": -787414
+    },
+    {
+     "name": "Flutter Entertainment PLC",
+     "counterparty": "Nomura Securities International, Inc.",
+     "maturity": "2027-10-25",
+     "financingRate": "OBFR + 3.50%",
+     "notional": 6445325,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": -1308013
+    }
+   ]
+  },
+  {
+   "ticker": "NERD",
+   "name": "Roundhill Video Games ETF",
+   "reportDate": "2026-09-30",
+   "filing": {
+    "form": "N-PORT exhibit (NPORT-EX)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1683471/000119312526476333/video-game.htm"
+   },
+   "issuerUrl": "https://www.roundhillinvestments.com/etf/nerd/",
+   "netAssetsUsd": 13914976,
+   "totalInvestmentsUsd": 13943636,
+   "otherAssetsNetUsd": -28660,
+   "holdings": [
+    {
+     "name": "Capcom Co. Ltd.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 21300,
+     "valueUsd": 588297
+    },
+    {
+     "name": "CD Projekt SA",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 5721,
+     "valueUsd": 378396
+    },
+    {
+     "name": "Coffee Stain Group AB - Class B",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 36781,
+     "valueUsd": 74420
+    },
+    {
+     "name": "DeNA Co. Ltd.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 9900,
+     "valueUsd": 158390
+    },
+    {
+     "name": "Embracer Group AB",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 20968,
+     "valueUsd": 180712
+    },
+    {
+     "name": "Everplay Group PLC",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 18694,
+     "valueUsd": 112870
+    },
+    {
+     "name": "GungHo Online Entertainment, Inc.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 6800,
+     "valueUsd": 105245
+    },
+    {
+     "name": "HUYA, Inc. - ADR",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 36802,
+     "valueUsd": 83909
+    },
+    {
+     "name": "International Games System Co. Ltd.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 15687,
+     "valueUsd": 388362
+    },
+    {
+     "name": "Kakao Games Corp.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 14743,
+     "valueUsd": 100320
+    },
+    {
+     "name": "Kingsoft Corp. Ltd.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 94000,
+     "valueUsd": 297331
+    },
+    {
+     "name": "Koei Tecmo Holdings Co. Ltd.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 23600,
+     "valueUsd": 246911
+    },
+    {
+     "name": "Konami Group Corp.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 5300,
+     "valueUsd": 721800
+    },
+    {
+     "name": "Krafton, Inc.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 2636,
+     "valueUsd": 379576
+    },
+    {
+     "name": "MIXI, Inc.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 6700,
+     "valueUsd": 156696
+    },
+    {
+     "name": "Modern Times Group MTG AB - Class B",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 11782,
+     "valueUsd": 154675
+    },
+    {
+     "name": "NC Corp.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 1631,
+     "valueUsd": 251850
+    },
+    {
+     "name": "NetDragon Websoft Holdings Ltd.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 79000,
+     "valueUsd": 78026
+    },
+    {
+     "name": "NetEase, Inc. - ADR",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 13856,
+     "valueUsd": 1678793
+    },
+    {
+     "name": "Netmarble Corp.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 7664,
+     "valueUsd": 194785
+    },
+    {
+     "name": "Nexon Co. Ltd.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 31500,
+     "valueUsd": 527823
+    },
+    {
+     "name": "Nexon Games Co. Ltd.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 10159,
+     "valueUsd": 77684
+    },
+    {
+     "name": "NHN Corp.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 3460,
+     "valueUsd": 140598
+    },
+    {
+     "name": "Nintendo Co. Ltd.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 27600,
+     "valueUsd": 1395325
+    },
+    {
+     "name": "Paradox Interactive AB",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 10320,
+     "valueUsd": 157924
+    },
+    {
+     "name": "Pearl Abyss Corp.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 6529,
+     "valueUsd": 159667
+    },
+    {
+     "name": "Playtika Holding Corp.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 48621,
+     "valueUsd": 104049
+    },
+    {
+     "name": "ROBLOX Corp. - Class A",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 21695,
+     "valueUsd": 919217
+    },
+    {
+     "name": "SHIFT UP Corp.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 6463,
+     "valueUsd": 146593
+    },
+    {
+     "name": "Square Enix Holdings Co. Ltd.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 20100,
+     "valueUsd": 371019
+    },
+    {
+     "name": "Take-Two Interactive Software, Inc.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 5166,
+     "valueUsd": 1071945
+    },
+    {
+     "name": "Tanwan, Inc.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 75800,
+     "valueUsd": 92447
+    },
+    {
+     "name": "Ubisoft Entertainment SA",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 17506,
+     "valueUsd": 105108
+    },
+    {
+     "name": "Wemade Co. Ltd.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 6201,
+     "valueUsd": 68035
+    },
+    {
+     "name": "XD, Inc.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 42000,
+     "valueUsd": 212281
+    },
+    {
+     "name": "Bandai Namco Holdings, Inc.",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 21700,
+     "valueUsd": 789782
+    },
+    {
+     "name": "DoubleUGames Co. Ltd.",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 2638,
+     "valueUsd": 113043
+    },
+    {
+     "name": "Sega Sammy Holdings, Inc.",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 14000,
+     "valueUsd": 296420
+    },
+    {
+     "name": "Unity Software, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 16610,
+     "valueUsd": 679847
+    },
+    {
+     "name": "Mount Vernon Liquid Assets Portfolio, LLC, 4.01%",
+     "type": "securities_lending",
+     "sector": null,
+     "quantity": 128733,
+     "valueUsd": 128733
+    },
+    {
+     "name": "First American Government Obligations Fund - Class X, 3.76%",
+     "type": "money_market",
+     "sector": null,
+     "quantity": 54732,
+     "valueUsd": 54732
+    }
+   ],
+   "swaps": []
+  },
+  {
+   "ticker": "HUMN",
+   "name": "Roundhill Humanoid Robotics ETF",
+   "reportDate": "2026-09-30",
+   "filing": {
+    "form": "N-PORT exhibit (NPORT-EX)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1976517/000089418926031413/humanoidrobo.htm"
+   },
+   "issuerUrl": "https://www.roundhillinvestments.com/etf/humn/",
+   "netAssetsUsd": 91791665,
+   "totalInvestmentsUsd": 101476494,
+   "otherAssetsNetUsd": -9684829,
+   "holdings": [
+    {
+     "name": "Hesai Group - ADR",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 113627,
+     "valueUsd": 1812351
+    },
+    {
+     "name": "Hyundai Motor Co.",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 10372,
+     "valueUsd": 2643768
+    },
+    {
+     "name": "Minth Group Ltd.",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 630900,
+     "valueUsd": 1863735
+    },
+    {
+     "name": "Ningbo Tuopu Group Co. Ltd. - Class A",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 170700,
+     "valueUsd": 1184264
+    },
+    {
+     "name": "Schaeffler AG",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 192450,
+     "valueUsd": 1396814
+    },
+    {
+     "name": "Tesla, Inc.",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 14886,
+     "valueUsd": 5281702
+    },
+    {
+     "name": "XPeng, Inc. - ADR",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 151508,
+     "valueUsd": 1448416
+    },
+    {
+     "name": "Zhejiang Shuanghuan Driveline Co. Ltd. - Class A",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 218500,
+     "valueUsd": 1241188
+    },
+    {
+     "name": "ABB Ltd.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 24277,
+     "valueUsd": 2320020
+    },
+    {
+     "name": "Allient, Inc.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 13694,
+     "valueUsd": 1528250
+    },
+    {
+     "name": "China Leadshine Technology Co. Ltd. - Class A",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 237200,
+     "valueUsd": 1856099
+    },
+    {
+     "name": "Doosan Robotics, Inc.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 55797,
+     "valueUsd": 2827982
+    },
+    {
+     "name": "Estun Automation Co. Ltd. - Class H",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 811400,
+     "valueUsd": 1455955
+    },
+    {
+     "name": "Harmonic Drive Systems, Inc.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 128200,
+     "valueUsd": 5237815
+    },
+    {
+     "name": "Hiwin Technologies Corp.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 178761,
+     "valueUsd": 1881429
+    },
+    {
+     "name": "Kawasaki Heavy Industries Ltd.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 88100,
+     "valueUsd": 1325691
+    },
+    {
+     "name": "Leader Harmonious Drive Systems Co. Ltd. - Class A",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 71814,
+     "valueUsd": 2931828
+    },
+    {
+     "name": "Nabtesco Corp.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 71500,
+     "valueUsd": 2238257
+    },
+    {
+     "name": "Nidec Corp",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 73300,
+     "valueUsd": 1098555
+    },
+    {
+     "name": "Rainbow Robotics",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 12753,
+     "valueUsd": 3938496
+    },
+    {
+     "name": "Shenzhen Dobot Corp. Ltd. - Class H",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 798600,
+     "valueUsd": 2184083
+    },
+    {
+     "name": "Shenzhen Inovance Technology Co. Ltd. - Class A",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 159300,
+     "valueUsd": 1232987
+    },
+    {
+     "name": "Shenzhen Zhaowei Machinery & Electronic Co. Ltd. - Class H",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 355600,
+     "valueUsd": 1637797
+    },
+    {
+     "name": "SKF AB - Class B",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 23886,
+     "valueUsd": 649656
+    },
+    {
+     "name": "THK Co. Ltd.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 30500,
+     "valueUsd": 1287663
+    },
+    {
+     "name": "UBTech Robotics Corp. Ltd. - Class H",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 416800,
+     "valueUsd": 3949289
+    },
+    {
+     "name": "Yaskawa Electric Corp.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 48100,
+     "valueUsd": 1418190
+    },
+    {
+     "name": "Zhejiang Sanhua Intelligent Controls Co. Ltd. - Class H",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 411700,
+     "valueUsd": 1282308
+    },
+    {
+     "name": "Ambarella, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 20177,
+     "valueUsd": 1402503
+    },
+    {
+     "name": "Hexagon AB - Class B",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 264283,
+     "valueUsd": 2610359
+    },
+    {
+     "name": "Infineon Technologies AG",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 32107,
+     "valueUsd": 2169885
+    },
+    {
+     "name": "Novanta, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 10068,
+     "valueUsd": 1431569
+    },
+    {
+     "name": "NVIDIA Corp.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 12517,
+     "valueUsd": 2858632
+    },
+    {
+     "name": "Ouster, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 52679,
+     "valueUsd": 2125071
+    },
+    {
+     "name": "RoboSense Technology Co. Ltd.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 865200,
+     "valueUsd": 1839174
+    },
+    {
+     "name": "Robotis Co. Ltd.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 17605,
+     "valueUsd": 3720007
+    },
+    {
+     "name": "Teradyne, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 6726,
+     "valueUsd": 2696521
+    },
+    {
+     "name": "Vishay Precision Group, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 24713,
+     "valueUsd": 1797624
+    },
+    {
+     "name": "Xiaomi Corp. - Class B",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 554800,
+     "valueUsd": 1784580
+    },
+    {
+     "name": "Churchill Capital Corp. XI - Class A",
+     "type": "spac",
+     "sector": null,
+     "quantity": 165196,
+     "valueUsd": 1919578
+    },
+    {
+     "name": "U.S. Treasury Bill 3.65% 10/08/2026",
+     "type": "treasury",
+     "sector": null,
+     "quantity": 7600000,
+     "valueUsd": 7594626
+    },
+    {
+     "name": "Mount Vernon Liquid Assets Portfolio, LLC, 4.01%",
+     "type": "securities_lending",
+     "sector": null,
+     "quantity": 7124423,
+     "valueUsd": 7124423
+    },
+    {
+     "name": "First American Government Obligations Fund - Class X, 3.76%",
+     "type": "money_market",
+     "sector": null,
+     "quantity": 1247354,
+     "valueUsd": 1247354
+    }
+   ],
+   "swaps": [
+    {
+     "name": "Yushu Technology Co. Ltd.",
+     "counterparty": "Goldman Sachs",
+     "maturity": "2028-02-23",
+     "financingRate": "OBFR + 3.50%",
+     "notional": 5543183,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": -3949970
+    }
+   ]
+  },
+  {
+   "ticker": "CHAT",
+   "name": "Roundhill Generative AI & Technology ETF",
+   "reportDate": "2026-04-30",
+   "filing": {
+    "form": "N-CSR (annual shareholder report)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1924868/000199937126014632/chat-ncsr_043026.htm"
+   },
+   "issuerUrl": "https://www.roundhillinvestments.com/etf/chat/",
+   "netAssetsUsd": 1427469756,
+   "totalInvestmentsUsd": 1427270307,
+   "otherAssetsNetUsd": 199449,
+   "holdings": [
+    {
+     "name": "Vertiv Holdings Co. - Class A",
+     "type": "equity",
+     "sector": "Industrial Products",
+     "quantity": 48213,
+     "valueUsd": 15837488
+    },
+    {
+     "name": "Alphabet, Inc. - Class A",
+     "type": "equity",
+     "sector": "Media",
+     "quantity": 265526,
+     "valueUsd": 102174405
+    },
+    {
+     "name": "Beijing Kuaishou Technology Co., Ltd. - Class B",
+     "type": "equity",
+     "sector": "Media",
+     "quantity": 1065805,
+     "valueUsd": 5836673
+    },
+    {
+     "name": "Meta Platforms, Inc. - Class A",
+     "type": "equity",
+     "sector": "Media",
+     "quantity": 69525,
+     "valueUsd": 42543043
+    },
+    {
+     "name": "Tencent Holdings Ltd.",
+     "type": "equity",
+     "sector": "Media",
+     "quantity": 589819,
+     "valueUsd": 35221615
+    },
+    {
+     "name": "Alibaba Group Holding Ltd., ADR",
+     "type": "equity",
+     "sector": "Retail & Wholesale - Discretionary",
+     "quantity": 318116,
+     "valueUsd": 41953138
+    },
+    {
+     "name": "Amazon.com, Inc.",
+     "type": "equity",
+     "sector": "Retail & Wholesale - Discretionary",
+     "quantity": 224885,
+     "valueUsd": 59608018
+    },
+    {
+     "name": "Akamai Technologies, Inc.",
+     "type": "equity",
+     "sector": "Software & Tech Services",
+     "quantity": 59402,
+     "valueUsd": 6117218
+    },
+    {
+     "name": "Cambricon Technologies Corp. Ltd.",
+     "type": "equity",
+     "sector": "Software & Tech Services",
+     "quantity": 36476,
+     "valueUsd": 9073883
+    },
+    {
+     "name": "Cloudflare, Inc. - Class A",
+     "type": "equity",
+     "sector": "Software & Tech Services",
+     "quantity": 127718,
+     "valueUsd": 26178359
+    },
+    {
+     "name": "CoreWeave, Inc. - Class A",
+     "type": "equity",
+     "sector": "Software & Tech Services",
+     "quantity": 236934,
+     "valueUsd": 26441834
+    },
+    {
+     "name": "Knowledge Atlas Technology Ltd., JSC",
+     "type": "equity",
+     "sector": "Software & Tech Services",
+     "quantity": 393203,
+     "valueUsd": 43567921
+    },
+    {
+     "name": "Microsoft Corp.",
+     "type": "equity",
+     "sector": "Software & Tech Services",
+     "quantity": 125316,
+     "valueUsd": 51101359
+    },
+    {
+     "name": "Minimax Group, Inc. - Class A",
+     "type": "equity",
+     "sector": "Software & Tech Services",
+     "quantity": 392166,
+     "valueUsd": 35693551
+    },
+    {
+     "name": "Nebius Group NV - Class A",
+     "type": "equity",
+     "sector": "Software & Tech Services",
+     "quantity": 213004,
+     "valueUsd": 29443543
+    },
+    {
+     "name": "Oracle Corp.",
+     "type": "equity",
+     "sector": "Software & Tech Services",
+     "quantity": 134387,
+     "valueUsd": 21688718
+    },
+    {
+     "name": "Palantir Technologies, Inc. - Class A",
+     "type": "equity",
+     "sector": "Software & Tech Services",
+     "quantity": 199437,
+     "valueUsd": 27743681
+    },
+    {
+     "name": "Advanced Micro Devices, Inc.",
+     "type": "equity",
+     "sector": "Tech Hardware & Semiconductors",
+     "quantity": 200529,
+     "valueUsd": 71085525
+    },
+    {
+     "name": "Arista Networks, Inc.",
+     "type": "equity",
+     "sector": "Tech Hardware & Semiconductors",
+     "quantity": 261330,
+     "valueUsd": 45134304
+    },
+    {
+     "name": "ARM Holdings PLC, ADR",
+     "type": "equity",
+     "sector": "Tech Hardware & Semiconductors",
+     "quantity": 213647,
+     "valueUsd": 44934237
+    },
+    {
+     "name": "ASML Holding NV",
+     "type": "equity",
+     "sector": "Tech Hardware & Semiconductors",
+     "quantity": 26660,
+     "valueUsd": 38363474
+    },
+    {
+     "name": "Astera Labs, Inc.",
+     "type": "equity",
+     "sector": "Tech Hardware & Semiconductors",
+     "quantity": 199672,
+     "valueUsd": 38884125
+    },
+    {
+     "name": "Broadcom, Inc.",
+     "type": "equity",
+     "sector": "Tech Hardware & Semiconductors",
+     "quantity": 132863,
+     "valueUsd": 55461002
+    },
+    {
+     "name": "Celestica, Inc.",
+     "type": "equity",
+     "sector": "Tech Hardware & Semiconductors",
+     "quantity": 40273,
+     "valueUsd": 16495418
+    },
+    {
+     "name": "Coherent Corp.",
+     "type": "equity",
+     "sector": "Tech Hardware & Semiconductors",
+     "quantity": 44748,
+     "valueUsd": 14306383
+    },
+    {
+     "name": "Credo Technology Group Holding Ltd.",
+     "type": "equity",
+     "sector": "Tech Hardware & Semiconductors",
+     "quantity": 114213,
+     "valueUsd": 19874204
+    },
+    {
+     "name": "Dell Technologies, Inc. - Class C",
+     "type": "equity",
+     "sector": "Tech Hardware & Semiconductors",
+     "quantity": 58398,
+     "valueUsd": 12202262
+    },
+    {
+     "name": "Hewlett Packard Enterprise Co.",
+     "type": "equity",
+     "sector": "Tech Hardware & Semiconductors",
+     "quantity": 309819,
+     "valueUsd": 8913493
+    },
+    {
+     "name": "Lumentum Holdings, Inc.",
+     "type": "equity",
+     "sector": "Tech Hardware & Semiconductors",
+     "quantity": 20911,
+     "valueUsd": 18868414
+    },
+    {
+     "name": "Marvell Technology, Inc.",
+     "type": "equity",
+     "sector": "Tech Hardware & Semiconductors",
+     "quantity": 113725,
+     "valueUsd": 18781684
+    },
+    {
+     "name": "Micron Technology, Inc.",
+     "type": "equity",
+     "sector": "Tech Hardware & Semiconductors",
+     "quantity": 112596,
+     "valueUsd": 58230147
+    },
+    {
+     "name": "NVIDIA Corp.",
+     "type": "equity",
+     "sector": "Tech Hardware & Semiconductors",
+     "quantity": 496998,
+     "valueUsd": 99185891
+    },
+    {
+     "name": "Quanta Computer, Inc.",
+     "type": "equity",
+     "sector": "Tech Hardware & Semiconductors",
+     "quantity": 1934853,
+     "valueUsd": 19083197
+    },
+    {
+     "name": "Samsung Electronics Co. Ltd.",
+     "type": "equity",
+     "sector": "Tech Hardware & Semiconductors",
+     "quantity": 347273,
+     "valueUsd": 51627357
+    },
+    {
+     "name": "Sandisk Corp.",
+     "type": "equity",
+     "sector": "Tech Hardware & Semiconductors",
+     "quantity": 16561,
+     "valueUsd": 18159302
+    },
+    {
+     "name": "SK Hynix, Inc.",
+     "type": "equity",
+     "sector": "Tech Hardware & Semiconductors",
+     "quantity": 71843,
+     "valueUsd": 62291059
+    },
+    {
+     "name": "Taiwan Semiconductor Manufacturing Co. Ltd.",
+     "type": "equity",
+     "sector": "Tech Hardware & Semiconductors",
+     "quantity": 624808,
+     "valueUsd": 42101503
+    },
+    {
+     "name": "Western Digital Corp.",
+     "type": "equity",
+     "sector": "Tech Hardware & Semiconductors",
+     "quantity": 38115,
+     "valueUsd": 16561730
+    },
+    {
+     "name": "Wistron Corp.",
+     "type": "equity",
+     "sector": "Tech Hardware & Semiconductors",
+     "quantity": 4566594,
+     "valueUsd": 19745408
+    },
+    {
+     "name": "SoftBank Group Corp.",
+     "type": "equity",
+     "sector": "Telecommunications",
+     "quantity": 1430670,
+     "valueUsd": 47647916
+    },
+    {
+     "name": "First American Government Obligations Fund - Class X, 3.58%",
+     "type": "money_market",
+     "sector": null,
+     "quantity": 9107825,
+     "valueUsd": 9107825
+    }
+   ],
+   "swaps": []
+  }
+ ]
+}

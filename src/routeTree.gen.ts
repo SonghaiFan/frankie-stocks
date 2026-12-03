@@ -10,88 +10,53 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ApiMarket_statusRouteImport } from './routes/api/market_status'
-import { Route as ApiPricesRouteImport } from './routes/api/prices'
-import { Route as ApiWatchlistRouteImport } from './routes/api/watchlist'
-import { Route as ApiWatchlistSymbolRouteImport } from './routes/api/watchlist.$symbol'
+import { Route as OpenapiDotjsonRouteImport } from './routes/openapi[.]json'
+import { Route as ApiSplatRouteImport } from './routes/api/$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiMarket_statusRoute = ApiMarket_statusRouteImport.update({
-  id: '/api/market_status',
-  path: '/api/market_status',
+const OpenapiDotjsonRoute = OpenapiDotjsonRouteImport.update({
+  id: '/openapi.json',
+  path: '/openapi.json',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiPricesRoute = ApiPricesRouteImport.update({
-  id: '/api/prices',
-  path: '/api/prices',
+const ApiSplatRoute = ApiSplatRouteImport.update({
+  id: '/api/$',
+  path: '/api/$',
   getParentRoute: () => rootRouteImport,
-} as any)
-const ApiWatchlistRoute = ApiWatchlistRouteImport.update({
-  id: '/api/watchlist',
-  path: '/api/watchlist',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiWatchlistSymbolRoute = ApiWatchlistSymbolRouteImport.update({
-  id: '/$symbol',
-  path: '/$symbol',
-  getParentRoute: () => ApiWatchlistRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/api/market_status': typeof ApiMarket_statusRoute
-  '/api/prices': typeof ApiPricesRoute
-  '/api/watchlist': typeof ApiWatchlistRouteWithChildren
-  '/api/watchlist/$symbol': typeof ApiWatchlistSymbolRoute
+  '/openapi.json': typeof OpenapiDotjsonRoute
+  '/api/$': typeof ApiSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/api/market_status': typeof ApiMarket_statusRoute
-  '/api/prices': typeof ApiPricesRoute
-  '/api/watchlist': typeof ApiWatchlistRouteWithChildren
-  '/api/watchlist/$symbol': typeof ApiWatchlistSymbolRoute
+  '/openapi.json': typeof OpenapiDotjsonRoute
+  '/api/$': typeof ApiSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/api/market_status': typeof ApiMarket_statusRoute
-  '/api/prices': typeof ApiPricesRoute
-  '/api/watchlist': typeof ApiWatchlistRouteWithChildren
-  '/api/watchlist/$symbol': typeof ApiWatchlistSymbolRoute
+  '/openapi.json': typeof OpenapiDotjsonRoute
+  '/api/$': typeof ApiSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/'
-    | '/api/market_status'
-    | '/api/prices'
-    | '/api/watchlist'
-    | '/api/watchlist/$symbol'
+  fullPaths: '/' | '/openapi.json' | '/api/$'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/api/market_status'
-    | '/api/prices'
-    | '/api/watchlist'
-    | '/api/watchlist/$symbol'
-  id:
-    | '__root__'
-    | '/'
-    | '/api/market_status'
-    | '/api/prices'
-    | '/api/watchlist'
-    | '/api/watchlist/$symbol'
+  to: '/' | '/openapi.json' | '/api/$'
+  id: '__root__' | '/' | '/openapi.json' | '/api/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  ApiMarket_statusRoute: typeof ApiMarket_statusRoute
-  ApiPricesRoute: typeof ApiPricesRoute
-  ApiWatchlistRoute: typeof ApiWatchlistRouteWithChildren
+  OpenapiDotjsonRoute: typeof OpenapiDotjsonRoute
+  ApiSplatRoute: typeof ApiSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -103,54 +68,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/market_status': {
-      id: '/api/market_status'
-      path: '/api/market_status'
-      fullPath: '/api/market_status'
-      preLoaderRoute: typeof ApiMarket_statusRouteImport
+    '/openapi.json': {
+      id: '/openapi.json'
+      path: '/openapi.json'
+      fullPath: '/openapi.json'
+      preLoaderRoute: typeof OpenapiDotjsonRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/prices': {
-      id: '/api/prices'
-      path: '/api/prices'
-      fullPath: '/api/prices'
-      preLoaderRoute: typeof ApiPricesRouteImport
+    '/api/$': {
+      id: '/api/$'
+      path: '/api/$'
+      fullPath: '/api/$'
+      preLoaderRoute: typeof ApiSplatRouteImport
       parentRoute: typeof rootRouteImport
-    }
-    '/api/watchlist': {
-      id: '/api/watchlist'
-      path: '/api/watchlist'
-      fullPath: '/api/watchlist'
-      preLoaderRoute: typeof ApiWatchlistRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/watchlist/$symbol': {
-      id: '/api/watchlist/$symbol'
-      path: '/$symbol'
-      fullPath: '/api/watchlist/$symbol'
-      preLoaderRoute: typeof ApiWatchlistSymbolRouteImport
-      parentRoute: typeof ApiWatchlistRoute
     }
   }
 }
 
-interface ApiWatchlistRouteChildren {
-  ApiWatchlistSymbolRoute: typeof ApiWatchlistSymbolRoute
-}
-
-const ApiWatchlistRouteChildren: ApiWatchlistRouteChildren = {
-  ApiWatchlistSymbolRoute: ApiWatchlistSymbolRoute,
-}
-
-const ApiWatchlistRouteWithChildren = ApiWatchlistRoute._addFileChildren(
-  ApiWatchlistRouteChildren,
-)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  ApiMarket_statusRoute: ApiMarket_statusRoute,
-  ApiPricesRoute: ApiPricesRoute,
-  ApiWatchlistRoute: ApiWatchlistRouteWithChildren,
+  OpenapiDotjsonRoute: OpenapiDotjsonRoute,
+  ApiSplatRoute: ApiSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

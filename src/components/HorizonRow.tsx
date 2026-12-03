@@ -26,8 +26,6 @@ type HorizonRowProps = {
   xDomainMode: XDomainMode
   scrubFrac: number | null
   onScrub: (frac: number | null) => void
-  editing: boolean
-  onRemove: () => void
   fmtPct: (v: number) => string
 }
 
@@ -58,8 +56,6 @@ export const HorizonRow = memo(function HorizonRow({
   xDomainMode,
   scrubFrac,
   onScrub,
-  editing,
-  onRemove,
   fmtPct,
 }: HorizonRowProps) {
   const stripRef = useRef<HTMLDivElement>(null)
@@ -156,11 +152,7 @@ export const HorizonRow = memo(function HorizonRow({
           <span className="nodata">no data</span>
         )}
       </div>
-      {editing ? (
-        <button type="button" className="row-x" onClick={onRemove} aria-label={`Remove ${symbol}`}>
-          ×
-        </button>
-      ) : shown ? (
+      {shown ? (
         <span className={`row-pct ${shown.v >= 0 ? 'pos' : 'neg'}`}>
           <AnimatedNumber value={shown.v} formatter={fmtPct} />
           {active && <AnimatedNumber value={active.close} formatter={fmtMoney} className="row-price" />}
