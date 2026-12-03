@@ -2,8 +2,9 @@
 // endpoints, and each view shows the exact requests it made.
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query'
-import { useEffect, useState } from 'react'
-import { PriceStrips } from '~/components/PriceStrips'
+import { useEffect, useMemo, useState } from 'react'
+import { HorizonBoard } from '~/components/HorizonBoard'
+import type { BoardGroup } from '~/components/HorizonBoard'
 import type { Fund, Stock } from '~/lib/holdings.ts'
 
 type Tab = 'etf' | 'stocks' | 'api'
@@ -25,9 +26,8 @@ export const Route = createFileRoute('/')({
 
 type StockPayload = Stock & {
   quotePage: { site: string; url: string }
-  quotes: { available: boolean; provider: { name: string; url: string } | null; reason: string | null }
+  quotes: { available: boolean; reason: string | null }
 }
-type Quotes = { available: boolean; provider: { name: string; url: string } | null; reason: string | null }
 
 type FundSummary = Omit<Fund, 'positions' | 'other'> & {
   topPositions: { id: string; name: string; exposurePct: number | null }[]
@@ -151,8 +151,18 @@ function EtfView({ selected, sector }: { selected?: string; sector?: string }) {
   const fund = detail.data?.etf
   const newest = list.data?.etfs.reduce((latest, f) => (f.reportDate > latest ? f.reportDate : latest), '')
   const max = Math.max(1, ...(fund?.positions.map((p) => p.exposurePct ?? 0) ?? []))
-  const quotes = useApi<{ quotes: Quotes }>('/api/v1').data?.quotes
-  const priced = (fund?.positions ?? []).flatMap((p) => (p.symbol && !p.symbol.includes('.') ? [p.symbol] : [])).slice(0, 8)
+  // Grouped by the heading the filing prints, as the old watchlist grouped by theme.
+  const groups = useMemo<BoardGroup[]>(() => {
+    if (!fund) return []
+    // Rows without a printed heading go last.
+    const headings = [...new Set(fund.positions.map((p) => p.sector))].sort((a, b) => Number(a == null) - Number(b == null))
+    return headings.map((heading) => ({
+      title: sectorLabel(heading),
+      items: fund.positions
+        .filter((p) => p.sector === heading)
+        .map((p) => ({ id: p.id, symbol: p.symbol, name: p.name, note: p.exposurePct == null ? 'swap' : `${p.exposurePct.toFixed(1)}% wt` })),
+    }))
+  }, [fund])
 
   return (
     <>
@@ -184,6 +194,30 @@ function EtfView({ selected, sector }: { selected?: string; sector?: string }) {
             {newest && fund.reportDate < newest && (
               <p className="warning">Older report period than the other funds ({fund.filing.form}). Don’t compare weights across dates as if they were simultaneous.</p>
             )}
+          </section>
+
+          <nav className="filters" aria-label="Industry heading in this filing">
+            <Link to="/" search={{ etf: fund.ticker }} activeOptions={EXACT} resetScroll={false} aria-current={!sector ? 'true' : undefined}>
+              All
+            </Link>
+            {fund.sectors.map((s) => (
+              <Link
+                key={sectorKey(s.sector)}
+                to="/"
+                search={{ etf: fund.ticker, sector: sectorKey(s.sector) }}
+                activeOptions={EXACT}
+                resetScroll={false}
+                aria-current={sector === sectorKey(s.sector) ? 'true' : undefined}
+              >
+                {sectorLabel(s.sector)} <small>{s.securities}</small>
+              </Link>
+            ))}
+          </nav>
+
+          <HorizonBoard key={fund.ticker} groups={groups} />
+
+          <details className="filed">
+            <summary>As filed: weights, shares and values</summary>
             <dl className="composition">
               {COMPOSITION.filter(([key]) => fund.composition[key] !== 0).map(([key, label]) => (
                 <div key={key}>
@@ -206,25 +240,6 @@ function EtfView({ selected, sector }: { selected?: string; sector?: string }) {
                 </div>
               ))}
             </dl>
-          </section>
-
-          <nav className="filters" aria-label="Industry heading in this filing">
-            <Link to="/" search={{ etf: fund.ticker }} activeOptions={EXACT} resetScroll={false} aria-current={!sector ? 'true' : undefined}>
-              All
-            </Link>
-            {fund.sectors.map((s) => (
-              <Link
-                key={sectorKey(s.sector)}
-                to="/"
-                search={{ etf: fund.ticker, sector: sectorKey(s.sector) }}
-                activeOptions={EXACT}
-                resetScroll={false}
-                aria-current={sector === sectorKey(s.sector) ? 'true' : undefined}
-              >
-                {sectorLabel(s.sector)} <small>{s.securities}</small>
-              </Link>
-            ))}
-          </nav>
 
           <div className="legend">
             <span>
@@ -267,17 +282,21 @@ function EtfView({ selected, sector }: { selected?: string; sector?: string }) {
               </ul>
             </details>
           )}
-
-          {quotes?.available && quotes.provider && priced.length > 0 && <PriceStrips symbols={priced} provider={quotes.provider} />}
-          {quotes && !quotes.available && (
-            <p className="source">Price trends are off on this deployment. Open a stock for a link to its market quote page.</p>
-          )}
+          </details>
 
           <Requests json={path} chart={`${base}/chart.svg`} />
         </>
       )}
     </>
   )
+}
+
+function StockChart({ stock }: { stock: StockPayload }) {
+  const groups = useMemo<BoardGroup[]>(
+    () => [{ title: null, items: [{ id: stock.id, symbol: stock.symbol, name: stock.name }] }],
+    [stock.id, stock.symbol, stock.name],
+  )
+  return <HorizonBoard key={stock.id} groups={groups} single />
 }
 
 function StockDetail({ id }: { id: string }) {
@@ -307,11 +326,8 @@ function StockDetail({ id }: { id: string }) {
               Market price for {stock.symbol ?? stock.name} on {stock.quotePage.site} ↗
             </a>
           </p>
-          {stock.quotes.available && stock.quotes.provider && stock.symbol ? (
-            <PriceStrips symbols={[stock.symbol]} provider={stock.quotes.provider} />
-          ) : (
-            <p className="source">{stock.quotes.reason} The holdings below are from filings, not live prices.</p>
-          )}
+          {stock.quotes.available ? <StockChart stock={stock} /> : <p className="source">{stock.quotes.reason}</p>}
+          <p className="source">The figures below are from filings on each fund’s report date, not current holdings.</p>
           {stock.etfs.map((h) => (
             <article className="holding" key={h.etf}>
               <header>
@@ -463,8 +479,8 @@ const ENDPOINTS: [string, string][] = [
   ['/openapi.json', 'OpenAPI description'],
   ['/api/watchlist', 'ETF ticker to security ids'],
   ['/api/market_status', 'Clock-based US market status'],
-  ['/api/v1/stocks/NVDA/prices?period=1mo', 'Price history, when a licensed provider is configured'],
-  ['/api/prices?symbols=NVDA,AAPL', 'Compatibility price series, same condition'],
+  ['/api/v1/stocks/NVDA/prices?period=6mo', 'Price history for one stock'],
+  ['/api/prices?symbols=NVDA,AAPL&period=6mo', 'Price history for several stocks'],
 ]
 
 function ApiView() {
@@ -513,7 +529,7 @@ function Showcase() {
           </picture>
         </h1>
         <p>
-          Thematic ETF holdings as an API. Holdings are historical SEC filings, <strong>not live prices</strong>.
+          Horizon charts of what thematic ETFs hold. Holdings are <strong>historical SEC filings</strong>.
         </p>
       </header>
       <nav className="tabs" aria-label="Views">
@@ -534,7 +550,7 @@ function Showcase() {
       </main>
       <footer className="colophon">
         Source: SEC EDGAR schedules of investments for a subset of Roundhill ETFs; report dates differ by fund. Ticker symbols are mapped by this
-        project and are not part of the filings. Sector is the heading printed in each filing; where a filing uses GICS, GICS is a service mark of MSCI
+        project and are not part of the filings. Prices are from Yahoo Finance’s unofficial chart data. Sector is the heading printed in each filing; where a filing uses GICS, GICS is a service mark of MSCI
         and S&P Global. Historical holdings only: not current, not a quote, not investment advice. Not affiliated with
         Roundhill Investments or the SEC.
       </footer>

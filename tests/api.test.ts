@@ -3,10 +3,8 @@ import { test } from 'node:test'
 import { handleApi } from '../src/lib/api.ts'
 import { FUNDS, RAW_FUNDS, STOCKS, findStock } from '../src/lib/holdings.ts'
 import { clearQuoteCache } from '../src/lib/quotes.ts'
-import type { QuoteEnv } from '../src/lib/quotes.ts'
 
-const call = (path: string, init?: RequestInit, env: QuoteEnv = {}) =>
-  handleApi(new Request(`https://example.test${path}`, init), env)
+const call = (path: string, init?: RequestInit) => handleApi(new Request(`https://example.test${path}`, init))
 const body = async (path: string) => {
   const response = await call(path)
   assert.equal(response.status, 200, path)
@@ -61,7 +59,8 @@ test('one stock is found across ETFs with its own report dates', () => {
   const nvidia = findStock('nvda')!
   assert.deepEqual(nvidia.etfs.map((h) => h.etf).sort(), ['CHAT', 'HUMN', 'MAGS', 'METV'])
   assert.equal(new Set(nvidia.etfs.map((h) => h.reportDate)).size, 2)
-  assert.equal(findStock('coffee-stain-group-ab')!.symbol, null)
+  assert.equal(findStock('yushu-technology-co-ltd')!.symbol, null) // unlisted: never guessed
+  assert.equal(findStock('LNW.AX')!.name, 'Light & Wonder, Inc.')
 })
 
 test('sectors are the filed headings, per fund, never filled in', async () => {
@@ -125,8 +124,8 @@ test('failures are JSON, uncached and explicit', async () => {
     ['/api/v1/stocks/%E0%A4%A', 400, 'invalid_path'],
     ['/api/v1/nope', 404, 'not_found'],
     ['/api/v1/etfs/MAGS/chart.svg/extra', 404, 'not_found'],
-    ['/api/prices?symbols=MSFT', 503, 'quotes_unavailable'],
-    ['/api/v1/stocks/NVDA/prices', 503, 'quotes_unavailable'],
+    ['/api/prices?symbols=NVDA&period=2w', 400, 'invalid_period'],
+    ['/api/v1/stocks/yushu-technology-co-ltd/prices', 404, 'no_symbol'],
     ['/api/watchlist', 405, 'read_only', { method: 'POST', body: '{"symbol":"X"}' }],
     ['/api/watchlist/AAPL', 405, 'read_only', { method: 'DELETE' }],
   ]
@@ -138,15 +137,17 @@ test('failures are JSON, uncached and explicit', async () => {
   }
 })
 
-// Provider responses below are synthetic fixtures, used only to test the adapter.
-const LICENSED = { TWELVE_DATA_API_KEY: 'test-key', TWELVE_DATA_DISPLAY_LICENSED: 'true' }
+// Upstream responses below are synthetic fixtures, used only to test the adapter.
+const chart = (timestamp: number[], close: (number | null)[], gmtoffset: number, currency: string) => ({
+  chart: { result: [{ meta: { gmtoffset, currency }, timestamp, indicators: { quote: [{ close }] } }] },
+})
 
-async function withProvider(reply: unknown, run: (calls: { url: string; auth: string }[]) => Promise<void>) {
+async function withUpstream(reply: (url: URL) => Response, run: (calls: URL[]) => Promise<void>) {
   const real = globalThis.fetch
-  const calls: { url: string; auth: string }[] = []
-  globalThis.fetch = (async (url: URL, init: RequestInit) => {
-    calls.push({ url: String(url), auth: (init.headers as Record<string, string>).authorization })
-    return Response.json(reply)
+  const calls: URL[] = []
+  globalThis.fetch = (async (url: URL) => {
+    calls.push(url)
+    return reply(url)
   }) as typeof fetch
   clearQuoteCache()
   try {
@@ -157,49 +158,48 @@ async function withProvider(reply: unknown, run: (calls: { url: string; auth: st
   }
 }
 
-test('without a licence confirmation nothing is requested or served', async () => {
-  await withProvider({}, async (calls) => {
-    const response = await call('/api/v1/stocks/NVDA/prices', undefined, { TWELVE_DATA_API_KEY: 'test-key' })
-    assert.equal(response.status, 503)
-    const payload = await response.json()
-    assert.equal(payload.quotePage.url, 'https://finance.yahoo.com/quote/NVDA')
-    assert.equal(payload.series, undefined)
-    assert.equal(calls.length, 0)
-  })
-  const stock = (await body('/api/v1/stocks/NVDA')).stock
-  assert.equal(stock.quotes.available, false)
-  assert.equal(stock.etfs.length, 4)
-})
+const at = (iso: string) => Date.parse(iso) / 1000
 
-test('a configured provider is passed through oldest first', async () => {
-  const reply = { status: 'ok', meta: { currency: 'USD' }, values: [{ datetime: '2026-01-03', close: '12.5' }, { datetime: '2026-01-02', close: '10' }] }
-  await withProvider(reply, async (calls) => {
-    const response = await call('/api/v1/stocks/NVDA/prices?period=1mo', undefined, LICENSED)
+test('daily bars are dated where the stock trades, gaps are skipped, none invented', async () => {
+  // 00:00 UTC is 09:00 in Seoul on the same date.
+  const reply = chart([at('2026-01-02T00:00:00Z'), at('2026-01-05T00:00:00Z'), at('2026-01-06T00:00:00Z')], [100, null, 104], 32400, 'KRW')
+  await withUpstream(() => Response.json(reply), async (calls) => {
+    const response = await call('/api/v1/stocks/005930.KS/prices?period=6mo')
     assert.equal(response.status, 200)
-    assert.match(response.headers.get('cache-control')!, /s-maxage=900/)
-    assert.deepEqual((await response.json()).series.prices, [{ date: '2026-01-02', close: 10 }, { date: '2026-01-03', close: 12.5 }])
-    assert.equal(calls[0].auth, 'apikey test-key')
-    assert.doesNotMatch(calls[0].url, /test-key/)
-    const legacy = await (await call('/api/prices?symbols=NVDA,005930.KS,ZZZZ&period=1mo', undefined, LICENSED)).json()
-    assert.equal(legacy[0].prices.length, 2)
-    assert.match(legacy[1].error, /US listings/)
-    assert.match(legacy[2].error, /covered filing/)
-    assert.equal(calls.length, 1) // cached, and unsupported symbols never leave
-    assert.equal((await call('/api/v1/stocks/005930.KS/prices', undefined, LICENSED)).status, 422)
+    assert.match(response.headers.get('cache-control')!, /s-maxage=21600/)
+    const { series } = await response.json()
+    assert.equal(series.currency, 'KRW')
+    assert.deepEqual(series.prices, [{ date: '2026-01-02', close: 100 }, { date: '2026-01-06', close: 104 }])
+    assert.equal(calls[0].searchParams.get('interval'), '1d')
   })
 })
 
-test('provider failures are explicit, uncached and invent nothing', async () => {
-  await withProvider({ status: 'error', code: 429, message: 'account detail' }, async (calls) => {
-    const response = await call('/api/v1/stocks/NVDA/prices', undefined, LICENSED)
-    assert.equal(response.status, 502)
-    assert.equal(response.headers.get('cache-control'), 'no-store')
-    const payload = await response.json()
-    assert.match(payload.error.message, /rate limit/)
-    assert.doesNotMatch(JSON.stringify(payload), /account detail/)
-    await call('/api/v1/stocks/NVDA/prices', undefined, LICENSED)
-    assert.equal(calls.length, 2)
+test('the US session filter applies to US listings only', async () => {
+  // 08:00 New York (pre-market) and 10:00 New York on a Monday.
+  const reply = chart([at('2026-01-05T13:00:00Z'), at('2026-01-05T15:00:00Z')], [10, 11], -18000, 'USD')
+  await withUpstream(() => Response.json(reply), async () => {
+    const us = await (await call('/api/v1/stocks/NVDA/prices?period=1mo')).json()
+    assert.equal(us.series.prices.length, 1)
+    const seoul = await (await call('/api/v1/stocks/005930.KS/prices?period=1mo')).json()
+    assert.equal(seoul.series.prices.length, 2)
   })
-  const tooMany = '/api/prices?symbols=A,B,C,D,E,F,G,H,I'
-  assert.equal((await call(tooMany, undefined, LICENSED)).status, 400)
+})
+
+test('one failed symbol is reported inline and unknown symbols never leave', async () => {
+  const ok = chart([at('2026-01-05T15:00:00Z')], [10], -18000, 'USD')
+  const reply = (url: URL) => (url.pathname.endsWith('/AAPL') ? new Response('', { status: 429 }) : Response.json(ok))
+  await withUpstream(reply, async (calls) => {
+    const response = await call('/api/prices?symbols=NVDA,AAPL,%5EGSPC,ZZZZ&period=6mo')
+    assert.equal(response.headers.get('cache-control'), 'no-store')
+    const rows = await response.json()
+    assert.deepEqual(rows.map((r: { symbol: string }) => r.symbol), ['NVDA', 'AAPL', '^GSPC', 'ZZZZ'])
+    assert.equal(rows[0].prices.length, 1)
+    assert.match(rows[1].error, /rate limit/)
+    assert.match(rows[3].error, /covered filing/)
+    assert.equal(calls.length, 3)
+    await call('/api/prices?symbols=NVDA,AAPL&period=6mo')
+    assert.equal(calls.length, 4) // success cached, failure retried
+  })
+  const tooMany = `/api/prices?symbols=${Array.from({ length: 61 }, (_, i) => `S${i}`).join(',')}`
+  assert.equal((await call(tooMany)).status, 400)
 })

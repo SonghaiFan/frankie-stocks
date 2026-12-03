@@ -6,9 +6,9 @@
   Frankie Stocks
 </h1>
 
-<p align="center"><b>Thematic ETF holdings as a read-only API, SVG charts and a dashboard built on them.</b></p>
+<p align="center"><b>See how the stocks inside thematic ETFs are moving, as horizon charts, with a free read-only API.</b></p>
 
-<p align="center">主题 ETF 持仓的只读 API、SVG 图表，以及直接调用它们的看板。</p>
+<p align="center">用地平线图看主题 ETF 持仓股的走势，并提供免费的只读 API。</p>
 
 <p align="center">
   <a href="https://frank-stocks.vercel.app">Open dashboard / 打开看板</a> ·
@@ -17,7 +17,7 @@
   <a href="https://github.com/SonghaiFan/frankie-stocks/issues">Issues</a>
 </p>
 
-<p align="center"><img src="docs/readme/assets/showcase-etf.png" width="600" alt="Dashboard showing the MAGS holdings as reported on 2026-09-30 / 看板：MAGS 在 2026-09-30 报告日的持仓"></p>
+<p align="center"><img src="docs/readme/assets/showcase-etf.png" width="600" alt="Horizon charts of the MAGS holdings, captured 2026-12-03 / MAGS 持仓的地平线图，2026-12-03 采集"></p>
 
 ## First request / 第一个请求
 
@@ -35,7 +35,7 @@ curl https://frank-stocks.vercel.app/api/v1/etfs/MAGS
 ```
 
 > [!IMPORTANT]
-> Holdings are historical, as of each fund's report date. They are not current holdings, not market prices and not investment advice.<br>持仓是各基金报告日的历史数据，不是当前持仓，不是市场价格，也不构成投资建议。
+> Holdings are historical, as of each fund's report date, not current holdings. Prices come from an unofficial free source and may be wrong or missing. Not investment advice.<br>持仓是各基金报告日的历史数据，并非当前持仓；价格来自非官方免费来源，可能缺失或有误。不构成投资建议。
 
 ## Coverage / 覆盖范围
 
@@ -64,12 +64,13 @@ Six Roundhill thematic ETFs, transcribed from SEC EDGAR schedules of investments
 | [`/api/v1/stocks?q=&etf=&sector=`](https://frank-stocks.vercel.app/api/v1/stocks?q=tencent) | Search across funds / 跨基金检索 |
 | [`/api/v1/stocks/{id}`](https://frank-stocks.vercel.app/api/v1/stocks/NVDA) | One security in every fund / 单只证券在各基金的持仓 |
 | [`/api/v1/stocks/{id}/chart.svg`](https://frank-stocks.vercel.app/api/v1/stocks/NVDA/chart.svg) | Security bar chart / 个股条形图 |
-| `/api/v1/stocks/{id}/prices?period=` | Price history, only if configured / 价格序列，需配置 |
+| [`/api/v1/stocks/{id}/prices?period=`](https://frank-stocks.vercel.app/api/v1/stocks/NVDA/prices?period=6mo) | Price history for one stock / 单只股票价格序列 |
+| [`/api/prices?symbols=&period=`](https://frank-stocks.vercel.app/api/prices?symbols=NVDA,AAPL&period=6mo) | Up to 60 covered stocks at once / 一次最多 60 只 |
 | [`/openapi.json`](https://frank-stocks.vercel.app/openapi.json) | OpenAPI 3.1 |
 
-Earlier routes remain: `/api/watchlist` now returns ETF ticker → security ids (read-only), `/api/market_status` is unchanged (clock-based, holidays not modelled), and `/api/prices` keeps its response shape when quotes are configured. The anonymous add and remove routes are gone.
+Earlier routes remain: `/api/watchlist` now returns ETF ticker → security ids (read-only), `/api/market_status` is unchanged (clock-based, holidays not modelled), and `/api/prices` keeps its response shape. The anonymous add and remove routes are gone.
 
-原有入口保留：`/api/watchlist` 现在返回“ETF 代码 → 证券 id”（只读），`/api/market_status` 不变（按时钟判断，未考虑休市日），`/api/prices` 在配置行情后沿用原返回格式。匿名增删接口已移除。
+原有入口保留：`/api/watchlist` 现在返回“ETF 代码 → 证券 id”（只读），`/api/market_status` 不变（按时钟判断，未考虑休市日），`/api/prices` 沿用原返回格式。匿名增删接口已移除。
 
 Errors are `{"error":{"code","message"}}` with `Cache-Control: no-store`. Successful data responses carry an `ETag`, cached five minutes in browsers and an hour at the edge.
 
@@ -85,30 +86,27 @@ Errors are `{"error":{"code","message"}}` with `Cache-Control: no-store`. Succes
 - `sector` is the heading printed in that filing, kept verbatim. CHAT uses a different set of headings from the others; they are not mapped. It is `null` where none is printed (swap-only names, SPACs). Where a filing states it uses GICS, GICS® is a service mark of MSCI and S&P Global.<br>`sector` 为该份披露印出的行业标题原文；CHAT 与其他基金的分类体系不同，不做映射；未印出时为 `null`（仅掉期持仓、SPAC）。披露注明采用 GICS 的，GICS® 为 MSCI 与 S&P Global 的服务标志。
 - Filings give company names only. `symbol` is added by this project and is `null` where unmapped.<br>披露只给公司名称，`symbol` 由本项目补充，未映射时为 `null`。
 
-## Market quotes / 行情
+## Horizon charts and prices / 地平线图与行情
 
-The public deployment serves **no market prices**: there is no licensed provider configured. `/api/prices` and the per-stock price route answer `503 quotes_unavailable`, nothing is estimated, and each stock page links to its Yahoo Finance quote page.
+Choose an ETF and every holding gets a strip, grouped by the heading in its filing. Switch D, W, M, 6M, Y, 5Y or MAX, scrub all rows together, subtract the S&P 500, Nasdaq or Dow, rank by return, and change the band scale or domain. Each stock page charts that stock and links to its quote page.
 
-线上部署**不提供行情**：尚未配置获得授权的供应商。价格接口返回 `503 quotes_unavailable`，不做任何估算；个股页提供指向 Yahoo Finance 报价页的链接。
+选择一只 ETF，每只持仓股一条地平线图，按披露中的行业标题分组。可切换 D、W、M、6M、Y、5Y、MAX，跨行同步读数，减去 S&P 500、Nasdaq 或 Dow 的涨跌，按收益排名，并调整色带与坐标。个股页单独绘图并链接到报价页。
 
-To enable them, set both variables on the server. The second is your confirmation that your [Twelve Data](https://twelvedata.com/terms) subscription permits public display; a key alone is not enough.
+A strip folds the percentage change since the start of the period into four bands: gains rise from the bottom, drops hang from the top, darker means larger.
 
-启用需在服务端同时设置两个变量；第二个表示你确认自己的 Twelve Data 订阅允许公开展示，只有密钥不会生效。
+色带把自周期起点的涨跌幅折叠为四层：涨幅自下向上，跌幅自上向下，颜色越深幅度越大。
 
-```sh
-TWELVE_DATA_API_KEY=your-key
-TWELVE_DATA_DISPLAY_LICENSED=true
-```
+<p align="center"><img src="docs/readme/assets/showcase-ranked.png" width="600" alt="HUMN holdings ranked by six-month change, captured 2026-12-03 / HUMN 持仓按六个月涨跌排名，2026-12-03 采集"></p>
 
-Only covered US listings are supported, at most eight symbols per request. With quotes on, the dashboard shows horizon-chart price history for a stock and for a fund's first eight US listings.
+Everything here is free: no key, no account. Prices come from Yahoo Finance's public chart endpoint, which is unofficial and grants no redistribution licence; it can be delayed, rate limited, wrong or withdrawn. A failed or missing symbol is shown as such and never filled in. Changes are in each stock's own currency, adjusted for splits by the source, without reinvested dividends.
 
-仅支持覆盖范围内的美股代码，每次最多八个。启用后看板会为个股及基金前八只美股显示地平线价格走势图。
+全部免费：无需密钥和账户。价格来自 Yahoo Finance 的公开图表接口，它并非官方 API，也不授予转发许可，可能延迟、限流、出错或停用。请求失败或缺失会如实显示，不做填补。涨跌幅按各股本币计算，由来源做拆股调整，未计股息再投资。
 
 ## Verification / 验证程度
 
 - **Holdings:** every section subtotal, total investments, net assets, swap totals and printed heading percentage was checked against the filing (one CHAT heading differs by 0.06 points through the filing's own rounding). The text was transcribed from the linked SEC pages as of 2026-12-03; the repository has no automatic refresh.<br>**持仓：**各分类小计、投资总额、净资产、掉期合计和行业标题百分比均与披露核对（CHAT 有一个标题因披露自身取整相差 0.06 个百分点）。文本于 2026-12-03 前取自所链 SEC 页面；仓库不会自动更新。
-- **Symbols:** the 135 mapped symbols each resolved to a matching company name on Yahoo Finance on 2026-12-03.<br>**代码：**135 个映射代码于 2026-12-03 在 Yahoo Finance 上均对应同名公司。
-- **Quotes:** the adapter is covered by tests with synthetic responses and was tried locally with Twelve Data's public `demo` key (AAPL only). It has not been run with a paid or licensed key.<br>**行情：**适配器有合成数据测试，并在本地用 Twelve Data 公开的 `demo` 密钥试过（仅 AAPL）；未用付费或授权密钥运行过。
+- **Symbols:** on 2026-12-03, Yahoo's close on each report date, converted to USD, agreed within 4% with the filed value per share for 153 of 156 holdings checked this way. Two differ because of later splits (SNDK 8:1, 688256.SS 1.49:1); Yahoo returned no report-date price for CCXI. One company (unlisted) has no symbol.<br>**代码：**2026-12-03 用报告日收盘价折美元与披露每股价值比对，156 条持仓中 153 条误差在 4% 以内。两条差异源于其后拆股（SNDK 8:1、688256.SS 1.49:1），CCXI 在 Yahoo 没有报告日价格。一家未上市公司没有代码。
+- **Prices:** the adapter is covered by tests with synthetic responses, and every covered fund was charted in a browser on 2026-12-03. Availability afterwards is not guaranteed.<br>**行情：**适配器有合成数据测试，所有基金于 2026-12-03 在浏览器中实际绘图；之后的可用性不作保证。
 
 ## Run locally / 本地运行
 
@@ -125,12 +123,13 @@ npm run dev
 
 ## Architecture & Structure / 技术栈与目录结构
 
-TanStack Start and Router, React, TanStack Query, TypeScript, Vite and Nitro on Vercel; D3 for the price horizon charts.
+TanStack Start and Router, React, TanStack Query, TypeScript, Vite and Nitro on Vercel; D3 for the horizon charts.
 
-TanStack Start / Router、React、TanStack Query、TypeScript、Vite、Nitro（部署于 Vercel），价格地平线图使用 D3。
+TanStack Start / Router、React、TanStack Query、TypeScript、Vite、Nitro（部署于 Vercel），地平线图使用 D3。
 
 - `src/data/` — Holdings snapshot (`holdings.json`) and symbol map (`symbols.json`).<br>持仓快照与代码映射。
-- `src/lib/` — Read model (`holdings.ts`), HTTP surface (`api.ts`), SVG charts, OpenAPI and quote adapter.<br>数据模型、接口、SVG 图表、OpenAPI 与行情适配。
+- `src/lib/` — Read model (`holdings.ts`), HTTP surface (`api.ts`), SVG charts, OpenAPI and price adapter (`quotes.ts`).<br>数据模型、接口、SVG 图表、OpenAPI 与行情适配。
+- `src/components/` — Horizon board and rows.<br>地平线看板与单行图。
 - `src/routes/` — Dashboard (`index.tsx`) and the API forwarding routes.<br>看板页面与接口转发路由。
 - `tests/` — Reconciliation, API and adapter tests.<br>对账、接口与适配器测试。
 
@@ -139,7 +138,7 @@ TanStack Start / Router、React、TanStack Query、TypeScript、Vite、Nitro（�
 | Command / 命令 | Description / 说明 |
 | --- | --- |
 | `npm run dev` | Development server / 开发服务器 |
-| `npm test` | Data, API and quote adapter tests / 数据、接口与行情适配测试 |
+| `npm test` | Data, API and price adapter tests / 数据、接口与行情适配测试 |
 | `npm run build` | Production build and type check / 生产构建与类型检查 |
 | `npm run preview` | Preview the build / 预览构建结果 |
 
@@ -151,7 +150,7 @@ TanStack Start / Router、React、TanStack Query、TypeScript、Vite、Nitro（�
 
 ## License / 许可证
 
-Original code is licensed under the [MIT License](LICENSE). The licence does not cover filing data, classification marks or market data; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Frankie Stocks is not affiliated with Roundhill Investments or the SEC.
+Original code is licensed under the [MIT License](LICENSE). The licence does not cover filing data, classification marks or price data; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Frankie Stocks is not affiliated with Roundhill Investments or the SEC.
 
 原创代码采用 [MIT 许可证](LICENSE)，许可不涵盖披露数据、分类商标与行情数据，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。本项目与 Roundhill Investments 及 SEC 无隶属关系。
 

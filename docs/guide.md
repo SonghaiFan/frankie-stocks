@@ -14,15 +14,15 @@ One read model (`src/lib/holdings.ts`) feeds the JSON API, the SVG charts and th
 
 1. Take the schedule of investments from a newer SEC filing for the fund.
 2. Replace that fund's record: whole-dollar values and share counts as filed, `sector` verbatim or `null`.
-3. Update `snapshotDate`, and add any new company to `src/data/symbols.json` only if the symbol is certain.
+3. Update `snapshotDate`, and add any new company to `src/data/symbols.json` only if the symbol is certain: compare the exchange’s close on the report date, in USD, with the filed value per share.
 4. Run `npm test`. It fails unless positions add up to total investments, and total investments plus other assets equal net assets.
 5. Update the coverage table and verification notes in the README.
 
 SEC automated-access rules require a declared contact in the User-Agent; supply your own if you script the download.
 
-## Quote configuration
+## Prices
 
-See [Market quotes](../README.md#market-quotes--行情). On Vercel set the variables in the project's environment and redeploy. Responses are cached in memory and at the edge according to the period; failures are not cached.
+`src/lib/quotes.ts` reads Yahoo Finance's chart endpoint; there is no key and no configuration. Only covered symbols and three US indices are served. Responses are cached in memory and at the edge according to the period; failures are not cached.
 
 ## Development
 

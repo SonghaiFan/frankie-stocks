@@ -19,17 +19,18 @@ import { openapi } from './openapi.ts'
 import { fundChart, stockChart } from './svg.ts'
 import type { Theme } from './svg.ts'
 import {
+  BENCHMARKS,
   MAX_SYMBOLS,
   PROVIDER,
   QuoteError,
   getSeries,
   isPeriod,
-  isSupportedListing,
+  mapLimited,
   periodTtl,
   quotePage,
-  quoteStatus,
+  targetBars,
 } from './quotes.ts'
-import type { Period, QuoteEnv } from './quotes.ts'
+import type { Period } from './quotes.ts'
 
 // The data only changes with a deployment, which also clears the CDN cache.
 const CACHE = 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400'
@@ -91,11 +92,11 @@ const stockSummary = (stock: Stock) => ({
   links: { self: `/api/v1/stocks/${encodeURIComponent(stock.id)}` },
 })
 
-const index = (env: QuoteEnv) => ({
+const index = () => ({
   name: 'Frankie Stocks API',
   ...meta,
-  data: 'Historical ETF holdings from SEC filings. Market quotes are separate and only served when a licensed provider is configured.',
-  quotes: quoteStatus(env),
+  data: 'Historical ETF holdings from SEC filings. Price history is separate, from Yahoo Finance.',
+  quotes: { provider: PROVIDER, note: 'Free and unofficial: may be delayed, limited or unavailable.' },
   symbolNote: 'Filings list company names only. Symbols are mapped by this project and may be null.',
   coverage: FUNDS.map(({ ticker, name, reportDate, filing }) => ({ ticker, name, reportDate, filing })),
   endpoints: Object.keys(openapi.paths),
@@ -135,20 +136,16 @@ function sectorFilter(url: URL) {
   throw new ApiError(400, 'unknown_sector', 'No filing prints that heading. See /api/v1/sectors')
 }
 
-const stockPayload = (stock: Stock, env: QuoteEnv) => {
-  const status = quoteStatus(env)
-  const supported = isSupportedListing(stock.symbol)
-  return {
-    ...stock,
-    quotePage: quotePage(stock.symbol, stock.name),
-    quotes: {
-      available: status.available && supported,
-      provider: status.provider,
-      reason: status.reason ?? (supported ? null : 'Price history is only supported for US listings.'),
-      url: status.available && supported ? `/api/v1/stocks/${encodeURIComponent(stock.id)}/prices` : null,
-    },
-  }
-}
+const stockPayload = (stock: Stock) => ({
+  ...stock,
+  quotePage: quotePage(stock.symbol, stock.name),
+  quotes: {
+    available: stock.symbol != null,
+    provider: PROVIDER,
+    reason: stock.symbol ? null : 'No ticker symbol is mapped for this company.',
+    url: stock.symbol ? `/api/v1/stocks/${encodeURIComponent(stock.id)}/prices` : null,
+  },
+})
 
 function period(url: URL): Period {
   const value = url.searchParams.get('period') || '3mo'
@@ -158,17 +155,13 @@ function period(url: URL): Period {
 
 const quoteCache = (value: Period) => `public, max-age=${Math.min(60, periodTtl(value))}, s-maxage=${periodTtl(value)}`
 
-async function stockPrices(request: Request, url: URL, id: string, env: QuoteEnv) {
+async function stockPrices(request: Request, url: URL, id: string) {
   const stock = requireStock(id)
   const page = { quotePage: quotePage(stock.symbol, stock.name) }
-  const status = quoteStatus(env)
-  if (!status.available) return fail(503, 'quotes_unavailable', status.reason, {}, page)
-  if (!isSupportedListing(stock.symbol)) {
-    return fail(422, 'quotes_unsupported_listing', 'Price history is only supported for US listings.', {}, page)
-  }
+  if (!stock.symbol) return fail(404, 'no_symbol', 'No ticker symbol is mapped for this company.', {}, page)
   const wanted = period(url)
   try {
-    const series = await getSeries(stock.symbol, wanted, env)
+    const series = await getSeries(stock.symbol, wanted, targetBars(url.searchParams.get('points'), wanted))
     return json(request, { id: stock.id, period: wanted, provider: PROVIDER, ...page, series }, quoteCache(wanted))
   } catch (error) {
     if (!(error instanceof QuoteError)) throw error
@@ -176,38 +169,31 @@ async function stockPrices(request: Request, url: URL, id: string, env: QuoteEnv
   }
 }
 
-/** The original /api/prices shape: one entry per symbol, errors inline. */
-async function prices(request: Request, url: URL, env: QuoteEnv) {
-  const status = quoteStatus(env)
-  if (!status.available) {
-    return fail(503, 'quotes_unavailable', status.reason, {}, { holdings: '/api/v1/stocks' })
-  }
+/** One entry per symbol, failures inline, so one bad symbol never hides the rest. */
+async function prices(request: Request, url: URL) {
   const wanted = period(url)
+  const target = targetBars(url.searchParams.get('points'), wanted)
   const symbols = [...new Set((url.searchParams.get('symbols') ?? '').split(',').map((s) => s.trim().toUpperCase()).filter(Boolean))]
   if (symbols.length > MAX_SYMBOLS) {
     throw new ApiError(400, 'too_many_symbols', `Ask for at most ${MAX_SYMBOLS} symbols at a time.`)
   }
-  // Only covered securities, so the deployment's key is not an open proxy.
   let failed = false
-  const result = await Promise.all(
-    symbols.map(async (symbol) => {
-      const covered = findStock(symbol)
-      if (!covered || !isSupportedListing(covered.symbol)) {
-        return { symbol, error: covered ? 'Only US listings are supported.' : 'Not in any covered filing.' }
-      }
-      try {
-        return await getSeries(covered.symbol, wanted, env)
-      } catch (error) {
-        if (!(error instanceof QuoteError)) throw error
-        failed = true
-        return { symbol, error: error.message }
-      }
-    }),
-  )
+  const result = await mapLimited(symbols, 8, async (symbol) => {
+    // Only covered securities and benchmarks, so this is not an open proxy.
+    const known = BENCHMARKS.includes(symbol) ? symbol : findStock(symbol)?.symbol
+    if (!known) return { symbol, error: 'Not in any covered filing.' }
+    try {
+      return await getSeries(known, wanted, target)
+    } catch (error) {
+      if (!(error instanceof QuoteError)) throw error
+      failed = true
+      return { symbol, error: error.message }
+    }
+  })
   return json(request, result, failed ? 'no-store' : quoteCache(wanted))
 }
 
-async function route(request: Request, url: URL, env: QuoteEnv): Promise<Response> {
+async function route(request: Request, url: URL): Promise<Response> {
   const parts = url.pathname.split('/').filter(Boolean).map(decodeURIComponent)
   const svg = (body: string) => send(request, body, 'image/svg+xml; charset=utf-8')
 
@@ -219,10 +205,10 @@ async function route(request: Request, url: URL, env: QuoteEnv): Promise<Respons
   if (first === 'watchlist' && !resource) {
     return json(request, Object.fromEntries(FUNDS.map((fund) => [fund.ticker, fund.positions.map((p) => p.id)])))
   }
-  if (first === 'prices' && !resource) return prices(request, url, env)
+  if (first === 'prices' && !resource) return prices(request, url)
 
   if (first === 'v1' && !rest.length) {
-    if (!resource) return json(request, index(env))
+    if (!resource) return json(request, index())
     if (resource === 'etfs') {
       if (!id) return json(request, { ...meta, etfs: FUNDS.map(fundSummary) })
       if (!leaf) {
@@ -242,8 +228,8 @@ async function route(request: Request, url: URL, env: QuoteEnv): Promise<Respons
         const stocks = searchStocks(url.searchParams.get('q') ?? '', etf, sectorFilter(url))
         return json(request, { ...meta, total: STOCKS.length, count: stocks.length, stocks: stocks.map(stockSummary) })
       }
-      if (!leaf) return json(request, { ...meta, stock: stockPayload(requireStock(id), env) })
-      if (leaf === 'prices') return stockPrices(request, url, id, env)
+      if (!leaf) return json(request, { ...meta, stock: stockPayload(requireStock(id)) })
+      if (leaf === 'prices') return stockPrices(request, url, id)
       if (leaf === 'chart.svg') return svg(stockChart(requireStock(id), theme(url)))
     }
   }
@@ -251,13 +237,13 @@ async function route(request: Request, url: URL, env: QuoteEnv): Promise<Respons
   throw new ApiError(404, 'not_found', 'Unknown API path. See /api/v1')
 }
 
-export async function handleApi(request: Request, env: QuoteEnv = process.env): Promise<Response> {
+export async function handleApi(request: Request): Promise<Response> {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS })
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     return fail(405, 'read_only', 'This API is read-only.', { allow: 'GET, HEAD, OPTIONS' })
   }
   try {
-    return await route(request, new URL(request.url), env)
+    return await route(request, new URL(request.url))
   } catch (error) {
     if (error instanceof ApiError) return fail(error.status, error.code, error.message)
     if (error instanceof URIError) return fail(400, 'invalid_path', 'The path is not valid URL encoding.')
