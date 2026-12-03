@@ -1,4 +1,5 @@
 import { memo, useMemo, useRef } from 'react'
+import type { ReactNode } from 'react'
 import { area, curveMonotoneX } from 'd3'
 import { AnimatedNumber } from './AnimatedNumber'
 
@@ -16,7 +17,11 @@ export type ScaleMode = 'fibonacci' | 'normal'
 export type XDomainMode = 'global' | 'local'
 
 type HorizonRowProps = {
-  symbol: string
+  label: ReactNode
+  /** second line under the return, e.g. the holding's weight */
+  note?: string
+  currency?: string | null
+  emptyText?: string
   pts: RowPoint[]
   /** pixel width of the chart strip, measured by the parent */
   width: number
@@ -43,12 +48,19 @@ function thresholds(scaleMode: ScaleMode, max: number) {
   return Array.from({ length: BANDS + 1 }, (_, i) => (i / BANDS) * max)
 }
 
-function fmtMoney(value: number) {
-  return `$${value >= 1000 ? value.toFixed(0) : value.toFixed(2)}`
+// The currency code is printed as Yahoo gives it: GBp (pence) is not GBP.
+function money(currency: string | null | undefined) {
+  return (value: number) => {
+    const amount = value >= 1000 ? value.toFixed(0) : value.toFixed(2)
+    return !currency || currency === 'USD' ? `$${amount}` : `${amount} ${currency}`
+  }
 }
 
 export const HorizonRow = memo(function HorizonRow({
-  symbol,
+  label,
+  note,
+  currency,
+  emptyText = 'no data',
   pts,
   width,
   max,
@@ -59,6 +71,7 @@ export const HorizonRow = memo(function HorizonRow({
   fmtPct,
 }: HorizonRowProps) {
   const stripRef = useRef<HTMLDivElement>(null)
+  const fmtMoney = useMemo(() => money(currency), [currency])
 
   const paths = useMemo(() => {
     if (pts.length < 2 || width <= 0 || max <= 0) return []
@@ -114,7 +127,7 @@ export const HorizonRow = memo(function HorizonRow({
 
   return (
     <div className="row">
-      <span className="row-sym">{symbol}</span>
+      <span className="row-sym">{label}</span>
       <div
         ref={stripRef}
         className="strip"
@@ -149,17 +162,21 @@ export const HorizonRow = memo(function HorizonRow({
             )}
           </svg>
         ) : (
-          <span className="nodata">no data</span>
+          <span className="nodata">{emptyText}</span>
         )}
       </div>
-      {shown ? (
-        <span className={`row-pct ${shown.v >= 0 ? 'pos' : 'neg'}`}>
-          <AnimatedNumber value={shown.v} formatter={fmtPct} />
-          {active && <AnimatedNumber value={active.close} formatter={fmtMoney} className="row-price" />}
-        </span>
-      ) : (
-        <span className="row-pct">—</span>
-      )}
+      <span className="row-end">
+        {shown ? (
+          <AnimatedNumber value={shown.v} formatter={fmtPct} className={`row-pct ${shown.v >= 0 ? 'pos' : 'neg'}`} />
+        ) : (
+          <span className="row-pct">—</span>
+        )}
+        {active ? (
+          <AnimatedNumber value={active.close} formatter={fmtMoney} className="row-price" />
+        ) : (
+          note && <span className="row-price">{note}</span>
+        )}
+      </span>
     </div>
   )
 })

@@ -28,9 +28,9 @@ const stock = inPath('id', 'Stock symbol such as NVDA, or the id returned by /ap
 const sector = inQuery('sector', 'Filed industry heading, or unclassified; see /api/v1/sectors')
 const period = inQuery('period', '1d, 5d, 1mo, 3mo (default), 6mo, ytd, 1y, 2y, 5y, 10y or max')
 const quoteResponses = {
-  '200': { description: 'Prices from the configured licensed provider' },
-  '502': { description: 'The provider failed' },
-  '503': { description: 'quotes_unavailable: no licensed provider is configured' },
+  '200': { description: 'Price history from Yahoo Finance' },
+  '400': { description: 'Invalid parameter' },
+  '502': { description: 'Yahoo Finance failed' },
 }
 const theme = inQuery('theme', 'Chart colours', { type: 'string', enum: ['auto', 'light', 'dark'], default: 'auto' })
 
@@ -40,7 +40,7 @@ export const openapi = {
     title: 'Frankie Stocks API',
     version: '1.0.0',
     description:
-      'Anonymous, read-only historical ETF holdings transcribed from SEC filings; every record carries its report date and filing link. Market quotes are a separate, optional feature.',
+      'Anonymous, read-only historical ETF holdings transcribed from SEC filings; every record carries its report date and filing link. Price history is separate, free and unofficial (Yahoo Finance).',
   },
   servers: [{ url: '/' }],
   paths: {
@@ -61,12 +61,12 @@ export const openapi = {
     '/api/v1/stocks/{id}': path('One security across ETFs: shares, value, weight', [stock]),
     '/api/v1/stocks/{id}/chart.svg': path('Bar chart of one security across ETFs', [stock, theme], 'image/svg+xml'),
     '/api/v1/stocks/{id}/prices': {
-      get: { summary: 'Price history, only when quotes are configured (US listings)', parameters: [stock, period], responses: quoteResponses },
+      get: { summary: 'Price history for one security', parameters: [stock, period], responses: quoteResponses },
     },
     '/api/prices': {
       get: {
-        summary: 'Compatibility price series, only when quotes are configured',
-        parameters: [inQuery('symbols', 'Up to 8 covered symbols, comma separated'), period],
+        summary: 'Price series for several securities',
+        parameters: [inQuery('symbols', 'Up to 60 covered symbols or ^GSPC, ^IXIC, ^DJI, comma separated'), period],
         responses: quoteResponses,
       },
     },
