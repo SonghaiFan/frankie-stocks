@@ -1,12 +1,23 @@
-<h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/brand/icon-dark.svg"><img src=".github/brand/icon-light.svg" width="56" height="56" alt=""></picture><br>Frankie Stocks</h1>
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/brand/icon-dark.svg">
+    <img src=".github/brand/icon-light.svg" width="56" height="56" alt="">
+  </picture><br>
+  Frankie Stocks
+</h1>
 
 <p align="center"><b>Keep a thematic watchlist and compare how its stocks move across time.</b></p>
 
 <p align="center">按主题整理自选股，比较它们在不同时段的变化。</p>
 
-<p align="center"><a href="https://songhaifan.github.io/frankie-stocks/">Introduction / 项目介绍</a> · <a href="https://frank-stocks.vercel.app">Open app / 打开应用</a> · <a href="https://github.com/SonghaiFan/frankie-stocks/issues">Issues</a></p>
+<p align="center">
+  <a href="https://frank-stocks.vercel.app">Open app / 打开应用</a> ·
+  <a href="docs/guide.md">Guide / 指南</a> ·
+  <a href="#api--接口">API</a> ·
+  <a href="https://github.com/SonghaiFan/frankie-stocks/issues">Issues</a>
+</p>
 
-<p align="center"><img src="docs/readme/assets/current-mobile.png" width="320" alt="Frankie Stocks — actual application interface"></p>
+<p align="center"><img src="docs/readme/assets/live-month.png" width="600" alt="Month view of the thematic watchlist as horizon charts, captured from the live app on 2026-12-03 / 月度自选地平线图，2026-12-03 采集自线上应用"></p>
 
 ## Quick Start / 本地运行
 
@@ -25,6 +36,47 @@ Open the local URL printed by Vite. The local thematic watchlist is stored in `w
 
 打开 Vite 输出的本地地址。本地主题自选列表位于 `watchlist.json`，运行期间会生成 `price_cache.json` 缓存文件。
 
+## What it does / 可以做什么
+
+Scan a themed watchlist as compact horizon charts, switch between D, W, M, 6M, Y, 5Y and MAX, scrub all rows together, subtract an index (S&P 500, Nasdaq or Dow), and rank every symbol in one list. Screenshots are dated captures, not current prices.
+
+用紧凑的地平线图浏览主题自选股，在 D、W、M、6M、Y、5Y、MAX 之间切换，跨行同步查看读数，减去指数涨幅（S&P 500、Nasdaq 或 Dow），并将全部代码合并排名。截图为特定日期的记录，并非当前行情。
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/readme/assets/live-ranked.png" alt="Ranked against the S&amp;P 500 / 按标普 500 超额变化排名"></td>
+    <td width="50%"><img src="docs/readme/assets/dashboard-current.png" alt="Earlier capture of the ranked and themed horizon strips / 较早版本的地平线图记录"></td>
+  </tr>
+</table>
+
+### Reading the chart / 读图方法
+
+Each 38 px row folds a series into four bands: gains rise from the bottom, drops hang from the top, and stronger color marks a higher band. Default band edges are 0, 0.236, 0.382, 0.618 and 1 of the magnitude domain; equal bands are optional. The domain is the 98th percentile of absolute changes, shared across rows or per row, and larger values saturate. The technique was studied by Heer, Kong and Agrawala in [*Sizing the Horizon* (CHI 2009)](https://idl.uw.edu/papers/horizon), which measured value comparison, not financial judgment.
+
+每行 38 像素，把一条序列折叠为四层色带：涨幅自下向上，跌幅自上向下，颜色越深层级越高。默认分带边界为幅度域的 0、0.236、0.382、0.618、1，也可改为等分。幅度域取变化绝对值的第 98 百分位，可全表共享或逐行计算，超出部分饱和。该技法见 Heer、Kong 与 Agrawala 的研究（上方链接），它测量的是数值比较，而非金融判断。
+
+### What the numbers mean / 数值含义与限制
+
+- Each series is `(close − first close) / first close`, from its own first returned close. It is a price change, not a dividend-reinvested total return.<br>每条序列以自身返回的首个收盘价为起点；是价格变化，不是股息再投资总回报。
+- A benchmark is subtracted on exactly matching dates and treated as zero where its date is missing.<br>基准按日期精确匹配相减；缺失日期按零处理。
+- The shared time axis spaces available dates evenly, not by elapsed time.<br>共享横轴按样本日期等距排列，不代表真实时间比例。
+- Data comes from Yahoo's chart endpoint, then isolated spikes are removed, intraday bars are limited to US session hours and long series are averaged into buckets. It can be missing or wrong, and is not investment advice.<br>数据来自 Yahoo 图表端点，经剔除孤立突跳、按美股交易时段筛选日内数据、对长序列分桶取均值。数据可能缺失或有误，不构成投资建议。
+- On Vercel, watchlist edits are written to one server instance's `/tmp`: there are no accounts, edits are not private to you and they are not durable.<br>线上版本的自选修改写入单个服务实例的 `/tmp`：没有账户，修改并非个人私有，也不会长期保存。
+
+## API / 接口
+
+Read-only server routes on the live deployment, used by the app itself. They carry no stability guarantee.
+
+线上部署的只读路由，供应用自身使用，不承诺接口稳定。
+
+| Route / 路由 | Returns / 返回 |
+| --- | --- |
+| [`GET /api/watchlist`](https://frank-stocks.vercel.app/api/watchlist) | Symbols grouped by theme / 按主题分组的代码 |
+| [`GET /api/market_status`](https://frank-stocks.vercel.app/api/market_status) | US market clock / 美股市场状态 |
+| [`GET /api/prices?symbols=MSFT,NVDA&period=1mo`](https://frank-stocks.vercel.app/api/prices?symbols=MSFT,NVDA&period=1mo) | Price series per symbol / 各代码的价格序列 |
+
+`period`: `1d`, `5d`, `1mo`, `3mo` (default / 默认), `6mo`, `1y`, `2y`, `5y`, `10y`, `ytd`, `max`.
+
 ## Architecture & Structure / 技术栈与目录结构
 
 Built with TanStack Start, TanStack Router, TanStack Query, React, TypeScript, Vite, Nitro, Tailwind CSS, D3, and Zod.
@@ -35,7 +87,7 @@ Built with TanStack Start, TanStack Router, TanStack Query, React, TypeScript, V
 - `src/components/` — `HorizonRow.tsx` (D3-backed SVG horizon charts), `AnimatedNumber.tsx`, and error/not-found boundaries.<br>`src/components/` — `HorizonRow.tsx`（基于 D3 的 SVG 地平线图）、数字动画与异常边界组件。
 - `src/lib/` — Stock feed fetching, resampling, horizon calculations, and cache utilities (`stocks.ts`).<br>`src/lib/` — 行情拉取、重采样、周期收益计算与缓存工具（`stocks.ts`）。
 - `src/styles/` & `watchlist.json` — Theme tokens and global styles (`app.css`), plus the default thematic watchlist.<br>`src/styles/` 与 `watchlist.json` — 主题样式变量与默认主题自选股配置。
-- `docs/` & `site/` — [Project guide](docs/guide.md), README assets, and the standalone GitHub Pages generator.<br>`docs/` 与 `site/` — [项目指南](docs/guide.md)、README 素材以及独立的 GitHub Pages 生成脚本。
+- `docs/` — [Project guide](docs/guide.md) and README assets.<br>`docs/` — [项目指南](docs/guide.md)与 README 素材。
 
 ## Development & Testing / 开发与测试
 
