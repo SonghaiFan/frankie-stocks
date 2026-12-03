@@ -13,7 +13,7 @@ const body = async (path: string) => {
 const sum = (values: number[]) => values.reduce((a, b) => a + b, 0)
 
 test('every fund reconciles with its filing totals', () => {
-  assert.deepEqual(FUNDS.map((f) => f.ticker), ['BETZ', 'CHAT', 'HUMN', 'MAGS', 'METV', 'NERD'])
+  assert.deepEqual(FUNDS.map((f) => f.ticker), ['BETZ', 'CABZ', 'CCML', 'CHAT', 'DRAM', 'HUMN', 'LOHA', 'LYTE', 'MAGS', 'MARS', 'MEME', 'METV', 'NCLD', 'NERD', 'OZEM', 'UX'])
   for (const fund of RAW_FUNDS) {
     assert.equal(sum(fund.holdings.map((h) => h.valueUsd)), fund.totalInvestmentsUsd, fund.ticker)
     assert.equal(fund.totalInvestmentsUsd + fund.otherAssetsNetUsd, fund.netAssetsUsd, fund.ticker)
@@ -51,13 +51,40 @@ test('a non-USD swap notional is reported, never converted', () => {
   assert.deepEqual(betz.swapNotional.unconverted, [{ name: 'Evolution AB', currency: 'SEK', notional: 71319437 }])
 })
 
+test('lines that trade at a different price per unit stay separate', () => {
+  const dram = FUNDS.find((f) => f.ticker === 'DRAM')!
+  const position = (id: string) => dram.positions.find((p) => p.id === id)!
+  assert.equal(position('000660.KS').shares, 3262056)
+  assert.equal(position('SKHY').shares, 850000)
+  assert.equal(position('005930.KS').shares, 24410287)
+  assert.equal(position('005935.KS').shares, 187520)
+})
+
+test('a short sale lowers exposure and is never netted into held shares', () => {
+  const micron = FUNDS.find((f) => f.ticker === 'DRAM')!.positions.find((p) => p.id === 'MU')!
+  assert.equal(micron.exposure, 'swap')
+  assert.equal(micron.shares, 0)
+  assert.equal(micron.shortShares, 16610)
+  assert.equal(micron.shortWeightPct, 0.0682)
+  assert.equal(micron.exposurePct, Number((micron.swapNotionalPct! - 0.0682).toFixed(4)))
+})
+
+test('a closed-end trust is a position, not a cash-like asset', () => {
+  const ux = FUNDS.find((f) => f.ticker === 'UX')!
+  assert.deepEqual(ux.positions.map((p) => p.id), ['U-UN.TO', 'YCA.L'])
+  assert.equal(ux.positions[0].exposure, 'direct+swap')
+  assert.equal(ux.positions[0].shares, 47141)
+  assert.equal(ux.positions[1].exposurePct, null) // sterling notional
+  assert.ok(ux.composition.closedEnd > 19)
+})
+
 test('cash, bills and funds are never listed as stocks', () => {
   for (const stock of STOCKS) assert.doesNotMatch(stock.name, /Treasury|Money Market|Government Obligations|Liquid Assets|Box Spread/)
 })
 
 test('one stock is found across ETFs with its own report dates', () => {
   const nvidia = findStock('nvda')!
-  assert.deepEqual(nvidia.etfs.map((h) => h.etf).sort(), ['CHAT', 'HUMN', 'MAGS', 'METV'])
+  assert.deepEqual(nvidia.etfs.map((h) => h.etf).sort(), ['CABZ', 'CHAT', 'HUMN', 'MAGS', 'METV'])
   assert.equal(new Set(nvidia.etfs.map((h) => h.reportDate)).size, 2)
   assert.equal(findStock('yushu-technology-co-ltd')!.symbol, null) // unlisted: never guessed
   assert.equal(findStock('LNW.AX')!.name, 'Light & Wonder, Inc.')
@@ -79,10 +106,10 @@ test('sectors are the filed headings, per fund, never filled in', async () => {
 })
 
 test('JSON endpoints', async () => {
-  assert.equal((await body('/api/v1')).coverage.length, 6)
-  assert.equal((await body('/api/v1/etfs')).etfs.length, 6)
+  assert.equal((await body('/api/v1')).coverage.length, 16)
+  assert.equal((await body('/api/v1/etfs')).etfs.length, 16)
   assert.equal((await body('/api/v1/etfs/mags')).etf.ticker, 'MAGS')
-  assert.equal((await body('/api/v1/stocks/NVDA')).stock.etfs.length, 4)
+  assert.equal((await body('/api/v1/stocks/NVDA')).stock.etfs.length, 5)
   const search = await body('/api/v1/stocks?q=tencent')
   assert.deepEqual(search.stocks.map((s: { id: string }) => s.id), ['0700.HK'])
   assert.equal((await body('/api/v1/stocks?etf=mags')).count, 7)

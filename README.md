@@ -39,18 +39,28 @@ curl https://frank-stocks.vercel.app/api/v1/etfs/MAGS
 
 ## Coverage / 覆盖范围
 
-Six Roundhill thematic ETFs, transcribed from SEC EDGAR schedules of investments. Roundhill lists more funds than these; the others are not covered.
+Sixteen Roundhill thematic ETFs, transcribed from SEC EDGAR schedules of investments. Not covered: WEED and MAGC (both scheduled to stop trading on 2026-12-16), MAGP (listed 2026-11-12, no schedule filed yet), and Roundhill’s income, leveraged and single-stock funds.
 
-首版覆盖六只 Roundhill 主题 ETF，数据转录自 SEC EDGAR 上的投资明细表。Roundhill 的其他基金未覆盖。
+覆盖 16 只 Roundhill 主题 ETF，数据转录自 SEC EDGAR 上的投资明细表。未收录：WEED 与 MAGC（均定于 2026-12-16 停止交易）、MAGP（2026-11-12 上市，尚无持仓披露），以及 Roundhill 的收益型、杠杆型和单一股票基金。
 
 | ETF | Theme / 主题 | Report date / 报告日 | Source / 来源 |
 | --- | --- | --- | --- |
+| [DRAM](https://www.roundhillinvestments.com/etf/dram/) | Memory | 2026-09-30 | [N-PORT exhibit](https://www.sec.gov/Archives/edgar/data/1976517/000089418926031428/memory.htm) |
+| [NCLD](https://www.roundhillinvestments.com/etf/ncld/) | Neocloud | 2026-09-30 | [N-PORT exhibit](https://www.sec.gov/Archives/edgar/data/1976517/000089418926031439/neocloud.htm) |
+| [LYTE](https://www.roundhillinvestments.com/etf/lyte/) | Photonics & Optics | 2026-09-30 | [N-PORT exhibit](https://www.sec.gov/Archives/edgar/data/1976517/000089418926031448/photonics.htm) |
+| [CCML](https://www.roundhillinvestments.com/etf/ccml/) | MLCC & Electronic Components | 2026-09-30 | [N-PORT exhibit](https://www.sec.gov/Archives/edgar/data/1976517/000089418926031432/mlcc.htm) |
 | [MAGS](https://www.roundhillinvestments.com/etf/mags/) | Magnificent Seven | 2026-09-30 | [N-PORT exhibit](https://www.sec.gov/Archives/edgar/data/1683471/000119312526476323/magnificent-seven.htm) |
-| [METV](https://www.roundhillinvestments.com/etf/metv/) | Metaverse | 2026-09-30 | [N-PORT exhibit](https://www.sec.gov/Archives/edgar/data/1683471/000119312526476321/metaverse.htm) |
-| [BETZ](https://www.roundhillinvestments.com/etf/betz/) | Sports Betting & iGaming | 2026-09-30 | [N-PORT exhibit](https://www.sec.gov/Archives/edgar/data/1683471/000119312526476334/sport-betting.htm) |
-| [NERD](https://www.roundhillinvestments.com/etf/nerd/) | Video Games | 2026-09-30 | [N-PORT exhibit](https://www.sec.gov/Archives/edgar/data/1683471/000119312526476333/video-game.htm) |
-| [HUMN](https://www.roundhillinvestments.com/etf/humn/) | Humanoid Robotics | 2026-09-30 | [N-PORT exhibit](https://www.sec.gov/Archives/edgar/data/1976517/000089418926031413/humanoidrobo.htm) |
 | [CHAT](https://www.roundhillinvestments.com/etf/chat/) | Generative AI & Technology | **2026-04-30** | [N-CSR annual report](https://www.sec.gov/Archives/edgar/data/1924868/000199937126014632/chat-ncsr_043026.htm) |
+| [HUMN](https://www.roundhillinvestments.com/etf/humn/) | Humanoid Robotics | 2026-09-30 | [N-PORT exhibit](https://www.sec.gov/Archives/edgar/data/1976517/000089418926031413/humanoidrobo.htm) |
+| [CABZ](https://www.roundhillinvestments.com/etf/cabz/) | Robotaxi, Autonomous Vehicles & Technology | 2026-09-30 | [N-PORT exhibit](https://www.sec.gov/Archives/edgar/data/1976517/000089418926031418/robotaxi.htm) |
+| [MARS](https://www.roundhillinvestments.com/etf/mars/) | Space & Technology | 2026-09-30 | [N-PORT exhibit](https://www.sec.gov/Archives/edgar/data/1976517/000089418926031442/space.htm) |
+| [METV](https://www.roundhillinvestments.com/etf/metv/) | Metaverse | 2026-09-30 | [N-PORT exhibit](https://www.sec.gov/Archives/edgar/data/1683471/000119312526476321/metaverse.htm) |
+| [NERD](https://www.roundhillinvestments.com/etf/nerd/) | Video Games | 2026-09-30 | [N-PORT exhibit](https://www.sec.gov/Archives/edgar/data/1683471/000119312526476333/video-game.htm) |
+| [BETZ](https://www.roundhillinvestments.com/etf/betz/) | Sports Betting & iGaming | 2026-09-30 | [N-PORT exhibit](https://www.sec.gov/Archives/edgar/data/1683471/000119312526476334/sport-betting.htm) |
+| [MEME](https://www.roundhillinvestments.com/etf/meme/) | Meme Stock | 2026-09-30 | [N-PORT exhibit](https://www.sec.gov/Archives/edgar/data/1976517/000089418926031403/meme.htm) |
+| [LOHA](https://www.roundhillinvestments.com/etf/loha/) | HALO | 2026-09-30 | [N-PORT exhibit](https://www.sec.gov/Archives/edgar/data/1976517/000089418926031404/halo.htm) |
+| [OZEM](https://www.roundhillinvestments.com/etf/ozem/) | GLP-1 & Weight Loss | 2026-09-30 | [N-PORT exhibit](https://www.sec.gov/Archives/edgar/data/1976517/000089418926031411/glp.htm) |
+| [UX](https://www.roundhillinvestments.com/etf/ux/) | Uranium | 2026-09-30 | [N-PORT exhibit](https://www.sec.gov/Archives/edgar/data/1976517/000089418926031416/uranium2.htm) |
 
 ## API / 接口
 
@@ -79,7 +89,7 @@ Errors are `{"error":{"code","message"}}` with `Cache-Control: no-store`. Succes
 ## What the numbers mean / 数值含义
 
 - `shares` and `valueUsd` are what the fund reported holding. `reportedValuePerShareUsd` is value ÷ shares: a filing-date valuation in USD, not a quote.<br>`shares`、`valueUsd` 为基金申报的持股数与市值；`reportedValuePerShareUsd` 是两者相除得到的申报日每股美元估值，不是行情。
-- Weights are percentages of net assets. `directWeightPct` is held shares; `swapNotionalPct` is total return swap notional, which is off balance sheet; `exposurePct` adds them.<br>权重为占净资产百分比：`directWeightPct` 是直接持股，`swapNotionalPct` 是总收益掉期名义金额（表外），`exposurePct` 为两者之和。
+- Weights are percentages of net assets. `directWeightPct` is held shares; `swapNotionalPct` is total return swap notional, which is off balance sheet; `exposurePct` adds them and subtracts any short position (`shortWeightPct`).<br>权重为占净资产百分比：`directWeightPct` 是直接持股，`swapNotionalPct` 是总收益掉期名义金额（表外），`exposurePct` 为两者之和再减去空头（`shortWeightPct`）。
 - A non-USD swap notional is reported in its own currency and never converted, so that exposure is `null`.<br>非美元掉期名义金额按原币种列示、不做换算，对应敞口为 `null`。
 - Treasury bills, money market funds, lending collateral, other ETFs and net other assets are listed apart and never counted as stocks.<br>国库券、货币基金、证券借贷抵押品、其他 ETF 与其他净资产单独列示，不计入股票。
 - The same security can appear in several funds, each with its own report date. Do not add weights across funds.<br>同一证券可属于多只基金，各自有报告日，权重不可跨基金相加。
