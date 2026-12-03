@@ -132,6 +132,7 @@ function Bar({ direct, swap, max }: { direct: number; swap: number; max: number 
 const COMPOSITION: [keyof Fund['composition'], string][] = [
   ['equity', 'Shares'],
   ['spac', 'SPACs'],
+  ['closedEnd', 'Closed-end trusts'],
   ['fund', 'Other ETFs'],
   ['treasury', 'Treasury bills'],
   ['moneyMarket', 'Money market'],
@@ -139,6 +140,7 @@ const COMPOSITION: [keyof Fund['composition'], string][] = [
   ['otherAssetsNet', 'Other assets, net'],
 ]
 
+const theme = (name: string) => name.replace(/^Roundhill | ETF$/g, '')
 const sectorKey = (sector: string | null) => sector ?? 'unclassified'
 const sectorLabel = (sector: string | null) => (sector && sector !== 'unclassified' ? sector : 'No heading in filing')
 
@@ -169,9 +171,9 @@ function EtfView({ selected, sector }: { selected?: string; sector?: string }) {
       <State query={list} />
       <nav className="chips" aria-label="Covered ETFs">
         {list.data?.etfs.map((f) => (
-          <Link key={f.ticker} to="/" search={{ etf: f.ticker }} activeOptions={EXACT} className="chip" aria-current={f.ticker === ticker ? 'true' : undefined}>
+          <Link key={f.ticker} to="/" search={{ etf: f.ticker }} activeOptions={EXACT} className="chip" title={f.name} aria-current={f.ticker === ticker ? 'true' : undefined}>
             <strong>{f.ticker}</strong>
-            <small>{reportDay(f.reportDate)}</small>
+            <small>{theme(f.name)}</small>
           </Link>
         ))}
       </nav>
@@ -263,6 +265,7 @@ function EtfView({ selected, sector }: { selected?: string; sector?: string }) {
                     {p.shares
                       ? `${sectorLabel(p.sector)} · ${whole.format(p.shares)} shares · ${usd.format(p.valueUsd)} · ${usdExact.format(p.reportedValuePerShareUsd!)} per share at report`
                       : 'Swap only · no shares held'}
+                    {p.shortShares > 0 && ` · ${whole.format(p.shortShares)} shares sold short`}
                   </small>
                 </Link>
               </li>
@@ -349,6 +352,14 @@ function StockDetail({ id }: { id: string }) {
                   <dt>Shares held</dt>
                   <dd>{h.shares ? whole.format(h.shares) : 'None'}</dd>
                 </div>
+                {h.shortShares > 0 && (
+                  <div>
+                    <dt>Shares sold short</dt>
+                    <dd>
+                      {whole.format(h.shortShares)} ({percent(h.shortWeightPct)})
+                    </dd>
+                  </div>
+                )}
                 <div>
                   <dt>Reported value</dt>
                   <dd>{h.shares ? usd.format(h.valueUsd) : '—'}</dd>

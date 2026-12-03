@@ -3,6 +3,7 @@
 import { Link } from '@tanstack/react-router'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { MAX_SYMBOLS } from '~/lib/quotes.ts'
 import { AnimatedNumber } from './AnimatedNumber'
 import { HorizonRow } from './HorizonRow'
 import type { RowPoint, ScaleMode, XDomainMode } from './HorizonRow'
@@ -159,16 +160,24 @@ export function HorizonBoard({ groups, single = false }: { groups: BoardGroup[];
   const wide = typeof window !== 'undefined' && window.innerWidth >= 520
   const chartWidth = Math.max(0, width - (wide ? CHROME_WIDE : CHROME_NARROW))
   const points = period === 'max' ? 100 : chartWidth > 0 ? Math.min(800, Math.max(160, Math.round(chartWidth / 20) * 20)) : 0
-  const path = `/api/prices?symbols=${encodeURIComponent(wanted.join(','))}&period=${period}&points=${points}`
+  // The endpoint takes a limited number of symbols, so large funds need several requests.
+  const paths = Array.from({ length: Math.ceil(wanted.length / MAX_SYMBOLS) }, (_, i) =>
+    `/api/prices?symbols=${encodeURIComponent(wanted.slice(i * MAX_SYMBOLS, (i + 1) * MAX_SYMBOLS).join(','))}&period=${period}&points=${points}`,
+  )
 
   const prices = useQuery({
-    queryKey: [path],
+    queryKey: paths,
     enabled: symbols.length > 0 && points > 0,
     queryFn: async ({ signal }) => {
-      const response = await fetch(path, { signal })
-      const body = await response.json().catch(() => null)
-      if (!response.ok) throw new Error(body?.error?.message || `Request failed (${response.status})`)
-      return body as PriceSeries[]
+      const batches = await Promise.all(
+        paths.map(async (path) => {
+          const response = await fetch(path, { signal })
+          const body = await response.json().catch(() => null)
+          if (!response.ok) throw new Error(body?.error?.message || `Request failed (${response.status})`)
+          return body as PriceSeries[]
+        }),
+      )
+      return batches.flat()
     },
     staleTime: STALE[period],
     refetchInterval: period === '1d' ? 60_000 : false,
@@ -335,7 +344,10 @@ export function HorizonBoard({ groups, single = false }: { groups: BoardGroup[];
         Each strip is the % price change from the start of the period, in the stock’s own currency
         {benchmark === 'none' ? '' : ', minus the index change'}. Darker bands mean a larger move; green is up, red is down.
         {mixedIntraday ? ' These markets trade at different hours, so D, W and M use a separate time axis per row.' : ''} Prices from Yahoo
-        Finance (unofficial, may be delayed). <code>GET {path}</code>
+        Finance (unofficial, may be delayed).{' '}
+        {paths.map((path) => (
+          <code key={path}>GET {path} </code>
+        ))}
       </p>
     </section>
   )

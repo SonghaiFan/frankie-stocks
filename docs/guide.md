@@ -10,7 +10,7 @@ One read model (`src/lib/holdings.ts`) feeds the JSON API, the SVG charts and th
 
 ## Updating holdings
 
-`src/data/holdings.json` is a hand-controlled snapshot. For each fund it stores the report date, form, filing URL, net assets, total investments, other assets, every position with the industry heading printed above it, and each total return swap.
+`src/data/holdings.json` is a hand-controlled snapshot. For each fund it stores the report date, form, filing URL, net assets, total investments, other assets, every position with the industry heading printed above it, each total return swap, and any security sold short. Names are as filed. Lines that trade at a different price per unit from the issuer’s ordinary shares (an ADR held beside them, a preferred line) are listed in `SEPARATE_LINES` in `src/lib/holdings.ts` so they are not added together.
 
 1. Take the schedule of investments from a newer SEC filing for the fund.
 2. Replace that fund's record: whole-dollar values and share counts as filed, `sector` verbatim or `null`.

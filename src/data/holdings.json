@@ -1585,6 +1585,2266 @@
     }
    ],
    "swaps": []
+  },
+  {
+   "ticker": "DRAM",
+   "name": "Roundhill Memory ETF",
+   "reportDate": "2026-09-30",
+   "filing": {
+    "form": "N-PORT exhibit (NPORT-EX)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1976517/000089418926031428/memory.htm"
+   },
+   "issuerUrl": "https://www.roundhillinvestments.com/etf/dram/",
+   "netAssetsUsd": 25942505375,
+   "totalInvestmentsUsd": 24887724647,
+   "otherAssetsNetUsd": 1054780728,
+   "holdings": [
+    {
+     "name": "GigaDevice Semiconductor, Inc. - Class A",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 4605058,
+     "valueUsd": 243047398
+    },
+    {
+     "name": "Kioxia Holdings Corp.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 7308873,
+     "valueUsd": 841658809
+    },
+    {
+     "name": "Nanya Technology Corp.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 39421995,
+     "valueUsd": 642800402
+    },
+    {
+     "name": "Samsung Electronics Co. Ltd.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 24410287,
+     "valueUsd": 4842380539
+    },
+    {
+     "name": "Sandisk Corp.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 703422,
+     "valueUsd": 1223876904
+    },
+    {
+     "name": "Seagate Technology Holdings PLC",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 1337679,
+     "valueUsd": 1233794849
+    },
+    {
+     "name": "SK hynix, Inc. - ADR",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 850000,
+     "valueUsd": 156527500
+    },
+    {
+     "name": "SK hynix, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 3262056,
+     "valueUsd": 4280318771
+    },
+    {
+     "name": "Western Digital Corp.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 2071259,
+     "valueUsd": 941304365
+    },
+    {
+     "name": "Winbond Electronics Corp.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 52677080,
+     "valueUsd": 297068313
+    },
+    {
+     "name": "Samsung Electronics Co. Ltd., 0.00%",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 187520,
+     "valueUsd": 27043889
+    },
+    {
+     "name": "U.S. Treasury Bill 3.70% 10/15/2026",
+     "type": "treasury",
+     "sector": null,
+     "quantity": 1000000000,
+     "valueUsd": 998566943
+    },
+    {
+     "name": "U.S. Treasury Bill 3.77% 11/03/2026",
+     "type": "treasury",
+     "sector": null,
+     "quantity": 3000000000,
+     "valueUsd": 2989704913
+    },
+    {
+     "name": "U.S. Treasury Bill 3.78% 12/03/2026",
+     "type": "treasury",
+     "sector": null,
+     "quantity": 1000000000,
+     "valueUsd": 993444500
+    },
+    {
+     "name": "U.S. Treasury Bill 3.89% 01/05/2027",
+     "type": "treasury",
+     "sector": null,
+     "quantity": 1000000000,
+     "valueUsd": 989229070
+    },
+    {
+     "name": "First American Government Obligations Fund - Class X",
+     "type": "money_market",
+     "sector": null,
+     "quantity": 4026663733,
+     "valueUsd": 4026663733
+    },
+    {
+     "name": "Mount Vernon Liquid Assets Portfolio, LLC",
+     "type": "securities_lending",
+     "sector": null,
+     "quantity": 160293749,
+     "valueUsd": 160293749
+    }
+   ],
+   "swaps": [
+    {
+     "name": "CXMT Corp.",
+     "counterparty": "Goldman Sachs",
+     "maturity": "2027-05-24",
+     "financingRate": "OBFR + 3.50%",
+     "notional": 1312941887,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": 81343022
+    },
+    {
+     "name": "Micron Technology, Inc.",
+     "counterparty": "Goldman Sachs",
+     "maturity": "2027-05-24",
+     "financingRate": "OBFR",
+     "notional": 2564332208,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": 603264318
+    },
+    {
+     "name": "Micron Technology, Inc.",
+     "counterparty": "Nomura Securities International, Inc.",
+     "maturity": "2027-05-04",
+     "financingRate": "OBFR + 0.90%",
+     "notional": 4316151644,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": 850271320
+    },
+    {
+     "name": "Samsung Electronics Co. Ltd.",
+     "counterparty": "Goldman Sachs",
+     "maturity": "2027-05-24",
+     "financingRate": "OBFR + 3.50%",
+     "notional": 1564429384,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": -162158715
+    },
+    {
+     "name": "SK hynix, Inc.",
+     "counterparty": "Goldman Sachs",
+     "maturity": "2027-05-24",
+     "financingRate": "OBFR + 3.50%",
+     "notional": 1402091313,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": -241301645
+    }
+   ],
+   "shorts": [
+    {
+     "name": "Micron Technology, Inc.",
+     "quantity": 16610,
+     "valueUsd": 17691477
+    }
+   ]
+  },
+  {
+   "ticker": "NCLD",
+   "name": "Roundhill Neocloud ETF",
+   "reportDate": "2026-09-30",
+   "filing": {
+    "form": "N-PORT exhibit (NPORT-EX)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1976517/000089418926031439/neocloud.htm"
+   },
+   "issuerUrl": "https://www.roundhillinvestments.com/etf/ncld/",
+   "netAssetsUsd": 95749656,
+   "totalInvestmentsUsd": 119503294,
+   "otherAssetsNetUsd": -23753638,
+   "holdings": [
+    {
+     "name": "RUM Group, Inc.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 170861,
+     "valueUsd": 1291709
+    },
+    {
+     "name": "Galaxy Digital, Inc. - Class A",
+     "type": "equity",
+     "sector": "Financials",
+     "quantity": 185379,
+     "valueUsd": 4215518
+    },
+    {
+     "name": "Applied Digital Corp.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 129584,
+     "valueUsd": 3157962
+    },
+    {
+     "name": "Boost Run, Inc. - Class A",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 33401,
+     "valueUsd": 551117
+    },
+    {
+     "name": "Cipher Digital, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 180593,
+     "valueUsd": 2857884
+    },
+    {
+     "name": "Cleanspark, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 116415,
+     "valueUsd": 1499425
+    },
+    {
+     "name": "Core Scientific, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 153596,
+     "valueUsd": 2454464
+    },
+    {
+     "name": "CoreWeave, Inc. - Class A",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 92815,
+     "valueUsd": 8086043
+    },
+    {
+     "name": "Hut 8 Corp.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 58826,
+     "valueUsd": 5064919
+    },
+    {
+     "name": "IREN Ltd.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 184467,
+     "valueUsd": 7541011
+    },
+    {
+     "name": "Keel Infrastructure Corp.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 259331,
+     "valueUsd": 915439
+    },
+    {
+     "name": "Nebius Group NV",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 44558,
+     "valueUsd": 10510341
+    },
+    {
+     "name": "Riot Platforms, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 164702,
+     "valueUsd": 3318745
+    },
+    {
+     "name": "SharonAI Holdings, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 15624,
+     "valueUsd": 853070
+    },
+    {
+     "name": "Terawulf, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 227855,
+     "valueUsd": 3372254
+    },
+    {
+     "name": "Whitefiber, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 18088,
+     "valueUsd": 325765
+    },
+    {
+     "name": "U.S. Treasury Bill 3.70% 10/08/2026",
+     "type": "treasury",
+     "sector": null,
+     "quantity": 37600000,
+     "valueUsd": 37573090
+    },
+    {
+     "name": "Mount Vernon Liquid Assets Portfolio, LLC",
+     "type": "securities_lending",
+     "sector": null,
+     "quantity": 21319204,
+     "valueUsd": 21319204
+    },
+    {
+     "name": "First American Government Obligations Fund - Class X",
+     "type": "money_market",
+     "sector": null,
+     "quantity": 4595334,
+     "valueUsd": 4595334
+    }
+   ],
+   "swaps": [
+    {
+     "name": "CoreWeave, Inc.",
+     "counterparty": "Goldman Sachs",
+     "maturity": "2027-09-08",
+     "financingRate": "OBFR + 3.50%",
+     "notional": 8481568,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": -1193901
+    },
+    {
+     "name": "CoreWeave, Inc.",
+     "counterparty": "Nomura Securities International, Inc.",
+     "maturity": "2027-09-08",
+     "financingRate": "OBFR + 3.50%",
+     "notional": 8821771,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": -1057955
+    },
+    {
+     "name": "Nebius Group NV",
+     "counterparty": "Goldman Sachs",
+     "maturity": "2027-09-08",
+     "financingRate": "OBFR + 3.50%",
+     "notional": 10702111,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": -509154
+    },
+    {
+     "name": "Nebius Group NV",
+     "counterparty": "Nomura Securities International, Inc.",
+     "maturity": "2027-09-08",
+     "financingRate": "OBFR + 3.50%",
+     "notional": 11781970,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": 353840
+    }
+   ]
+  },
+  {
+   "ticker": "LYTE",
+   "name": "Roundhill Photonics & Optics ETF",
+   "reportDate": "2026-09-30",
+   "filing": {
+    "form": "N-PORT exhibit (NPORT-EX)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1976517/000089418926031448/photonics.htm"
+   },
+   "issuerUrl": "https://www.roundhillinvestments.com/etf/lyte/",
+   "netAssetsUsd": 233321898,
+   "totalInvestmentsUsd": 221217168,
+   "otherAssetsNetUsd": 12104730,
+   "holdings": [
+    {
+     "name": "Applied Optoelectronics, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 46700,
+     "valueUsd": 4635442
+    },
+    {
+     "name": "AXT, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 31342,
+     "valueUsd": 2426184
+    },
+    {
+     "name": "Ciena Corp.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 73343,
+     "valueUsd": 25803534
+    },
+    {
+     "name": "Coherent Corp.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 100996,
+     "valueUsd": 29067659
+    },
+    {
+     "name": "Eoptolink Technology, Inc. Ltd. - Class A",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 172170,
+     "valueUsd": 9988089
+    },
+    {
+     "name": "Fabrinet",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 20001,
+     "valueUsd": 8485824
+    },
+    {
+     "name": "FOCI Fiber Optic Communications, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 62686,
+     "valueUsd": 1278161
+    },
+    {
+     "name": "LandMark Optoelectronics Corp.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 55613,
+     "valueUsd": 4708746
+    },
+    {
+     "name": "Lumentum Holdings, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 40044,
+     "valueUsd": 38893135
+    },
+    {
+     "name": "Suzhou TFC Optical Communication Co. Ltd. - Class A",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 157009,
+     "valueUsd": 6106010
+    },
+    {
+     "name": "T&S Communications Co. Ltd. - Class A",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 113200,
+     "valueUsd": 3584875
+    },
+    {
+     "name": "Zhongji Innolight Co. Ltd. - Class A",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 98544,
+     "valueUsd": 11881008
+    },
+    {
+     "name": "U.S. Treasury Bill 3.68% 10/08/2026",
+     "type": "treasury",
+     "sector": null,
+     "quantity": 71500000,
+     "valueUsd": 71449089
+    },
+    {
+     "name": "First American Government Obligations Fund - Class X",
+     "type": "money_market",
+     "sector": null,
+     "quantity": 2032162,
+     "valueUsd": 2032162
+    },
+    {
+     "name": "Mount Vernon Liquid Assets Portfolio, LLC",
+     "type": "securities_lending",
+     "sector": null,
+     "quantity": 877250,
+     "valueUsd": 877250
+    }
+   ],
+   "swaps": [
+    {
+     "name": "Accelink Technologies Co. Ltd.",
+     "counterparty": "Goldman Sachs",
+     "maturity": "2027-09-08",
+     "financingRate": "OBFR + 3.50%",
+     "notional": 9925405,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": -1035449
+    },
+    {
+     "name": "Eoptolink Technology, Inc. Ltd.",
+     "counterparty": "Goldman Sachs",
+     "maturity": "2027-09-08",
+     "financingRate": "OBFR + 3.50%",
+     "notional": 22781799,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": -1512759
+    },
+    {
+     "name": "Suzhou TFC Optical Communication Co. Ltd.",
+     "counterparty": "Goldman Sachs",
+     "maturity": "2027-09-08",
+     "financingRate": "OBFR + 3.50%",
+     "notional": 15648806,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": 1469726
+    },
+    {
+     "name": "Yuanjie Semiconductor Technology Co. Ltd.",
+     "counterparty": "Goldman Sachs",
+     "maturity": "2027-09-08",
+     "financingRate": "OBFR + 3.50%",
+     "notional": 15648174,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": 1505327
+    },
+    {
+     "name": "Zhongji Innolight Co. Ltd.",
+     "counterparty": "Goldman Sachs",
+     "maturity": "2027-09-08",
+     "financingRate": "OBFR + 3.50%",
+     "notional": 20364721,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": -2310078
+    }
+   ]
+  },
+  {
+   "ticker": "MARS",
+   "name": "Roundhill Space & Technology ETF",
+   "reportDate": "2026-09-30",
+   "filing": {
+    "form": "N-PORT exhibit (NPORT-EX)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1976517/000089418926031442/space.htm"
+   },
+   "issuerUrl": "https://www.roundhillinvestments.com/etf/mars/",
+   "netAssetsUsd": 45817656,
+   "totalInvestmentsUsd": 60099550,
+   "otherAssetsNetUsd": -14281894,
+   "holdings": [
+    {
+     "name": "AST SpaceMobile, Inc.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 54658,
+     "valueUsd": 3217170
+    },
+    {
+     "name": "Eutelsat Communications SACA",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 541913,
+     "valueUsd": 973769
+    },
+    {
+     "name": "Globalstar, Inc.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 28031,
+     "valueUsd": 2323490
+    },
+    {
+     "name": "Iridium Communications, Inc.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 33036,
+     "valueUsd": 1582424
+    },
+    {
+     "name": "SES SA",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 189985,
+     "valueUsd": 932661
+    },
+    {
+     "name": "SKY Perfect JSAT Corp.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 104500,
+     "valueUsd": 1331397
+    },
+    {
+     "name": "Space Exploration Technologies Corp. - Class A",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 74107,
+     "valueUsd": 11179782
+    },
+    {
+     "name": "Telesat Corp.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 21900,
+     "valueUsd": 1011742
+    },
+    {
+     "name": "Seraphim Space Investment Trust PLC",
+     "type": "equity",
+     "sector": "Financials",
+     "quantity": 237802,
+     "valueUsd": 602750
+    },
+    {
+     "name": "Astroscale Holdings, Inc.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 100200,
+     "valueUsd": 804737
+    },
+    {
+     "name": "Avio SpA",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 26584,
+     "valueUsd": 886536
+    },
+    {
+     "name": "BlackSky Technology, Inc.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 28804,
+     "valueUsd": 613813
+    },
+    {
+     "name": "Firefly Aerospace, Inc.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 61873,
+     "valueUsd": 1432360
+    },
+    {
+     "name": "Intuitive Machines, Inc.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 85859,
+     "valueUsd": 1222632
+    },
+    {
+     "name": "MDA Space Ltd.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 50506,
+     "valueUsd": 1496493
+    },
+    {
+     "name": "OHB SE",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 7282,
+     "valueUsd": 1472281
+    },
+    {
+     "name": "Planet Labs PBC",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 101425,
+     "valueUsd": 1662356
+    },
+    {
+     "name": "QPS Holdings, Inc.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 50400,
+     "valueUsd": 538849
+    },
+    {
+     "name": "Redwire Corp.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 99326,
+     "valueUsd": 1036963
+    },
+    {
+     "name": "Rocket Lab Corp.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 66146,
+     "valueUsd": 4609053
+    },
+    {
+     "name": "Satellogic, Inc.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 111328,
+     "valueUsd": 615644
+    },
+    {
+     "name": "Satrec Initiative Co. Ltd.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 9759,
+     "valueUsd": 543649
+    },
+    {
+     "name": "Spire Global, Inc.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 39731,
+     "valueUsd": 444193
+    },
+    {
+     "name": "Synspective, Inc.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 86300,
+     "valueUsd": 769991
+    },
+    {
+     "name": "Voyager Technologies, Inc. - Class A",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 27507,
+     "valueUsd": 832087
+    },
+    {
+     "name": "York Space Systems, Inc.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 83386,
+     "valueUsd": 721289
+    },
+    {
+     "name": "Gilat Satellite Networks Ltd.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 61179,
+     "valueUsd": 603837
+    },
+    {
+     "name": "Viasat, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 30523,
+     "valueUsd": 2148209
+    },
+    {
+     "name": "Mount Vernon Liquid Assets Portfolio, LLC",
+     "type": "securities_lending",
+     "sector": null,
+     "quantity": 14271473,
+     "valueUsd": 14271473
+    },
+    {
+     "name": "First American Government Obligations Fund - Class X",
+     "type": "money_market",
+     "sector": null,
+     "quantity": 217920,
+     "valueUsd": 217920
+    }
+   ],
+   "swaps": []
+  },
+  {
+   "ticker": "CABZ",
+   "name": "Roundhill Robotaxi, Autonomous Vehicles & Technology ETF",
+   "reportDate": "2026-09-30",
+   "filing": {
+    "form": "N-PORT exhibit (NPORT-EX)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1976517/000089418926031418/robotaxi.htm"
+   },
+   "issuerUrl": "https://www.roundhillinvestments.com/etf/cabz/",
+   "netAssetsUsd": 3158488,
+   "totalInvestmentsUsd": 3924086,
+   "otherAssetsNetUsd": -765598,
+   "holdings": [
+    {
+     "name": "Alphabet, Inc. - Class A",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 568,
+     "valueUsd": 195438
+    },
+    {
+     "name": "Baidu, Inc. - ADR",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 1908,
+     "valueUsd": 165748
+    },
+    {
+     "name": "Amazon.com, Inc.",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 532,
+     "valueUsd": 132548
+    },
+    {
+     "name": "Aptiv PLC",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 2077,
+     "valueUsd": 89353
+    },
+    {
+     "name": "BYD Co. Ltd. - Class H",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 11000,
+     "valueUsd": 105980
+    },
+    {
+     "name": "General Motors Co.",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 941,
+     "valueUsd": 72457
+    },
+    {
+     "name": "Hesai Group - ADR",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 8052,
+     "valueUsd": 128429
+    },
+    {
+     "name": "Kodiak AI, Inc.",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 8785,
+     "valueUsd": 16867
+    },
+    {
+     "name": "Mobileye Global, Inc. - Class A",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 17303,
+     "valueUsd": 127869
+    },
+    {
+     "name": "Seyond Holdings Ltd.",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 222500,
+     "valueUsd": 47071
+    },
+    {
+     "name": "Tesla, Inc.",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 751,
+     "valueUsd": 266462
+    },
+    {
+     "name": "WeRide, Inc. - ADR",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 30041,
+     "valueUsd": 159518
+    },
+    {
+     "name": "XPeng, Inc. - ADR",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 12056,
+     "valueUsd": 115255
+    },
+    {
+     "name": "Grab Holdings Ltd. - Class A",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 22335,
+     "valueUsd": 69462
+    },
+    {
+     "name": "Lyft, Inc. - Class A",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 2964,
+     "valueUsd": 44489
+    },
+    {
+     "name": "Uber Technologies, Inc.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 2515,
+     "valueUsd": 172303
+    },
+    {
+     "name": "Aeva Technologies, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 8146,
+     "valueUsd": 114370
+    },
+    {
+     "name": "Allegro MicroSystems, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 2550,
+     "valueUsd": 92692
+    },
+    {
+     "name": "Ambarella, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 1011,
+     "valueUsd": 70275
+    },
+    {
+     "name": "Aurora Innovation, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 19740,
+     "valueUsd": 109360
+    },
+    {
+     "name": "Horizon Robotics",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 209400,
+     "valueUsd": 111548
+    },
+    {
+     "name": "indie Semiconductor, Inc. - Class A",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 16228,
+     "valueUsd": 47467
+    },
+    {
+     "name": "Lumentum Holdings, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 38,
+     "valueUsd": 36908
+    },
+    {
+     "name": "NVIDIA Corp.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 621,
+     "valueUsd": 141824
+    },
+    {
+     "name": "ON Semiconductor Corp.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 744,
+     "valueUsd": 57191
+    },
+    {
+     "name": "Ouster, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 3564,
+     "valueUsd": 143772
+    },
+    {
+     "name": "Pony AI, Inc. - ADR",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 22806,
+     "valueUsd": 149151
+    },
+    {
+     "name": "QUALCOMM, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 129,
+     "valueUsd": 23741
+    },
+    {
+     "name": "RoboSense Technology Co. Ltd.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 64000,
+     "valueUsd": 136046
+    },
+    {
+     "name": "Mount Vernon Liquid Assets Portfolio, LLC",
+     "type": "securities_lending",
+     "sector": null,
+     "quantity": 764650,
+     "valueUsd": 764650
+    },
+    {
+     "name": "First American Government Obligations Fund - Class X",
+     "type": "money_market",
+     "sector": null,
+     "quantity": 15842,
+     "valueUsd": 15842
+    }
+   ],
+   "swaps": []
+  },
+  {
+   "ticker": "MEME",
+   "name": "Roundhill Meme Stock ETF",
+   "reportDate": "2026-09-30",
+   "filing": {
+    "form": "N-PORT exhibit (NPORT-EX)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1976517/000089418926031403/meme.htm"
+   },
+   "issuerUrl": "https://www.roundhillinvestments.com/etf/meme/",
+   "netAssetsUsd": 15347538,
+   "totalInvestmentsUsd": 15355502,
+   "otherAssetsNetUsd": -7964,
+   "holdings": [
+    {
+     "name": "AST SpaceMobile, Inc.",
+     "type": "equity",
+     "sector": "Communication Services",
+     "quantity": 13135,
+     "valueUsd": 773126
+    },
+    {
+     "name": "Moderna, Inc.",
+     "type": "equity",
+     "sector": "Health Care",
+     "quantity": 8052,
+     "valueUsd": 1550574
+    },
+    {
+     "name": "Bloom Energy Corp. - Class A",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 5186,
+     "valueUsd": 1436418
+    },
+    {
+     "name": "Applied Optoelectronics, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 16148,
+     "valueUsd": 1602851
+    },
+    {
+     "name": "Astera Labs, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 1687,
+     "valueUsd": 600521
+    },
+    {
+     "name": "AXT, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 10333,
+     "valueUsd": 799878
+    },
+    {
+     "name": "BitMine Immersion Technologies, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 22391,
+     "valueUsd": 591794
+    },
+    {
+     "name": "Circle Internet Group, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 6656,
+     "valueUsd": 546924
+    },
+    {
+     "name": "Coherent Corp.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 2578,
+     "valueUsd": 741974
+    },
+    {
+     "name": "CoreWeave, Inc. - Class A",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 9038,
+     "valueUsd": 787391
+    },
+    {
+     "name": "Credo Technology Group Holding Ltd.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 2720,
+     "valueUsd": 529829
+    },
+    {
+     "name": "IonQ, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 12440,
+     "valueUsd": 545618
+    },
+    {
+     "name": "IREN Ltd.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 15206,
+     "valueUsd": 621621
+    },
+    {
+     "name": "Lumentum Holdings, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 820,
+     "valueUsd": 796433
+    },
+    {
+     "name": "MARA Holdings, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 53451,
+     "valueUsd": 605600
+    },
+    {
+     "name": "Nebius Group NV",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 2859,
+     "valueUsd": 674381
+    },
+    {
+     "name": "Sandisk Corp.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 425,
+     "valueUsd": 739453
+    },
+    {
+     "name": "Semtech Corp.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 3423,
+     "valueUsd": 610492
+    },
+    {
+     "name": "Super Micro Computer, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 18361,
+     "valueUsd": 754086
+    },
+    {
+     "name": "First American Government Obligations Fund - Class X",
+     "type": "money_market",
+     "sector": null,
+     "quantity": 46538,
+     "valueUsd": 46538
+    }
+   ],
+   "swaps": []
+  },
+  {
+   "ticker": "LOHA",
+   "name": "Roundhill HALO ETF",
+   "reportDate": "2026-09-30",
+   "filing": {
+    "form": "N-PORT exhibit (NPORT-EX)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1976517/000089418926031404/halo.htm"
+   },
+   "issuerUrl": "https://www.roundhillinvestments.com/etf/loha/",
+   "netAssetsUsd": 46807460,
+   "totalInvestmentsUsd": 50615089,
+   "otherAssetsNetUsd": -3807629,
+   "holdings": [
+    {
+     "name": "Autoliv, Inc.",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 4038,
+     "valueUsd": 451812
+    },
+    {
+     "name": "Brinker International, Inc.",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 2290,
+     "valueUsd": 443184
+    },
+    {
+     "name": "Carnival Corp. Ltd.",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 21327,
+     "valueUsd": 523364
+    },
+    {
+     "name": "Champion Homes, Inc.",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 5410,
+     "valueUsd": 463637
+    },
+    {
+     "name": "Darden Restaurants, Inc.",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 2376,
+     "valueUsd": 459162
+    },
+    {
+     "name": "Domino's Pizza, Inc.",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 1624,
+     "valueUsd": 486567
+    },
+    {
+     "name": "Home Depot, Inc.",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 1618,
+     "valueUsd": 460305
+    },
+    {
+     "name": "Lowe's Cos., Inc.",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 2507,
+     "valueUsd": 462015
+    },
+    {
+     "name": "McDonald's Corp.",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 2006,
+     "valueUsd": 463266
+    },
+    {
+     "name": "O'Reilly Automotive, Inc.",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 5510,
+     "valueUsd": 470609
+    },
+    {
+     "name": "Royal Caribbean Cruises Ltd.",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 1955,
+     "valueUsd": 519756
+    },
+    {
+     "name": "TJX Cos., Inc.",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 3649,
+     "valueUsd": 482799
+    },
+    {
+     "name": "Tractor Supply Co.",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 14705,
+     "valueUsd": 460119
+    },
+    {
+     "name": "Yum! Brands, Inc.",
+     "type": "equity",
+     "sector": "Consumer Discretionary",
+     "quantity": 3423,
+     "valueUsd": 466692
+    },
+    {
+     "name": "Brown-Forman Corp. - Class B",
+     "type": "equity",
+     "sector": "Consumer Staples",
+     "quantity": 18140,
+     "valueUsd": 475268
+    },
+    {
+     "name": "Casey's General Stores, Inc.",
+     "type": "equity",
+     "sector": "Consumer Staples",
+     "quantity": 793,
+     "valueUsd": 482509
+    },
+    {
+     "name": "Church & Dwight Co., Inc.",
+     "type": "equity",
+     "sector": "Consumer Staples",
+     "quantity": 4924,
+     "valueUsd": 463939
+    },
+    {
+     "name": "Coca-Cola Consolidated, Inc.",
+     "type": "equity",
+     "sector": "Consumer Staples",
+     "quantity": 2494,
+     "valueUsd": 472039
+    },
+    {
+     "name": "Colgate-Palmolive Co.",
+     "type": "equity",
+     "sector": "Consumer Staples",
+     "quantity": 5514,
+     "valueUsd": 470454
+    },
+    {
+     "name": "Constellation Brands, Inc. - Class A",
+     "type": "equity",
+     "sector": "Consumer Staples",
+     "quantity": 4176,
+     "valueUsd": 472138
+    },
+    {
+     "name": "Darling Ingredients, Inc.",
+     "type": "equity",
+     "sector": "Consumer Staples",
+     "quantity": 7742,
+     "valueUsd": 470017
+    },
+    {
+     "name": "Dollar General Corp.",
+     "type": "equity",
+     "sector": "Consumer Staples",
+     "quantity": 3801,
+     "valueUsd": 454524
+    },
+    {
+     "name": "Hershey Co.",
+     "type": "equity",
+     "sector": "Consumer Staples",
+     "quantity": 2852,
+     "valueUsd": 449504
+    },
+    {
+     "name": "Kimberly-Clark Corp.",
+     "type": "equity",
+     "sector": "Consumer Staples",
+     "quantity": 4821,
+     "valueUsd": 469710
+    },
+    {
+     "name": "Kroger Co.",
+     "type": "equity",
+     "sector": "Consumer Staples",
+     "quantity": 8079,
+     "valueUsd": 473591
+    },
+    {
+     "name": "Lamb Weston Holdings, Inc.",
+     "type": "equity",
+     "sector": "Consumer Staples",
+     "quantity": 10889,
+     "valueUsd": 453962
+    },
+    {
+     "name": "PepsiCo, Inc.",
+     "type": "equity",
+     "sector": "Consumer Staples",
+     "quantity": 3689,
+     "valueUsd": 467470
+    },
+    {
+     "name": "Philip Morris International, Inc.",
+     "type": "equity",
+     "sector": "Consumer Staples",
+     "quantity": 2491,
+     "valueUsd": 475333
+    },
+    {
+     "name": "Procter & Gamble Co.",
+     "type": "equity",
+     "sector": "Consumer Staples",
+     "quantity": 3245,
+     "valueUsd": 471434
+    },
+    {
+     "name": "Canadian Natural Resources Ltd.",
+     "type": "equity",
+     "sector": "Energy",
+     "quantity": 10009,
+     "valueUsd": 471124
+    },
+    {
+     "name": "Cenovus Energy, Inc.",
+     "type": "equity",
+     "sector": "Energy",
+     "quantity": 15342,
+     "valueUsd": 476829
+    },
+    {
+     "name": "Chevron Corp.",
+     "type": "equity",
+     "sector": "Energy",
+     "quantity": 2321,
+     "valueUsd": 473972
+    },
+    {
+     "name": "ConocoPhillips",
+     "type": "equity",
+     "sector": "Energy",
+     "quantity": 3728,
+     "valueUsd": 466559
+    },
+    {
+     "name": "EQT Corp.",
+     "type": "equity",
+     "sector": "Energy",
+     "quantity": 9339,
+     "valueUsd": 453502
+    },
+    {
+     "name": "ExxonMobil Holdings Corp.",
+     "type": "equity",
+     "sector": "Energy",
+     "quantity": 2955,
+     "valueUsd": 480926
+    },
+    {
+     "name": "Occidental Petroleum Corp.",
+     "type": "equity",
+     "sector": "Energy",
+     "quantity": 8346,
+     "valueUsd": 461701
+    },
+    {
+     "name": "Suncor Energy, Inc.",
+     "type": "equity",
+     "sector": "Energy",
+     "quantity": 6959,
+     "valueUsd": 472307
+    },
+    {
+     "name": "TechnipFMC PLC",
+     "type": "equity",
+     "sector": "Energy",
+     "quantity": 6684,
+     "valueUsd": 453977
+    },
+    {
+     "name": "Tidewater, Inc.",
+     "type": "equity",
+     "sector": "Energy",
+     "quantity": 5600,
+     "valueUsd": 454160
+    },
+    {
+     "name": "Valaris Ltd.",
+     "type": "equity",
+     "sector": "Energy",
+     "quantity": 5859,
+     "valueUsd": 460049
+    },
+    {
+     "name": "Abbott Laboratories",
+     "type": "equity",
+     "sector": "Health Care",
+     "quantity": 4685,
+     "valueUsd": 463019
+    },
+    {
+     "name": "HCA Healthcare, Inc.",
+     "type": "equity",
+     "sector": "Health Care",
+     "quantity": 1089,
+     "valueUsd": 464720
+    },
+    {
+     "name": "A O Smith Corp.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 8091,
+     "valueUsd": 456090
+    },
+    {
+     "name": "Advanced Drainage Systems, Inc.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 3564,
+     "valueUsd": 451594
+    },
+    {
+     "name": "Allison Transmission Holdings, Inc.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 4168,
+     "valueUsd": 472068
+    },
+    {
+     "name": "Armstrong World Industries, Inc.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 2915,
+     "valueUsd": 472026
+    },
+    {
+     "name": "Atmus Filtration Technologies, Inc.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 10614,
+     "valueUsd": 460860
+    },
+    {
+     "name": "AZZ, Inc.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 3459,
+     "valueUsd": 464855
+    },
+    {
+     "name": "Canadian National Railway Co.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 3924,
+     "valueUsd": 466564
+    },
+    {
+     "name": "Carlisle Cos., Inc.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 1454,
+     "valueUsd": 468435
+    },
+    {
+     "name": "CSX Corp.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 10144,
+     "valueUsd": 471797
+    },
+    {
+     "name": "Cummins, Inc.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 904,
+     "valueUsd": 466979
+    },
+    {
+     "name": "Donaldson Co., Inc.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 5429,
+     "valueUsd": 472540
+    },
+    {
+     "name": "Ferguson Enterprises, Inc.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 2130,
+     "valueUsd": 474181
+    },
+    {
+     "name": "Granite Construction, Inc.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 4123,
+     "valueUsd": 477897
+    },
+    {
+     "name": "Illinois Tool Works, Inc.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 1730,
+     "valueUsd": 445094
+    },
+    {
+     "name": "ITT, Inc.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 2301,
+     "valueUsd": 464388
+    },
+    {
+     "name": "Kirby Corp.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 3682,
+     "valueUsd": 483263
+    },
+    {
+     "name": "Lennox International, Inc.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 1270,
+     "valueUsd": 450875
+    },
+    {
+     "name": "Masco Corp.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 6892,
+     "valueUsd": 464521
+    },
+    {
+     "name": "Matson, Inc.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 2112,
+     "valueUsd": 463880
+    },
+    {
+     "name": "Nordson Corp.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 1457,
+     "valueUsd": 477677
+    },
+    {
+     "name": "Old Dominion Freight Line, Inc.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 2738,
+     "valueUsd": 475974
+    },
+    {
+     "name": "Otis Worldwide Corp.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 7196,
+     "valueUsd": 462847
+    },
+    {
+     "name": "Owens Corning",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 3830,
+     "valueUsd": 447114
+    },
+    {
+     "name": "Parker-Hannifin Corp.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 485,
+     "valueUsd": 463379
+    },
+    {
+     "name": "Republic Services, Inc.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 2237,
+     "valueUsd": 469479
+    },
+    {
+     "name": "Rush Enterprises, Inc. - Class A",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 9893,
+     "valueUsd": 453198
+    },
+    {
+     "name": "Ryder System, Inc.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 2014,
+     "valueUsd": 458910
+    },
+    {
+     "name": "Saia, Inc.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 1464,
+     "valueUsd": 488595
+    },
+    {
+     "name": "Simpson Manufacturing Co., Inc.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 2688,
+     "valueUsd": 459325
+    },
+    {
+     "name": "SkyWest, Inc.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 4639,
+     "valueUsd": 449612
+    },
+    {
+     "name": "Sunbelt Rentals Holdings, Inc.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 6322,
+     "valueUsd": 462834
+    },
+    {
+     "name": "Toro Co.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 4885,
+     "valueUsd": 471012
+    },
+    {
+     "name": "UFP Industries, Inc.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 5970,
+     "valueUsd": 461003
+    },
+    {
+     "name": "Union Pacific Corp.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 1733,
+     "valueUsd": 471601
+    },
+    {
+     "name": "United Parcel Service, Inc. - Class B",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 5050,
+     "valueUsd": 471872
+    },
+    {
+     "name": "Waste Management, Inc.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 2294,
+     "valueUsd": 467793
+    },
+    {
+     "name": "Watsco, Inc.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 1496,
+     "valueUsd": 452824
+    },
+    {
+     "name": "Watts Water Technologies, Inc. - Class A",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 1326,
+     "valueUsd": 469643
+    },
+    {
+     "name": "WW Grainger, Inc.",
+     "type": "equity",
+     "sector": "Industrials",
+     "quantity": 382,
+     "valueUsd": 475880
+    },
+    {
+     "name": "Amkor Technology, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 8852,
+     "valueUsd": 463668
+    },
+    {
+     "name": "Littelfuse, Inc.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 1106,
+     "valueUsd": 468656
+    },
+    {
+     "name": "Agnico Eagle Mines Ltd.",
+     "type": "equity",
+     "sector": "Materials",
+     "quantity": 2440,
+     "valueUsd": 447179
+    },
+    {
+     "name": "CF Industries Holdings, Inc.",
+     "type": "equity",
+     "sector": "Materials",
+     "quantity": 4138,
+     "valueUsd": 476698
+    },
+    {
+     "name": "Crown Holdings, Inc.",
+     "type": "equity",
+     "sector": "Materials",
+     "quantity": 4391,
+     "valueUsd": 462855
+    },
+    {
+     "name": "Eagle Materials, Inc.",
+     "type": "equity",
+     "sector": "Materials",
+     "quantity": 2659,
+     "valueUsd": 454742
+    },
+    {
+     "name": "Ecolab, Inc.",
+     "type": "equity",
+     "sector": "Materials",
+     "quantity": 1698,
+     "valueUsd": 466237
+    },
+    {
+     "name": "Hecla Mining Co.",
+     "type": "equity",
+     "sector": "Materials",
+     "quantity": 26087,
+     "valueUsd": 444262
+    },
+    {
+     "name": "Hudbay Minerals, Inc.",
+     "type": "equity",
+     "sector": "Materials",
+     "quantity": 17819,
+     "valueUsd": 475411
+    },
+    {
+     "name": "Linde PLC",
+     "type": "equity",
+     "sector": "Materials",
+     "quantity": 1010,
+     "valueUsd": 479396
+    },
+    {
+     "name": "Newmont Corp.",
+     "type": "equity",
+     "sector": "Materials",
+     "quantity": 3908,
+     "valueUsd": 450749
+    },
+    {
+     "name": "Packaging Corp. of America",
+     "type": "equity",
+     "sector": "Materials",
+     "quantity": 2001,
+     "valueUsd": 458749
+    },
+    {
+     "name": "Sherwin-Williams Co.",
+     "type": "equity",
+     "sector": "Materials",
+     "quantity": 1442,
+     "valueUsd": 466155
+    },
+    {
+     "name": "Southern Copper Corp.",
+     "type": "equity",
+     "sector": "Materials",
+     "quantity": 2327,
+     "valueUsd": 471568
+    },
+    {
+     "name": "Vulcan Materials Co.",
+     "type": "equity",
+     "sector": "Materials",
+     "quantity": 1937,
+     "valueUsd": 473848
+    },
+    {
+     "name": "National Fuel Gas Co.",
+     "type": "equity",
+     "sector": "Utilities",
+     "quantity": 6007,
+     "valueUsd": 455691
+    },
+    {
+     "name": "Lamar Advertising Co. - Class A",
+     "type": "equity",
+     "sector": "Real Estate",
+     "quantity": 3296,
+     "valueUsd": 474987
+    },
+    {
+     "name": "Public Storage",
+     "type": "equity",
+     "sector": "Real Estate",
+     "quantity": 1648,
+     "valueUsd": 466120
+    },
+    {
+     "name": "Simon Property Group, Inc.",
+     "type": "equity",
+     "sector": "Real Estate",
+     "quantity": 2317,
+     "valueUsd": 465161
+    },
+    {
+     "name": "Mount Vernon Liquid Assets Portfolio, LLC",
+     "type": "securities_lending",
+     "sector": null,
+     "quantity": 3681388,
+     "valueUsd": 3681388
+    },
+    {
+     "name": "First American Government Obligations Fund - Class X",
+     "type": "money_market",
+     "sector": null,
+     "quantity": 265066,
+     "valueUsd": 265066
+    }
+   ],
+   "swaps": []
+  },
+  {
+   "ticker": "OZEM",
+   "name": "Roundhill GLP-1 & Weight Loss ETF",
+   "reportDate": "2026-09-30",
+   "filing": {
+    "form": "N-PORT exhibit (NPORT-EX)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1976517/000089418926031411/glp.htm"
+   },
+   "issuerUrl": "https://www.roundhillinvestments.com/etf/ozem/",
+   "netAssetsUsd": 57755118,
+   "totalInvestmentsUsd": 70199786,
+   "otherAssetsNetUsd": -12444668,
+   "holdings": [
+    {
+     "name": "Amgen, Inc.",
+     "type": "equity",
+     "sector": "Health Care",
+     "quantity": 5971,
+     "valueUsd": 2516836
+    },
+    {
+     "name": "Ascletis Pharma, Inc.",
+     "type": "equity",
+     "sector": "Health Care",
+     "quantity": 2375000,
+     "valueUsd": 2531860
+    },
+    {
+     "name": "AstraZeneca PLC",
+     "type": "equity",
+     "sector": "Health Care",
+     "quantity": 13509,
+     "valueUsd": 2181298
+    },
+    {
+     "name": "Chugai Pharmaceutical Co. Ltd.",
+     "type": "equity",
+     "sector": "Health Care",
+     "quantity": 67500,
+     "valueUsd": 2674054
+    },
+    {
+     "name": "CSPC Pharmaceutical Group Ltd.",
+     "type": "equity",
+     "sector": "Health Care",
+     "quantity": 2930000,
+     "valueUsd": 3760168
+    },
+    {
+     "name": "Eli Lilly & Co.",
+     "type": "equity",
+     "sector": "Health Care",
+     "quantity": 6323,
+     "valueUsd": 7316217
+    },
+    {
+     "name": "Gilead Sciences, Inc.",
+     "type": "equity",
+     "sector": "Health Care",
+     "quantity": 7109,
+     "valueUsd": 1059597
+    },
+    {
+     "name": "Gubra AS",
+     "type": "equity",
+     "sector": "Health Care",
+     "quantity": 27392,
+     "valueUsd": 1331840
+    },
+    {
+     "name": "Hanmi Pharm Co. Ltd.",
+     "type": "equity",
+     "sector": "Health Care",
+     "quantity": 6768,
+     "valueUsd": 2495184
+    },
+    {
+     "name": "Hansoh Pharmaceutical Group Co. Ltd.",
+     "type": "equity",
+     "sector": "Health Care",
+     "quantity": 364000,
+     "valueUsd": 1637519
+    },
+    {
+     "name": "Innovent Biologics, Inc.",
+     "type": "equity",
+     "sector": "Health Care",
+     "quantity": 114000,
+     "valueUsd": 1424501
+    },
+    {
+     "name": "Jiangsu Hengrui Pharmaceuticals Co. Ltd. - Class H",
+     "type": "equity",
+     "sector": "Health Care",
+     "quantity": 261600,
+     "valueUsd": 1673600
+    },
+    {
+     "name": "Kailera Therapeutics, Inc.",
+     "type": "equity",
+     "sector": "Health Care",
+     "quantity": 260799,
+     "valueUsd": 2978325
+    },
+    {
+     "name": "MBX Biosciences, Inc.",
+     "type": "equity",
+     "sector": "Health Care",
+     "quantity": 20530,
+     "valueUsd": 1203469
+    },
+    {
+     "name": "Novo Nordisk AS - ADR",
+     "type": "equity",
+     "sector": "Health Care",
+     "quantity": 168720,
+     "valueUsd": 6396175
+    },
+    {
+     "name": "Pfizer, Inc.",
+     "type": "equity",
+     "sector": "Health Care",
+     "quantity": 155443,
+     "valueUsd": 4433235
+    },
+    {
+     "name": "Rhythm Pharmaceuticals, Inc.",
+     "type": "equity",
+     "sector": "Health Care",
+     "quantity": 8890,
+     "valueUsd": 846461
+    },
+    {
+     "name": "Roche Holding AG",
+     "type": "equity",
+     "sector": "Health Care",
+     "quantity": 4286,
+     "valueUsd": 1792015
+    },
+    {
+     "name": "Shionogi & Co. Ltd.",
+     "type": "equity",
+     "sector": "Health Care",
+     "quantity": 41800,
+     "valueUsd": 763591
+    },
+    {
+     "name": "Structure Therapeutics, Inc. - ADR",
+     "type": "equity",
+     "sector": "Health Care",
+     "quantity": 45508,
+     "valueUsd": 1423035
+    },
+    {
+     "name": "United Laboratories International Holdings Ltd.",
+     "type": "equity",
+     "sector": "Health Care",
+     "quantity": 1644000,
+     "valueUsd": 1670870
+    },
+    {
+     "name": "Viking Therapeutics, Inc.",
+     "type": "equity",
+     "sector": "Health Care",
+     "quantity": 96697,
+     "valueUsd": 3152322
+    },
+    {
+     "name": "Wave Life Sciences, Inc.",
+     "type": "equity",
+     "sector": "Health Care",
+     "quantity": 44641,
+     "valueUsd": 165172
+    },
+    {
+     "name": "Zealand Pharma AS",
+     "type": "equity",
+     "sector": "Health Care",
+     "quantity": 55165,
+     "valueUsd": 2272331
+    },
+    {
+     "name": "Mount Vernon Liquid Assets Portfolio, LLC",
+     "type": "securities_lending",
+     "sector": null,
+     "quantity": 12286842,
+     "valueUsd": 12286842
+    },
+    {
+     "name": "First American Government Obligations Fund - Class X",
+     "type": "money_market",
+     "sector": null,
+     "quantity": 213269,
+     "valueUsd": 213269
+    }
+   ],
+   "swaps": []
+  },
+  {
+   "ticker": "UX",
+   "name": "Roundhill Uranium ETF",
+   "reportDate": "2026-09-30",
+   "filing": {
+    "form": "N-PORT exhibit (NPORT-EX)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1976517/000089418926031416/uranium2.htm"
+   },
+   "issuerUrl": "https://www.roundhillinvestments.com/etf/ux/",
+   "netAssetsUsd": 4458025,
+   "totalInvestmentsUsd": 4746636,
+   "otherAssetsNetUsd": -288611,
+   "holdings": [
+    {
+     "name": "Sprott Physical Uranium Trust",
+     "type": "closed_end",
+     "sector": null,
+     "quantity": 47141,
+     "valueUsd": 882479
+    },
+    {
+     "name": "U.S. Treasury Bill 3.76% 10/08/2026",
+     "type": "treasury",
+     "sector": null,
+     "quantity": 3800000,
+     "valueUsd": 3797244
+    },
+    {
+     "name": "First American Government Obligations Fund - Class X",
+     "type": "money_market",
+     "sector": null,
+     "quantity": 66913,
+     "valueUsd": 66913
+    }
+   ],
+   "swaps": [
+    {
+     "name": "Sprott Physical Uranium Trust",
+     "counterparty": "Nomura Securities International, Inc.",
+     "maturity": "2027-04-05",
+     "financingRate": "OBFR + 3.00%",
+     "notional": 3159824,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": -504005
+    },
+    {
+     "name": "Yellow Cake PLC",
+     "counterparty": "Nomura Securities International, Inc.",
+     "maturity": "2027-04-06",
+     "financingRate": "SONIA + 3.00%",
+     "notional": 333209,
+     "notionalCurrency": "GBP",
+     "unrealizedUsd": 78
+    }
+   ]
+  },
+  {
+   "ticker": "CCML",
+   "name": "Roundhill MLCC & Electronic Components ETF",
+   "reportDate": "2026-09-30",
+   "filing": {
+    "form": "N-PORT exhibit (NPORT-EX)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1976517/000089418926031432/mlcc.htm"
+   },
+   "issuerUrl": "https://www.roundhillinvestments.com/etf/ccml/",
+   "netAssetsUsd": 11515422,
+   "totalInvestmentsUsd": 12420627,
+   "otherAssetsNetUsd": -905205,
+   "holdings": [
+    {
+     "name": "Holy Stone Enterprise Co. Ltd.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 19536,
+     "valueUsd": 485492
+    },
+    {
+     "name": "Murata Manufacturing Co. Ltd.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 53556,
+     "valueUsd": 2675840
+    },
+    {
+     "name": "Samsung Electro-Mechanics Co. Ltd.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 1865,
+     "valueUsd": 2084777
+    },
+    {
+     "name": "Taiyo Yuden Co. Ltd.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 12760,
+     "valueUsd": 757147
+    },
+    {
+     "name": "Walsin Technology Corp.",
+     "type": "equity",
+     "sector": "Information Technology",
+     "quantity": 49562,
+     "valueUsd": 466354
+    },
+    {
+     "name": "U.S. Treasury Bill 3.77% 10/08/2026",
+     "type": "treasury",
+     "sector": null,
+     "quantity": 4300000,
+     "valueUsd": 4296856
+    },
+    {
+     "name": "First American Government Obligations Fund - Class X",
+     "type": "money_market",
+     "sector": null,
+     "quantity": 1654161,
+     "valueUsd": 1654161
+    }
+   ],
+   "swaps": [
+    {
+     "name": "Chaozhou Three-Circle Group Co. Ltd.",
+     "counterparty": "Goldman Sachs",
+     "maturity": "2031-09-09",
+     "financingRate": "OBFR + 3.50%",
+     "notional": 1734596,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": -33171
+    },
+    {
+     "name": "Guangdong Fenghua Advanced Technology Holding Co. Ltd.",
+     "counterparty": "Goldman Sachs",
+     "maturity": "2031-09-09",
+     "financingRate": "OBFR + 3.50%",
+     "notional": 870480,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": -50437
+    },
+    {
+     "name": "Holy Stone Enterprise Co. Ltd.",
+     "counterparty": "Goldman Sachs",
+     "maturity": "2031-09-09",
+     "financingRate": "OBFR + 3.50%",
+     "notional": 121373,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": -956
+    },
+    {
+     "name": "Samsung Electro-Mechanics Co. Ltd.",
+     "counterparty": "Goldman Sachs",
+     "maturity": "2031-09-09",
+     "financingRate": "OBFR + 3.50%",
+     "notional": 522033,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": 16431
+    },
+    {
+     "name": "Walsin Technology Corp.",
+     "counterparty": "Goldman Sachs",
+     "maturity": "2031-09-09",
+     "financingRate": "OBFR + 3.50%",
+     "notional": 116584,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": -7672
+    },
+    {
+     "name": "Yageo Corp.",
+     "counterparty": "Goldman Sachs",
+     "maturity": "2031-09-09",
+     "financingRate": "OBFR + 3.50%",
+     "notional": 1584766,
+     "notionalCurrency": "USD",
+     "unrealizedUsd": -57018
+    }
+   ]
   }
  ]
 }
