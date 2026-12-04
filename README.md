@@ -11,8 +11,8 @@
 <p align="center">用地平线图看主题 ETF 持仓股的走势，并提供免费的只读 API。</p>
 
 <p align="center">
-  <a href="https://frank-stocks.vercel.app">Open dashboard / 打开看板</a> ·
-  <a href="https://frank-stocks.vercel.app/?tab=api">Try the API / 试用接口</a> ·
+  <a href="https://frank-stocks.vercel.app">Try the API / 试用接口</a> ·
+  <a href="https://frank-stocks.vercel.app/?tab=etf">Usage demo: Roundhill dashboard / 用例：Roundhill 看板</a> ·
   <a href="docs/guide.md">Guide / 指南</a> ·
   <a href="https://github.com/SonghaiFan/frankie-stocks/issues">Issues</a>
 </p>
@@ -140,7 +140,7 @@ TanStack Start / Router、React、TanStack Query、TypeScript、Vite、Nitro（�
 - `src/data/` — Holdings snapshot (`holdings.json`) and symbol map (`symbols.json`).<br>持仓快照与代码映射。
 - `src/lib/` — Read model (`holdings.ts`), HTTP surface (`api.ts`), SVG charts, OpenAPI and price adapter (`quotes.ts`).<br>数据模型、接口、SVG 图表、OpenAPI 与行情适配。
 - `src/components/` — Horizon board and rows.<br>地平线看板与单行图。
-- `src/routes/` — Dashboard (`index.tsx`) and the API forwarding routes.<br>看板页面与接口转发路由。
+- `src/routes/` — Stock API page (`index.tsx`: API reference at the root, Roundhill dashboard and by-stock lookup as usage demos) and the API forwarding routes.<br>Stock API 页面（根路径为接口文档，Roundhill 看板与按股票查询为用例）与接口转发路由。
 - `tests/` — Reconciliation, API and adapter tests.<br>对账、接口与适配器测试。
 
 ## Development & Testing / 开发与测试

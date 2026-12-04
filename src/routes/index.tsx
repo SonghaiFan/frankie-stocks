@@ -1,8 +1,11 @@
-// Showcase dashboard. Everything on screen comes from the public /api/v1
-// endpoints, and each view shows the exact requests it made.
+// Stock API page. The root is the API reference; the Roundhill ETF dashboard
+// and the by-stock lookup (both drawn as horizon charts) are usage demos built
+// only from the public /api/v1 endpoints, and each demo shows its requests.
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query'
 import { useEffect, useMemo, useState } from 'react'
+import { FrankieApiHeader } from '~/components/FrankieApiHeader'
+import { FundIcon } from '~/components/FundIcon'
 import { HorizonBoard } from '~/components/HorizonBoard'
 import type { BoardGroup } from '~/components/HorizonBoard'
 import type { Fund, Stock } from '~/lib/holdings.ts'
@@ -10,12 +13,16 @@ import type { Fund, Stock } from '~/lib/holdings.ts'
 type Tab = 'etf' | 'stocks' | 'api'
 type Search = { tab?: Tab; etf?: string; stock?: string; q?: string; sector?: string }
 
+// Old links keep their view: ?etf= and ?sector= (without a tab) were the ETF
+// dashboard, the former default. A bare root is now the API reference.
+const viewOf = ({ tab, etf, sector }: Search): Tab => tab ?? (etf || sector ? 'etf' : 'api')
+
 const text = (value: unknown) =>
   typeof value === 'string' || typeof value === 'number' ? String(value) : undefined
 
 export const Route = createFileRoute('/')({
   validateSearch: (search: Record<string, unknown>): Search => ({
-    tab: search.tab === 'stocks' || search.tab === 'api' ? search.tab : undefined,
+    tab: search.tab === 'etf' || search.tab === 'stocks' || search.tab === 'api' ? search.tab : undefined,
     etf: text(search.etf),
     stock: text(search.stock),
     q: text(search.q),
@@ -172,6 +179,7 @@ function EtfView({ selected, sector }: { selected?: string; sector?: string }) {
       <nav className="chips" aria-label="Covered ETFs">
         {list.data?.etfs.map((f) => (
           <Link key={f.ticker} to="/" search={{ etf: f.ticker }} activeOptions={EXACT} className="chip" title={f.name} aria-current={f.ticker === ticker ? 'true' : undefined}>
+            <FundIcon ticker={f.ticker} />
             <strong>{f.ticker}</strong>
             <small>{theme(f.name)}</small>
           </Link>
@@ -499,8 +507,8 @@ function ApiView() {
   const [origin, setOrigin] = useState('')
   useEffect(() => setOrigin(window.location.origin), [])
   return (
-    <section className="docs">
-      <h2>Try the API</h2>
+    <section className="docs" aria-labelledby="try-title">
+      <h2 id="try-title">Try it</h2>
       <p>Anonymous, read-only, CORS enabled. No key.</p>
       <pre>
         <code>curl {origin}/api/v1/stocks/NVDA</code>
@@ -524,37 +532,63 @@ function ApiView() {
         Successful responses carry an ETag and are cached for five minutes in browsers and an hour at the edge. Errors are{' '}
         <code>{'{ "error": { "code", "message" } }'}</code> and are not cached.
       </p>
+      <section className="demos" aria-labelledby="demos-title">
+        <h3 id="demos-title">Usage demos</h3>
+        <p>Two small apps built only on the endpoints above. Each view lists the requests it made.</p>
+        <ul>
+          <li>
+            <Link to="/" search={{ tab: 'etf' }}>
+              <strong>Roundhill ETFs</strong>
+              <span>Horizon charts of each covered Roundhill ETF’s holdings, grouped by the heading in its filing.</span>
+            </Link>
+          </li>
+          <li>
+            <Link to="/" search={{ tab: 'stocks' }}>
+              <strong>By stock</strong>
+              <span>Search a security and see every covered ETF that holds it, with its own horizon chart.</span>
+            </Link>
+          </li>
+        </ul>
+      </section>
     </section>
   )
 }
 
+const DEMO_NOTE: Record<Exclude<Tab, 'api'>, string> = {
+  etf: 'Roundhill ETF dashboard drawn as horizon charts, built only from the public API.',
+  stocks: 'Look up one security across the covered ETFs, built only from the public API.',
+}
+
 function Showcase() {
-  const { tab = 'etf', etf, stock, q, sector } = Route.useSearch()
+  const search = Route.useSearch()
+  const { etf, stock, q, sector } = search
+  const tab = viewOf(search)
   return (
     <div className="app">
-      <header className="masthead">
-        <h1>
-          <picture>
-            <source media="(prefers-color-scheme: dark)" srcSet="/frankie-stocks-lockup-dark.svg" />
-            <img src="/frankie-stocks-lockup.svg" alt="Frankie Stocks" height={34} />
-          </picture>
-        </h1>
-        <p>
-          Horizon charts of what thematic ETFs hold. Holdings are <strong>historical SEC filings</strong>.
-        </p>
-      </header>
-      <nav className="tabs" aria-label="Views">
-        <Link to="/" search={{}} activeOptions={EXACT} aria-current={tab === 'etf' ? 'page' : undefined}>
-          By ETF
+      <FrankieApiHeader product="Stock" />
+      <p className="lede">
+        Read-only API for what thematic ETFs hold, from <strong>historical SEC filings</strong>. JSON and SVG charts, no key.
+      </p>
+      <nav className="tabs" aria-label="Stock API">
+        <Link to="/" search={{}} activeOptions={EXACT} aria-current={tab === 'api' ? 'page' : undefined}>
+          API
+        </Link>
+        <span className="tabs-group" aria-hidden="true">
+          Usage demos
+        </span>
+        <Link to="/" search={{ tab: 'etf' }} activeOptions={EXACT} aria-current={tab === 'etf' ? 'page' : undefined}>
+          <span className="sr">Usage demo: </span>Roundhill ETFs
         </Link>
         <Link to="/" search={{ tab: 'stocks' }} activeOptions={EXACT} aria-current={tab === 'stocks' ? 'page' : undefined}>
-          By stock
-        </Link>
-        <Link to="/" search={{ tab: 'api' }} activeOptions={EXACT} aria-current={tab === 'api' ? 'page' : undefined}>
-          API
+          <span className="sr">Usage demo: </span>By stock
         </Link>
       </nav>
       <main>
+        {tab !== 'api' && (
+          <p className="demo-note">
+            <strong>Usage demo</strong> {DEMO_NOTE[tab]}
+          </p>
+        )}
         {tab === 'etf' && <EtfView selected={etf} sector={sector} />}
         {tab === 'stocks' && (stock ? <StockDetail id={stock} /> : <StockList initial={q ?? ''} sector={sector} />)}
         {tab === 'api' && <ApiView />}

@@ -18,11 +18,11 @@ export const Route = createRootRoute({
         content: 'width=device-width, initial-scale=1',
       },
       {
-        title: 'Frankie Stocks',
+        title: 'Stock · Frankie API',
       },
       {
         name: 'description',
-        content: 'Read-only API, SVG charts and dashboard for historical thematic ETF holdings from SEC filings.',
+        content: 'Frankie Stock API: read-only JSON and SVG charts for historical thematic ETF holdings from SEC filings, with Roundhill horizon-chart usage demos.',
       },
     ],
     links: [{ rel: 'stylesheet', href: appCss }, { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }, { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }, { rel: 'manifest', href: '/site.webmanifest' }],
