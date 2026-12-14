@@ -11,8 +11,8 @@
 <p align="center">用地平线图看主题 ETF 持仓股的走势，并提供免费的只读 API。</p>
 
 <p align="center">
-  <a href="https://frank-stocks.vercel.app">Try the API / 试用接口</a> ·
-  <a href="https://frank-stocks.vercel.app/?tab=etf">Usage demo: Roundhill dashboard / 用例：Roundhill 看板</a> ·
+  <a href="https://stocks.songhai.site">Try the API / 试用接口</a> ·
+  <a href="https://stocks.songhai.site/?tab=etf">Usage demo: Roundhill dashboard / 用例：Roundhill 看板</a> ·
   <a href="docs/guide.md">Guide / 指南</a> ·
   <a href="https://github.com/SonghaiFan/frankie-stocks/issues">Issues</a>
 </p>
@@ -26,12 +26,12 @@ No key. `GET` only, `Access-Control-Allow-Origin: *`.
 无需密钥，只接受 `GET`，允许跨域。
 
 ```sh
-curl https://frank-stocks.vercel.app/api/v1/stocks/NVDA
-curl https://frank-stocks.vercel.app/api/v1/etfs/MAGS
+curl https://stocks.songhai.site/api/v1/stocks/NVDA
+curl https://stocks.songhai.site/api/v1/etfs/MAGS
 ```
 
 ```html
-<img src="https://frank-stocks.vercel.app/api/v1/etfs/MAGS/chart.svg" alt="MAGS holdings">
+<img src="https://stocks.songhai.site/api/v1/etfs/MAGS/chart.svg" alt="MAGS holdings">
 ```
 
 > [!IMPORTANT]
@@ -66,17 +66,17 @@ Sixteen Roundhill thematic ETFs, transcribed from SEC EDGAR schedules of investm
 
 | Route / 路由 | Returns / 返回 |
 | --- | --- |
-| [`/api/v1`](https://frank-stocks.vercel.app/api/v1) | Coverage, report dates, quote status / 覆盖、报告日、行情状态 |
-| [`/api/v1/etfs`](https://frank-stocks.vercel.app/api/v1/etfs) | Funds with composition and headings / 基金、资产构成与行业标题 |
-| [`/api/v1/etfs/{ticker}?sector=`](https://frank-stocks.vercel.app/api/v1/etfs/MAGS) | Securities, swaps, other assets / 证券、掉期、其他资产 |
-| [`/api/v1/etfs/{ticker}/chart.svg?limit=&theme=`](https://frank-stocks.vercel.app/api/v1/etfs/MAGS/chart.svg) | ETF bar chart / 基金条形图 |
-| [`/api/v1/sectors`](https://frank-stocks.vercel.app/api/v1/sectors) | Headings as filed / 披露原文行业标题 |
-| [`/api/v1/stocks?q=&etf=&sector=`](https://frank-stocks.vercel.app/api/v1/stocks?q=tencent) | Search across funds / 跨基金检索 |
-| [`/api/v1/stocks/{id}`](https://frank-stocks.vercel.app/api/v1/stocks/NVDA) | One security in every fund / 单只证券在各基金的持仓 |
-| [`/api/v1/stocks/{id}/chart.svg`](https://frank-stocks.vercel.app/api/v1/stocks/NVDA/chart.svg) | Security bar chart / 个股条形图 |
-| [`/api/v1/stocks/{id}/prices?period=`](https://frank-stocks.vercel.app/api/v1/stocks/NVDA/prices?period=6mo) | Price history for one stock / 单只股票价格序列 |
-| [`/api/prices?symbols=&period=`](https://frank-stocks.vercel.app/api/prices?symbols=NVDA,AAPL&period=6mo) | Up to 60 covered stocks at once / 一次最多 60 只 |
-| [`/openapi.json`](https://frank-stocks.vercel.app/openapi.json) | OpenAPI 3.1 |
+| [`/api/v1`](https://stocks.songhai.site/api/v1) | Coverage, report dates, quote status / 覆盖、报告日、行情状态 |
+| [`/api/v1/etfs`](https://stocks.songhai.site/api/v1/etfs) | Funds with composition and headings / 基金、资产构成与行业标题 |
+| [`/api/v1/etfs/{ticker}?sector=`](https://stocks.songhai.site/api/v1/etfs/MAGS) | Securities, swaps, other assets / 证券、掉期、其他资产 |
+| [`/api/v1/etfs/{ticker}/chart.svg?limit=&theme=`](https://stocks.songhai.site/api/v1/etfs/MAGS/chart.svg) | ETF bar chart / 基金条形图 |
+| [`/api/v1/sectors`](https://stocks.songhai.site/api/v1/sectors) | Headings as filed / 披露原文行业标题 |
+| [`/api/v1/stocks?q=&etf=&sector=`](https://stocks.songhai.site/api/v1/stocks?q=tencent) | Search across funds / 跨基金检索 |
+| [`/api/v1/stocks/{id}`](https://stocks.songhai.site/api/v1/stocks/NVDA) | One security in every fund / 单只证券在各基金的持仓 |
+| [`/api/v1/stocks/{id}/chart.svg`](https://stocks.songhai.site/api/v1/stocks/NVDA/chart.svg) | Security bar chart / 个股条形图 |
+| [`/api/v1/stocks/{id}/prices?period=`](https://stocks.songhai.site/api/v1/stocks/NVDA/prices?period=6mo) | Price history for one stock / 单只股票价格序列 |
+| [`/api/prices?symbols=&period=`](https://stocks.songhai.site/api/prices?symbols=NVDA,AAPL&period=6mo) | Up to 60 covered stocks at once / 一次最多 60 只 |
+| [`/openapi.json`](https://stocks.songhai.site/openapi.json) | OpenAPI 3.1 |
 
 Earlier routes remain: `/api/watchlist` now returns ETF ticker → security ids (read-only), `/api/market_status` is unchanged (clock-based, holidays not modelled), and `/api/prices` keeps its response shape. The anonymous add and remove routes are gone.
 
