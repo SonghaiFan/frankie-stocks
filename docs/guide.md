@@ -34,4 +34,3 @@ npm run build
 npm run preview
 ```
 
-Banner sources: [README artwork](readme/README.md). The banner still shows the earlier watchlist interface and is not used by the README.
